@@ -1,10 +1,12 @@
-# Claude Conjecture #186 독립 컴퓨테이션 감사 — DUF6590(A0A0E0RS31) × AU|ACGUU RNA: AF3 3조건 × 5모델 = 15모델 (이중 역전, template-free) — 로컬 프리프린트 패키지 v1.0.0
+# Claude Conjecture #186 독립 컴퓨테이션 감사 — DUF6590(A0A0E0RS31) × AU|ACGUU RNA: AF3 3조건 × 5모델 = 15모델 (이중 역전, template-free) — v1.0.0 공개 프리프린트 (Zenodo Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265)
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25713266-brightgreen.svg)](https://doi.org/10.5281/zenodo.25713266)
+[![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.25713265-blue.svg)](https://doi.org/10.5281/zenodo.25713265)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg)](https://orcid.org/0009-0007-7658-6561)
 
-**업데이트: 2026-12-28 18:55 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **DOI pending (local build)**
+**업데이트: 2026-12-28 19:14 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266)** · **Concept DOI: [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)** (all versions)
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
-**Status:** 로컬 프리프린트 패키지 — `publish/conj186-auacguu-rna-audit/` (단일 로컬 git 커밋; **GitHub push·Release·Zenodo 예치·DOI 발급·ORCID·앤트로픽 피드백 전부 없음**). **DOI pending (local build)**.
+**Status:** 공개 프리프린트 — GitHub [jacobach5025-blip/conj186-auacguu-rna-audit](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0) (id 500668240) · Zenodo record [25713266](https://zenodo.org/records/25713266) (v1.0.0).
 **동반 방법론 프리프린트:** Gilboda (@gilboda1), Ph.D. — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*, v1.0.0, 2026-12-28, DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162) (Concept DOI [10.5281/zenodo.25705161](https://doi.org/10.5281/zenodo.25705161)).
 **Licence:** 문서·스크립트·그림·파생 데이터·입력 JSON CC BY 4.0 (`LICENSE`, `LICENSE-DATA`) · AF3 파생 지표는 AlphaFold Server Output Terms of Use (`terms_of_use.md`) — AF3 원시 출력(mmCIF·full-data·PAE 행렬·MSA)은 재배포하지 않음.
 **English manuscript:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Korean PDF:** [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) (13쪽) · **Audit notice:** [`NOTICE.md`](NOTICE.md) · **기계판독 수치:** [`results/summary_metrics.json`](results/summary_metrics.json)
@@ -147,17 +149,17 @@ python3 scripts/07_verify_package.py --write-manifest
 
 ## 6. 검증·QA
 
-`scripts/07_verify_package.py`가 패키지 무결성을 검사한다: 필수 파일, 그림 3장(300 dpi PNG + PDF), `results/summary_metrics.json` 내부 일관성(15모델·3조건·`_ma_template` 0·`templates/` 0·체인 검증 15/15·clash 15/15 has_clash=0 vs 10/15 <2.0 Å·78쌍·27쌍 <1.5 Å·최소 0.76 Å·ranking 역전·비교 29지표·완전분리 0/17/12), `results/sha256_manifest.txt` 전 파일 일치, PDF 페이지·스탬프·여백·글리프·금지 문자열, 텍스트 파일의 금지 문자열·시크릿 패턴 0건, git 상태(단일 커밋, 작업 트리 clean, 원격 없음).
+`scripts/07_verify_package.py`가 패키지 무결성을 검사한다: 필수 파일, 그림 3장(300 dpi PNG + PDF), `results/summary_metrics.json` 내부 일관성(15모델·3조건·`_ma_template` 0·`templates/` 0·체인 검증 15/15·clash 15/15 has_clash=0 vs 10/15 <2.0 Å·78쌍·27쌍 <1.5 Å·최소 0.76 Å·ranking 역전·비교 29지표·완전분리 0/17/12), `results/sha256_manifest.txt` 전 파일 일치, PDF 페이지·스탬프·여백·글리프·금지 문자열, 텍스트 파일의 금지 문자열·시크릿 패턴 0건, git 상태(단일 커밋, 작업 트리 clean).
 
 ---
 
 ## 7. 인용·참고
 
-- **이 프리프린트 (v1.0.0, 로컬 빌드):** Gilboda (@gilboda1), Ph.D. — *Independent computational audit of Claude Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3 template-free test (native motif RNA vs composition-matched shuffled RNA vs motif-absent paralog I1RW29 exchange)*, Version 1.0.0, 2026-12-28, `publish/conj186-auacguu-rna-audit/` — **DOI pending (local build)**.
+- **이 프리프린트 (v1.0.0):** Gilboda (@gilboda1), Ph.D. — *Independent computational audit of Claude Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3 template-free test (native motif RNA vs composition-matched shuffled RNA vs motif-absent paralog I1RW29 exchange)*, Version 1.0.0, 2026-12-28, Zenodo record [25713266](https://zenodo.org/records/25713266), Version DOI [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266), Concept DOI [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265); GitHub Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0).
 - **동반 방법론 프리프린트 (같은 저자):** Gilboda (@gilboda1), Ph.D. — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*, v1.0.0, 2026-12-28, DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162) (Concept DOI 10.5281/zenodo.25705161).
 - Claude Conjecture #186: <https://conjectures.claude.com/genome-gazing/186> (Version 1, 2026-12-17T16:20:51Z).
 - 1단계 서열 provenance: `docs/sequence_provenance_2026-12-28.md` · 선행 감사 범위: `docs/prior_audit_scope_2026-12-28.md`.
 
 ---
 
-**업데이트: 2026-12-28 18:55 KST** · v1.0.0 로컬 프리프린트 빌드 (DOI pending (local build)) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-28 19:14 KST** · v1.0.0 공개 프리프린트 (Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

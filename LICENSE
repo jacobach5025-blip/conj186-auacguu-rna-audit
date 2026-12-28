@@ -5,8 +5,8 @@ scripts (scripts/), the figures (figures/), the derived data (results/) and the
 AF3 input JSON files (inputs/) to the extent they are authored works of the
 author.
 
-Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (local build), 2026-12-28.
-업데이트: 2026-12-28 18:55 KST
+Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (published), 2026-12-28.
+업데이트: 2026-12-28 19:14 KST
 
 You are free to:
   • Share — copy and redistribute the material in any medium or format
@@ -35,6 +35,6 @@ of Use (terms_of_use.md; https://alphafoldserver.com/output-terms). No AF3
 output coordinates (mmCIF), full-data JSON, PAE matrices or MSAs are
 redistributed in this package.
 
-This package is a local preprint build (publish/conj186-auacguu-rna-audit/,
-single local git commit; no GitHub push, no Release, no Zenodo deposit);
-DOI pending (local build).
+This package is a published preprint: GitHub Release v1.0.0 (id 500668240)
+and Zenodo record 25713266 (Version DOI 10.5281/zenodo.25713266; Concept DOI
+10.5281/zenodo.25713265; https://zenodo.org/records/25713266).

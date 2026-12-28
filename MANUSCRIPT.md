@@ -1,10 +1,12 @@
 # Independent computational audit of Claude Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3 template-free test (native motif RNA vs composition-matched shuffled RNA vs motif-absent paralog I1RW29 exchange)
 
-**Updated:** 2026-12-28 18:55 KST · **업데이트: 2026-12-28 18:55 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **DOI pending (local build)**
+**Updated:** 2026-12-28 19:14 KST · **업데이트: 2026-12-28 19:14 KST** · **Version 1.0.0 — published (Release v1.0.0 · Zenodo record 25713266)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266)** · **Concept DOI: [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)**
 
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
 
-**Status:** local preprint package — `publish/conj186-auacguu-rna-audit/` (single local git commit; no GitHub push, no Release, no Zenodo deposit; DOI pending (local build)).
+**DOI:** [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265); Zenodo record <https://zenodo.org/records/25713266>)
+
+**Status:** public preprint — GitHub [jacobach5025-blip/conj186-auacguu-rna-audit](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit), Release `v1.0.0` (id 500668240); Zenodo record [25713266](https://zenodo.org/records/25713266) (v1.0.0). Metadata-only DOI update 2026-12-28 19:14 KST; frozen build files (`MANUSCRIPT_KO.pdf`, `figures/`, `scripts/`, `inputs/`, numeric `results/`) retain the build stamp 업데이트: 2026-12-28 18:55 KST.
 
 **Companion methodology preprint:** Gilboda (@gilboda1), Ph.D. — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*, v1.0.0, 2026-12-28, DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162) (Concept DOI [10.5281/zenodo.25705161](https://doi.org/10.5281/zenodo.25705161)).
 
@@ -184,10 +186,12 @@ The highest `ranking_score` among all 15 models is **shufRNA m0 (0.72)**, above 
 4. **Original RNA-seq statistics were not recomputed** — junction counts (1,181 / 406 / 278 / 246), 5′-end enrichment (87/204), ortholog retention (248 vs 52.8), genus counts (31/54) are quoted as background only.
 5. **Prior-audit search is scoped** — 5th-wave scouting indexes only; GitHub code search unauthenticated 401 (unverified); no priority claim.
 6. **Paralog definition** — I1RW29 is the second DUF6590/PF20233 copy in *F. graminearum* PH-1 but is a distant sequence relative (global identity 16.2%; best local block 55 aa 23.6%); it is a gene-swap control, not a close homolog.
-7. **AF3 does not measure affinity or catalysis** — a negative structural readout does not refute the conjecture, and a positive one would not prove binding; no wet-lab data; not peer reviewed; local preprint build only (DOI pending).
+7. **AF3 does not measure affinity or catalysis** — a negative structural readout does not refute the conjecture, and a positive one would not prove binding; no wet-lab data; not peer reviewed; public preprint v1.0.0 (Version DOI [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266); Concept DOI [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)).
 8. **Structural prediction only** — the AF3 models do not test the MazF-like active-site geometry or RNA cleavage; the DUF6590 ‘MazF-like fold’ statement is the conjecture's own prediction.
 
 ## 6. Reproducibility and file map
+
+- **Package:** `publish/conj186-auacguu-rna-audit/` — public preprint: GitHub [jacobach5025-blip/conj186-auacguu-rna-audit](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit), Release v1.0.0 (id 500668240); Zenodo v1.0.0 Version DOI [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266) (Concept DOI [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265); record [25713266](https://zenodo.org/records/25713266)).
 
 ```bash
 cd publish/conj186-auacguu-rna-audit
@@ -273,5 +277,5 @@ S = shufRNA; N = native; P = paralog. fd = fraction_disordered. `motif nt 5–11
 - **complete separation** — the two 5-model ranges do not overlap; exact permutation probability 1/252 one-sided under exchangeability.
 - **pLDDT agreement** — mmCIF `B_iso_or_equiv` vs full-data `atom_plddts` max |diff| 0.10 (rounding); metrics use the mmCIF values.
 
-*Updated: 2026-12-28 18:55 KST · 업데이트: 2026-12-28 18:55 KST · Version 1.0.0 · local preprint build (DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*
+*Updated: 2026-12-28 19:14 KST · 업데이트: 2026-12-28 19:14 KST · Version 1.0.0 · published preprint (Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*
 

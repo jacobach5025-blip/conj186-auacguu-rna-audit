@@ -6,8 +6,8 @@ results/contacts_per_nucleotide_15.csv, data/), the figures (figures/), the
 AF3 input JSON files (inputs/) and the manuscript (MANUSCRIPT.md,
 MANUSCRIPT_KO.pdf) to the extent they are authored works of the author.
 
-Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (local build), 2026-12-28.
-업데이트: 2026-12-28 18:55 KST
+Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (published), 2026-12-28.
+업데이트: 2026-12-28 19:14 KST
 
 You are free to:
   • Share — copy and redistribute the material in any medium or format
@@ -40,14 +40,15 @@ Public database records cited (EMBL HG970332.2, HG970333.1; UniProt A0A0E0RS31,
 I1RW29; Pfam PF20233; InterPro IPR046497; the Claude Conjecture #186 page)
 remain subject to their providers' terms and are not relicensed here.
 
-This package is a local preprint build (publish/conj186-auacguu-rna-audit/,
-single local git commit; no GitHub push, no Release, no Zenodo deposit);
-DOI pending (local build).
+This package is a published preprint: GitHub Release v1.0.0 (id 500668240)
+and Zenodo record 25713266 (Version DOI 10.5281/zenodo.25713266; Concept DOI
+10.5281/zenodo.25713265; https://zenodo.org/records/25713266).
 
 Suggested attribution:
   Gilboda (@gilboda1), Ph.D. "Independent computational audit of Claude
   Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the
   AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3
   template-free test (native motif RNA vs composition-matched shuffled RNA vs
-  motif-absent paralog I1RW29 exchange)." Version 1.0.0, 2026-12-28. Local
-  preprint build (DOI pending).
+  motif-absent paralog I1RW29 exchange)." Version 1.0.0, 2026-12-28. Zenodo
+  record 25713266, Version DOI 10.5281/zenodo.25713266 (Concept DOI
+  10.5281/zenodo.25713265); GitHub Release v1.0.0.

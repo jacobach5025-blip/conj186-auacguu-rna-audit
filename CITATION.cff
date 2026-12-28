@@ -1,7 +1,7 @@
-# 업데이트: 2026-12-28 18:55 KST
-# Status: local preprint build — single local git commit; no GitHub push, no Release, no Zenodo deposit; DOI pending (local build)
+# 업데이트: 2026-12-28 19:14 KST
+# Status: published preprint — GitHub Release v1.0.0 (id 500668240) · Zenodo record 25713266 (v1.0.0) · Version DOI 10.5281/zenodo.25713266 · Concept DOI 10.5281/zenodo.25713265
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this local preprint package (v1.0.0; DOI pending (local build); not yet peer reviewed) and the prior work it builds on: Claude Conjecture #186 (Version 1, 2026-12-17T16:20:51Z; https://conjectures.claude.com/genome-gazing/186) and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0; published preprint; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265; Zenodo record https://zenodo.org/records/25713266; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #186 (Version 1, 2026-12-17T16:20:51Z; https://conjectures.claude.com/genome-gazing/186) and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
 type: software
 title: "Independent computational audit of Claude Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3 template-free test (native motif RNA vs composition-matched shuffled RNA vs motif-absent paralog I1RW29 exchange)"
 abstract: >-
@@ -47,8 +47,9 @@ abstract: >-
   0.69 > paralog m0 0.60; fraction_disordered 0.53 (all 10 A0A0E0RS31 models)
   vs 0.20-0.23 (I1RW29); all 15 ranking scores are reproduced (max
   |residual| 0.007) by ranking_score = 0.8*ipTM + 0.2*pTM +
-  0.5*fraction_disordered. Local preprint build; DOI pending (local build);
-  no wet-lab data; not peer reviewed.
+  0.5*fraction_disordered. No wet-lab data; not peer reviewed. Published
+  preprint (v1.0.0; Version DOI 10.5281/zenodo.25713266; Concept DOI
+  10.5281/zenodo.25713265; Zenodo record 25713266).
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
@@ -74,7 +75,26 @@ keywords:
   - gene-swap paralog control
   - has_clash
   - ranking_score
-  - local build
+# v1.0.0 (this version) — Version DOI: 10.5281/zenodo.25713266 — Concept DOI (all versions): 10.5281/zenodo.25713265 — Zenodo record (v1.0.0): https://zenodo.org/records/25713266 — GitHub: https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit — Release v1.0.0 (id 500668240): https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 19:14 KST
+doi: "10.5281/zenodo.25713266"
+url: "https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25713266"
+    description: "Version DOI of v1.0.0 (this version; Zenodo record 25713266)"
+  - type: doi
+    value: "10.5281/zenodo.25713265"
+    description: "Concept DOI (all versions; resolves to the latest version, v1.0.0)"
+  - type: url
+    value: "https://zenodo.org/records/25713266"
+    description: "Zenodo record (v1.0.0)"
+  - type: url
+    value: "https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0"
+    description: "GitHub Release v1.0.0 (id 500668240)"
+  - type: url
+    value: "https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit"
+    description: "GitHub repository"
+repository-code: "https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit"
 references:
   - type: article
     title: "Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus"
@@ -85,4 +105,4 @@ references:
   - type: generic
     title: "Claude Conjectures — Conjecture #186: Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments (Version 1)"
     url: "https://conjectures.claude.com/genome-gazing/186"
-# 업데이트: 2026-12-28 18:55 KST · v1.0.0 local preprint build · DOI pending (local build) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+# 업데이트: 2026-12-28 19:14 KST · v1.0.0 published preprint (Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

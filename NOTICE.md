@@ -1,12 +1,12 @@
 # NOTICE — attribution, AF3 terms, prior-work respect and licence scope
 
-**Version 1.0.0 · 업데이트: 2026-12-28 18:55 KST**
+**Version 1.0.0 · 업데이트: 2026-12-28 19:14 KST**
 
-> **Status note.** This is a **local preprint package** — `publish/conj186-auacguu-rna-audit/` (single local git commit; **no GitHub push, no Release, no Zenodo deposit, no DOI**; DOI pending (local build)). **Three** AlphaFold Server complex jobs were executed by the author (each 5 models, 15 models in total): `CONJ186_A0A0E0RS31_nativeRNA` (seed **186001**), `CONJ186_A0A0E0RS31_shufRNA` (seed **186002**) and `CONJ186_I1RW29_nativeRNA` (seed **186003**), all `useStructureTemplate: false`. One further prepared input (**1ntmutRNA** `AUAUAUAGGUUCCUC`, C8→G8, seed 186004) was **NOT EXECUTED** and is kept in `inputs/not_executed/` for reproducibility only.
+> **Status note.** This is a **public preprint package** — GitHub [jacobach5025-blip/conj186-auacguu-rna-audit](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit) (Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0), id 500668240; tag → `1e757af`) · Zenodo record [25713266](https://zenodo.org/records/25713266) (v1.0.0 Version DOI [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266); Concept DOI [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)). **Three** AlphaFold Server complex jobs were executed by the author (each 5 models, 15 models in total): `CONJ186_A0A0E0RS31_nativeRNA` (seed **186001**), `CONJ186_A0A0E0RS31_shufRNA` (seed **186002**) and `CONJ186_I1RW29_nativeRNA` (seed **186003**), all `useStructureTemplate: false`. One further prepared input (**1ntmutRNA** `AUAUAUAGGUUCCUC`, C8→G8, seed 186004) was **NOT EXECUTED** and is kept in `inputs/not_executed/` for reproducibility only.
 
 ## 1. Scope
 
-This package is the record of a computational preprint prepared on 2026-12-28 (KST) that independently audits Claude Conjecture #186 (*Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments*, Version 1). It contains no new wet-lab data and has not been peer reviewed. **Author:** Gilboda (@gilboda1), Ph.D. · **ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561). **Status:** local preprint build — DOI pending (local build).
+This package is the record of a computational preprint prepared on 2026-12-28 (KST) that independently audits Claude Conjecture #186 (*Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments*, Version 1). It contains no new wet-lab data and has not been peer reviewed. **Author:** Gilboda (@gilboda1), Ph.D. · **ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561). **Status:** public preprint — GitHub Release v1.0.0 (id 500668240) · Zenodo record 25713266 (Version DOI [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266); Concept DOI [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)).
 
 ## 2. AI collaboration notice
 
@@ -45,4 +45,4 @@ No secrets, tokens, API keys, phone numbers or personal contact details are incl
 
 ---
 
-**업데이트: 2026-12-28 18:55 KST** · v1.0.0 · local preprint build · DOI pending (local build) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-28 19:14 KST** · v1.0.0 · published preprint · Version DOI 10.5281/zenodo.25713266 (Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
