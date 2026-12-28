@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 18:55 KST
+# 업데이트: 2026-12-28 22:45 KST
 """01_analyze_15models.py — Claude Conjecture #186 (A0A0E0RS31 DUF6590 x AU|ACGUU RNA)
 
 Independently recomputes every AF3 metric for the three completed AlphaFold Server v3 jobs
@@ -45,7 +45,8 @@ PKG = os.path.dirname(HERE)
 RESULTS = os.path.join(PKG, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-28 18:55 KST")
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-28 22:45 KST")
+VERSION = "1.2.0"
 DATE = "2026-12-28"
 
 AA3 = {"ALA": "A", "ARG": "R", "ASN": "N", "ASP": "D", "CYS": "C", "GLN": "Q", "GLU": "E", "GLY": "G",
@@ -349,6 +350,12 @@ def analyze_model(af3_root, cond, m):
     contacts_lt4_0 = int((D < 4.0).sum())
     contacts_lt2_0 = int((D < 2.0).sum())
     contacts_lt1_5 = int((D < 1.5).sum())
+    contacts_2_0_3_5 = contacts_lt3_5 - contacts_lt2_0
+    duf_row_mask = np.array([ds <= a["res"] <= de for a in A], dtype=bool)
+    D_duf = D[duf_row_mask]
+    contacts_lt3_5_duf = int((D_duf < 3.5).sum())
+    contacts_lt2_0_duf = int((D_duf < 2.0).sum())
+    contacts_2_0_3_5_duf = contacts_lt3_5_duf - contacts_lt2_0_duf
     min_idx = np.unravel_index(int(D.argmin()), D.shape)
     min_dist = round(float(D[min_idx]), 2)
     pa = A[min_idx[0]]
@@ -417,6 +424,9 @@ def analyze_model(af3_root, cond, m):
         plddt_rna_median=plddt_rna_median, rna_nt_plddt=rna_nt_plddt,
         contacts_lt3_5=contacts_lt3_5, contacts_lt4_0=contacts_lt4_0,
         contacts_lt2_0=contacts_lt2_0, contacts_lt1_5=contacts_lt1_5,
+        contacts_2_0_3_5=contacts_2_0_3_5,
+        contacts_lt3_5_duf=contacts_lt3_5_duf, contacts_lt2_0_duf=contacts_lt2_0_duf,
+        contacts_2_0_3_5_duf=contacts_2_0_3_5_duf,
         min_prot_rna_dist=min_dist, min_prot_rna_pair=min_pair,
         n_contact_res=len(contact_res), contact_res=contact_res,
         n_contact_res_in_duf=len(contact_res_in_duf),
@@ -459,7 +469,9 @@ SCALAR_METRICS = [
     "plddt_protein_CA", "plddt_protein_all", "plddt_protein_residue_median",
     "plddt_duf_mean", "plddt_nonduf_mean", "plddt_rna_all", "plddt_rna_P",
     "plddt_rna_median", "contacts_lt3_5", "contacts_lt4_0", "contacts_lt2_0",
-    "contacts_lt1_5", "min_prot_rna_dist", "n_contact_res", "n_contact_res_in_duf",
+    "contacts_lt1_5", "contacts_2_0_3_5", "contacts_2_0_3_5_duf",
+    "contacts_lt3_5_duf", "contacts_lt2_0_duf",
+    "min_prot_rna_dist", "n_contact_res", "n_contact_res_in_duf",
     "n_contact_res_out_duf", "contact_pairs_duf", "contact_pairs_out_duf",
     "n_contact_nts", "rna_pos5_11_contacts", "rna_pos5_11_contact_frac",
     "scissile_contacts", "ranking_residual",
@@ -557,6 +569,25 @@ def compare(rows, a, b):
         if sep:
             n_sep += 1
         out["metrics"][k] = item
+    dir_counts = {"a_better": [], "b_better": [], "nondirectional": []}
+    for k, item in out["metrics"].items():
+        if not item["complete_separation"]:
+            continue
+        d = item["direction"]
+        if d == 0:
+            dir_counts["nondirectional"].append(k)
+        elif d > 0:
+            (dir_counts["a_better"] if item["a_range_entirely_above_b"] else dir_counts["b_better"]).append(k)
+        else:
+            (dir_counts["a_better"] if item["b_range_entirely_above_a"] else dir_counts["b_better"]).append(k)
+    out["separation_direction"] = {
+        "a_better": len(dir_counts["a_better"]),
+        "b_better": len(dir_counts["b_better"]),
+        "nondirectional": len(dir_counts["nondirectional"]),
+        "a_better_metrics": sorted(dir_counts["a_better"]),
+        "b_better_metrics": sorted(dir_counts["b_better"]),
+        "nondirectional_metrics": sorted(dir_counts["nondirectional"]),
+    }
     out["n_metrics_compared"] = len(out["metrics"])
     out["n_metrics_complete_separation"] = n_sep
     out["exact_permutation_p_one_sided_if_complete_separation"] = round(1 / 252, 5)
@@ -600,7 +631,17 @@ def provenance_checks():
         motif_dna="ATACGTT", motif_rna="AUACGUU", motif_rc_index_0based=int(idxe),
         motif_rc_index_1based=int(idxe + 1),
         motif_genomic_minus_strand="6,119,823-6,119,817",
-        stop_codon_genomic="6,119,917-6,119,919 (complement; A0A0E0RS31 gene complement 6,119,917..6,120,253)",
+        stop_codon_genomic="6,119,917-6,119,919 (complement; A0A0E0RS31 CDS CEF74056.1: 9 exons, total CDS 1,278 nt, full span 6,119,917-6,121,664; first exon 6,119,917..6,120,253 = 337 nt)",
+        cef74056_1_annotation=dict(protein_id="CEF74056.1", n_cds_exons=9, total_cds_nt=1278,
+                                   full_span_genomic="6,119,917-6,121,664",
+                                   exon_coordinates=["6,119,917..6,120,253", "6,120,299..6,120,444",
+                                                     "6,120,494..6,120,534", "6,120,587..6,120,682",
+                                                     "6,120,738..6,120,887", "6,120,942..6,120,995",
+                                                     "6,121,055..6,121,267", "6,121,360..6,121,503",
+                                                     "6,121,568..6,121,664"],
+                                   note="The 337-nt segment 6,119,917..6,120,253 is the first exon only (complement), not the full gene. "
+                                        "The 93-nt gap (stop-codon end to motif start) and the 15-nt RNA extraction (6,119,827-6,119,813) "
+                                        "are unchanged and remain valid."),
         bases_between_stop_and_motif=int(bases_between),
         motif_starts_at_nth_base_after_stop=int(bases_between + 1),
         extracted_15nt_dna=extract15, extracted_15nt_rna=extract15.replace("T", "U"),
@@ -758,8 +799,70 @@ def main():
     for e in clash["examples"]:
         assert e["dist"] >= dmap[(e["condition"], e["model"])]["min_prot_rna_dist"]
 
+    # ------------------------------------------------------------------ separation subset check
+    sep_sets = {k: set(m for m, v in comparisons[k]["metrics"].items() if v["complete_separation"])
+                for k in ("native_vs_shuf", "native_vs_paralog", "shuf_vs_paralog")}
+    subset_check = dict(
+        shuf_vs_paralog_subset_of_native_vs_paralog=bool(sep_sets["shuf_vs_paralog"] <= sep_sets["native_vs_paralog"]),
+        n_shuf_vs_paralog=len(sep_sets["shuf_vs_paralog"]),
+        n_native_vs_paralog=len(sep_sets["native_vs_paralog"]),
+        shared_metrics=sorted(sep_sets["shuf_vs_paralog"] & sep_sets["native_vs_paralog"]),
+    )
+
+    # ------------------------------------------------------------------ DUF6590-only 2.0-3.5 A contact sensitivity
+    duf_by_cond = {}
+    for cond in ORDER:
+        vals = [r["contacts_2_0_3_5_duf"] for r in rows if r["condition"] == cond]
+        duf_by_cond[cond] = dict(range=summaries[cond]["ranges"]["contacts_2_0_3_5_duf"],
+                                 median=summaries[cond]["medians"]["contacts_2_0_3_5_duf"],
+                                 mean=summaries[cond]["means"]["contacts_2_0_3_5_duf"],
+                                 values=vals,
+                                 per_model=[dict(model=r["model"], duf_only_pairs=r["contacts_2_0_3_5_duf"],
+                                                 total_pairs=r["contacts_2_0_3_5"],
+                                                 sub2_pairs=r["contacts_lt2_0"])
+                                            for r in rows if r["condition"] == cond])
+    duf_sens = dict(
+        definition="DUF6590-only protein-RNA heavy-atom pairs with 2.0 <= distance < 3.5 A (overlap-removed; "
+                   "contacts_lt3_5 - contacts_lt2_0 restricted to DUF6590 residues: A0A0E0RS31 259-403, I1RW29 204-291)",
+        by_condition=duf_by_cond,
+        native_vs_paralog_separation_holds=bool(duf_by_cond["paralog"]["range"][0] > duf_by_cond["native"]["range"][1]),
+        shuf_vs_paralog_median_flip=dict(shuf_median=duf_by_cond["shuf"]["median"],
+                                         paralog_median=duf_by_cond["paralog"]["median"],
+                                         flipped_vs_total_contacts=bool(duf_by_cond["shuf"]["median"] > duf_by_cond["paralog"]["median"])),
+        models_excluding_any_sub2_pair={cond: int(sum(1 for r in rows if r["condition"] == cond and r["contacts_lt2_0"] == 0))
+                                        for cond in ORDER},
+        note="Native-paralog separation holds in DUF6590-only overlap-removed contacts (paralog 66-116 vs native 31-59), "
+             "while the shuffle-vs-paralog median flips (shuffle 85 vs paralog 83; total contacts: paralog 148 vs shuffle 85). "
+             "Excluding models with any <2.0 A overlap leaves 0 paralog models (3 native, 2 shuf) - removing overlapping "
+             "pairs arithmetically does not establish physical validity of the remaining coordinates.",
+    )
+
     # ------------------------------------------------------------------ ranking trap
     rvals = [r["ranking_score"] for r in rows]
+    rs_by_cond = {c: [r["ranking_score"] for r in rows if r["condition"] == c] for c in ORDER}
+    rd_stats = dict(
+        top={c: round(max(rs_by_cond[c]), 3) for c in ORDER},
+        median={c: round(float(np.median(rs_by_cond[c])), 3) for c in ORDER},
+        mean={c: round(float(np.mean(rs_by_cond[c])), 3) for c in ORDER},
+    )
+    rd_stats["top_order"] = sorted(ORDER, key=lambda c: -rd_stats["top"][c])
+    rd_stats["median_order"] = sorted(ORDER, key=lambda c: -rd_stats["median"][c])
+    rd_stats["mean_order"] = sorted(ORDER, key=lambda c: -rd_stats["mean"][c])
+    rd_stats["median_rank"] = {c: rd_stats["median_order"].index(c) + 1 for c in ORDER}
+    rd_stats["top_rank"] = {c: rd_stats["top_order"].index(c) + 1 for c in ORDER}
+    rd_stats["mean_rank"] = {c: rd_stats["mean_order"].index(c) + 1 for c in ORDER}
+    rd_stats["mean_native_minus_paralog"] = round(rd_stats["mean"]["native"] - rd_stats["mean"]["paralog"], 3)
+
+    fd_dist = {}
+    a0_vals = [r["fraction_disordered"] for r in rows if r["protein_id"] == "A0A0E0RS31"]
+    a0_counts = Counter(a0_vals)
+    fd_dist["A0A0E0RS31"] = {f"{v:.2f}": int(a0_counts[v]) for v in sorted(a0_counts)}
+    fd_dist["A0A0E0RS31_models_by_value"] = {f"{v:.2f}": sorted(f"{r['condition']}_m{r['model']}" for r in rows
+                                                                 if r["protein_id"] == "A0A0E0RS31" and r["fraction_disordered"] == v)
+                                               for v in sorted(a0_counts)}
+    i1_counts = Counter(r["fraction_disordered"] for r in rows if r["protein_id"] == "I1RW29")
+    fd_dist["I1RW29"] = {f"{v:.2f}": int(i1_counts[v]) for v in sorted(i1_counts)}
+
     rt = dict(
         ranking_formula="empirical identity (all 15 models, two-decimal inputs): "
                         "ranking_score = 0.8*ipTM + 0.2*pTM + 0.5*fraction_disordered",
@@ -787,11 +890,15 @@ def main():
                                               and r["ranking_score"] < max(
                                                   x["ranking_score"] for x in rows
                                                   if x["condition"] != "paralog")],
-        paralog_interface_best=True,
-        explanation="all 10 A0A0E0RS31 models have fraction_disordered 0.53 (I1RW29: 0.20-0.23); "
-                    "with the +0.5*fraction_disordered term the 425-aa protein receives ~+0.15-0.17 "
-                    "of ranking_score advantage, outweighing the paralog's higher ipTM (0.36-0.48) "
-                    "and much better PAE/contacts; the best-interface condition (paralog) ranks last",
+        fraction_disordered_distribution=fd_dist,
+        summary_stats_by_condition=rd_stats,
+        explanation="fraction_disordered is 0.53 in 9 of the 10 A0A0E0RS31 models and 0.54 in 1 model "
+                    "(shufRNA m3); I1RW29 is 0.20-0.23. The +0.5*fraction_disordered term gives the 425-aa "
+                    "protein models ~+0.15-0.17 of ranking_score advantage, offsetting the paralog's higher "
+                    "interface prediction confidence (ipTM 0.36-0.48) and much better PAE/contacts. "
+                    "Condition summary is not a universal ranking reversal: top model shuf 0.72 > native 0.69 > "
+                    "paralog 0.60 (paralog 3rd); median shuf 0.67 > paralog 0.57 > native 0.54 (paralog 2nd); "
+                    "mean shuf 0.638 > native 0.562 vs paralog 0.560 (difference 0.002).",
     )
     # sanity: the ranking score increasing with ipTM within condition
     assert rt["top_model"]["condition"] == "shuf" and rt["top_model"]["model"] == 0
@@ -809,6 +916,7 @@ def main():
             plddt_nonduf_mean=summaries[cond]["stats"]["plddt_nonduf_mean"],
             contact_res_out_duf_union=summaries[cond]["contact_res_out_duf_union"],
         ) for cond in ORDER},
+        duf_2_0_3_5_sensitivity=duf_sens,
         note="per-nucleotide contact table: results/contacts_per_nucleotide_15.csv; "
              "nt 5-11 carry the AUACGUU motif in the native 15-mer (native and paralog conditions); "
              "scissile bond region = nt 6-7 (U6|A7); DUF6590 = 259-403 (A0A0E0RS31), 204-291 (I1RW29)",
@@ -819,8 +927,8 @@ def main():
         package="publish/conj186-auacguu-rna-audit",
         title="Claude Conjecture #186 independent computational audit — A0A0E0RS31 (DUF6590) x AU|ACGUU 7-nt RNA, AF3 3 conditions x 5 models = 15 models (template-free)",
         author="Gilboda (@gilboda1), Ph.D.", orcid="0009-0007-7658-6561",
-        version="1.0.0", date=DATE, update=UPDATE_TS,
-        status="local preprint package — single local git commit; no GitHub push, no Release, no Zenodo deposit; DOI pending (local build)",
+        version=VERSION, date=DATE, update=UPDATE_TS,
+        status="v1.2.0 local revision — local-only commit, not pushed; GitHub main remains v1.1.0; published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265); v1.2.0 has no GitHub Release or Zenodo record",
         conjecture=dict(
             id=186, version=1, released_at="2026-12-17T16:20:51Z", status="conjecture/Open",
             title="Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments",
@@ -868,9 +976,24 @@ def main():
         ranges_means=summaries,
         models=rows,
         comparisons=comparisons,
+        separation_subset_check=subset_check,
         clash_analysis=clash,
         ranking_score_inversion=rt,
         contact_topology=topo,
+        audit_scope_limits=[
+            "actual DUF6590 nuclease activity",
+            "AUACGUU sequence specificity",
+            "self-transcript preference",
+            "circRNA biogenesis mechanism",
+            "I1RW29 binding affinity superiority",
+        ],
+        audit_scope_statement="This audit cannot adjudicate (a) actual DUF6590 nuclease activity, (b) AUACGUU sequence specificity, "
+                               "(c) self-transcript preference, (d) circRNA biogenesis mechanism, or (e) I1RW29 binding affinity superiority. "
+                               "It only reports AF3 prediction confidence differences across three single-seed inputs.",
+        planned_follow_up=dict(status="PENDING — NOT YET RUN",
+                               description="Cross-seed replication for the existing Native and Paralog inputs "
+                                           "(2 AF3 shots planned for 2026-12-29 09:00 KST) to disentangle seed variance "
+                                           "from intrinsic protein differences before attempting 1-nt swaps or length trims."),
         counts=dict(
             native=dict(n_models=5, iptm_ge_0_40=summaries["native"]["n_iptm_ge_0_40"],
                         pae_min_le_10=summaries["native"]["n_pae_min_le_10"],
@@ -892,7 +1015,17 @@ def main():
             global_min_dist=clash["global_min_dist"],
             ranking_max=rt["max_by_condition"],
             ranking_top=[rt["top_model"]["condition"], rt["top_model"]["model"]],
-            fraction_disordered={"A0A0E0RS31": 0.53, "I1RW29": [0.2, 0.23]},
+            fraction_disordered={"A0A0E0RS31": {"0.53": 9, "0.54": 1, "0.54_models": ["shuf_m3"]},
+                                  "I1RW29": [0.2, 0.23]},
+            separation_direction={k: comparisons[k]["separation_direction"]
+                                   for k in ("native_vs_shuf", "native_vs_paralog", "shuf_vs_paralog")},
+            shuf_vs_paralog_subset_of_native_vs_paralog=bool(subset_check["shuf_vs_paralog_subset_of_native_vs_paralog"]),
+            ranking_summary_stats=rd_stats,
+            duf_2_0_3_5=dict(native={"range": duf_by_cond["native"]["range"], "median": duf_by_cond["native"]["median"]},
+                             shuf={"range": duf_by_cond["shuf"]["range"], "median": duf_by_cond["shuf"]["median"]},
+                             paralog={"range": duf_by_cond["paralog"]["range"], "median": duf_by_cond["paralog"]["median"]},
+                             models_excluding_any_sub2_pair=duf_sens["models_excluding_any_sub2_pair"]),
+            cef74056_1=prov["cef74056_1_annotation"],
         ),
         created_by="scripts/01_analyze_15models.py",
         update_ts=UPDATE_TS,
@@ -911,7 +1044,9 @@ def main():
             "plddt_protein_CA", "plddt_protein_all", "plddt_protein_residue_median",
             "plddt_duf_mean", "plddt_nonduf_mean", "plddt_rna_all", "plddt_rna_P",
             "plddt_rna_median", "contacts_lt3_5", "contacts_lt4_0", "contacts_lt2_0",
-            "contacts_lt1_5", "min_prot_rna_dist", "n_contact_res", "n_contact_res_in_duf",
+            "contacts_lt1_5", "contacts_2_0_3_5", "contacts_2_0_3_5_duf",
+            "contacts_lt3_5_duf", "contacts_lt2_0_duf",
+            "min_prot_rna_dist", "n_contact_res", "n_contact_res_in_duf",
             "n_contact_res_out_duf", "contact_pairs_duf", "contact_pairs_out_duf",
             "n_contact_nts", "rna_pos5_11_contacts", "rna_pos5_11_contact_frac",
             "scissile_contacts", "ma_template_rows", "n_tokens", "atoms_A", "atoms_B",

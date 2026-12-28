@@ -1,6 +1,6 @@
 # #186 — Sequence provenance note (A0A0E0RS31 downstream AU|ACGUU; paralog I1RW29)
 
-**업데이트: 2026-12-28 18:55 KST** · Version 1.0.0 (local build; DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-28 22:45 KST** · Version 1.2.0 (local revision; not pushed — GitHub main v1.1.0; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
 
 This note records how the 15-nt RNA and its controls were derived from public genome records (Phase 1),
 separate from the AF3 analysis (Phase 2). It is the packaged record behind `data/HG970332_down_6119400_6119920.fa`
@@ -8,8 +8,8 @@ and `data/HG970333_down_1565400_1566140.fa`. Numbers below are re-derived by `sc
 
 ## 1. A0A0E0RS31 (representative DUF6590 of *Fusarium graminearum* PH-1)
 
-- UniProt: **A0A0E0RS31** (TrEMBL; 425 aa; gene FGRAMPH1_01T04499; EMBL CEF74056.1; DUF6590 259–403; disordered 70–149, 199–233; snapshot `data/uniprot_A0A0E0RS31.json`).
-- EMBL/ENA: **HG970332.2** chromosome 1, complete genome; gene on the **complement** strand at 6,119,917..6,120,253.
+- UniProt: **A0A0E0RS31** (TrEMBL; 425 aa; gene FGRAMPH1_01T04499; EMBL CDS CEF74056.1; DUF6590 259–403; disordered 70–149, 199–233; snapshot `data/uniprot_A0A0E0RS31.json`).
+- EMBL/ENA: **HG970332.2** chromosome 1, complete genome. **CDS CEF74056.1 annotation (verified v1.2.0): 9 exons, total CDS 1,278 nt, full genomic span 6,119,917–6,121,664 on the complement strand** (exons 6,119,917..6,120,253 = 337 nt [first exon], 6,120,299..6,120,444, 6,120,494..6,120,534, 6,120,587..6,120,682, 6,120,738..6,120,887, 6,120,942..6,120,995, 6,121,055..6,121,267, 6,121,360..6,121,503, 6,121,568..6,121,664). *Correction:* 6,119,917..6,120,253 is the first exon only, not the full gene; the gene start, the **93-nt gap**, and the **15-nt RNA extraction remain valid** (see below).
 - Stop codon (gene direction, complement strand): **6,119,917–6,119,919**.
 - Downstream window fetched: HG970332.2 **6,119,400–6,119,920** (plus strand, 521 nt; `data/HG970332_down_6119400_6119920.fa`).
   Reverse-complemented to gene direction (521 nt), the DNA motif **ATACGTT** starts at **reverse-complement index 97 (0-based)**.

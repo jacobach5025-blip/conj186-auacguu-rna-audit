@@ -1,12 +1,12 @@
-# Claude Conjecture #186 독립 컴퓨테이션 감사 — DUF6590(A0A0E0RS31) × AU|ACGUU RNA: AF3 3조건 × 5모델 = 15모델 (이중 역전, template-free) — v1.0.0 공개 프리프린트 (Zenodo Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · v1.1.0 Major Revision GitHub main 반영 (2026-12-28 20:45 KST; Release v1.0.0·기존 DOI 유지)
+# Claude Conjecture #186 독립 컴퓨테이션 감사 — DUF6590(A0A0E0RS31) × AU|ACGUU RNA: AF3 3조건 × 5모델 = 15모델 (이중 역전, template-free) — v1.0.0 공개 프리프린트 (Zenodo Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · v1.2.0 로컬 수학·통계 교정 (2026-12-28 22:45 KST; 로컬 커밋만, push 없음 — GitHub main v1.1.0 유지; Release v1.0.0·기존 DOI 유지)
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25713266-brightgreen.svg)](https://doi.org/10.5281/zenodo.25713266)
 [![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.25713265-blue.svg)](https://doi.org/10.5281/zenodo.25713265)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg)](https://orcid.org/0009-0007-7658-6561)
 
-**업데이트: 2026-12-28 20:45 KST** · **Version 1.1.0 — Major Revision GitHub main 반영 (Release v1.0.0·기존 DOI 유지; v1.1.0 Release·Zenodo 없음)** · **공개 기록: v1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266)** · **Concept DOI: [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)** (all versions)
+**업데이트: 2026-12-28 22:45 KST** · **Version 1.2.0 — 로컬 수학·통계 교정 (로컬 커밋만, push 없음 — GitHub main v1.1.0 유지; Release v1.0.0·기존 DOI 유지; v1.2.0 Release·Zenodo 없음)** · **공개 기록: v1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266)** · **Concept DOI: [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)** (all versions)
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
-**Status:** 공개 기록 v1.0.0 — GitHub [jacobach5025-blip/conj186-auacguu-rna-audit](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0) (id 500668240) · Zenodo record [25713266](https://zenodo.org/records/25713266) (v1.0.0). **v1.1.0 Major Revision (2026-12-28 20:45 KST; GitHub main 반영 — Release v1.0.0·기존 DOI 10.5281/zenodo.25713266 무변경, v1.1.0 Release·Zenodo 없음):** 초록 내부 불일치 제거(결합·친화도 주장 철회 → 계면 예측 신뢰도만), `has_clash = 0.0`을 전역 충돌 임계치 이하 국소 중첩으로 재정의, 2.0–3.5 Å 접촉 재계산 병기, 단일 seed(실질 n=1) 한계 최상단 명시, 5/5·25/25·17/29를 탐색적 기술 분리로 격하, `ranking_score`를 공식 산식상 예상되는 계면 지표와의 불일치로 재정의. v1.0.0 과학 수치 무변경; `MANUSCRIPT_KO.pdf` 국문 PDF는 v1.1.0 용어·본문으로 재빌드(전 페이지 `업데이트: 2026-12-28 20:45 KST`), `figures/`·`inputs/`·수치 `results/`는 v1.0.0 빌드 그대로.
+**Status:** 공개 기록 v1.0.0 — GitHub [jacobach5025-blip/conj186-auacguu-rna-audit](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0) (id 500668240) · Zenodo record [25713266](https://zenodo.org/records/25713266) (v1.0.0). **v1.2.0 로컬 교정 (2026-12-28 22:45 KST; 로컬 커밋만, NOT pushed — GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 10.5281/zenodo.25713266 무변경, v1.2.0 Release·Zenodo 없음):** fig2·fig3를 중립적 계면 예측 신뢰도·전역 충돌 임계치 용어로 재생성하고 `MANUSCRIPT_KO.pdf`를 새 그림으로 재빌드; 원 난제의 한계와 이 감사가 시험할 수 있는 범위를 분리; 17/29 방향성 분해(paralog 우세 14 · native 우세 2 [DUF 도메인 pLDDT, <2.0 Å 겹침 수] · 무방향 1)와 12/12 shuf-vs-paralog 부분집합 강조; `fraction_disordered`를 0.53 9모델 · 0.54 1모델(shufRNA m3)로 정정; ranking은 top·median·mean을 나란히 보고(paralog 3위/2위/동률); CEF74056.1을 9 CDS exon, 총 CDS 1,278 nt, 전체 범위 6,119,917–6,121,664로 정정; DUF6590 한정 겹침 제거 접촉 민감도 추가; 코드·패키지 재현성 버그 수정; 교차 seed 후속 실험을 대기(pending, 미실행)로 명시. v1.0.0 공개 기록의 과학 수치 자체는 그대로다. `MANUSCRIPT.md`·`README.md`·`CITATION.cff`·`NOTICE.md`·`docs/`·`results/`·`figures/`·`MANUSCRIPT_KO.pdf` 모두 v1.2.0 기준으로 갱신(모든 문서·PDF 페이지 `업데이트: 2026-12-28 22:45 KST`).
 **동반 방법론 프리프린트:** Gilboda (@gilboda1), Ph.D. — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*, v1.0.0, 2026-12-28, DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162) (Concept DOI [10.5281/zenodo.25705161](https://doi.org/10.5281/zenodo.25705161)).
 **Licence:** 문서·스크립트·그림·파생 데이터·입력 JSON CC BY 4.0 (`LICENSE`, `LICENSE-DATA`) · AF3 파생 지표는 AlphaFold Server Output Terms of Use (`terms_of_use.md`) — AF3 원시 출력(mmCIF·full-data·PAE 행렬·MSA)은 재배포하지 않음.
 **English manuscript:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Korean PDF:** [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) (14쪽) · **Audit notice:** [`NOTICE.md`](NOTICE.md) · **기계판독 수치:** [`results/summary_metrics.json`](results/summary_metrics.json)
@@ -20,7 +20,7 @@
 **Claude Conjecture #186** (*Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments*, Version 1, released 2026-12-17T16:20:51Z, <https://conjectures.claude.com/genome-gazing/186>, status conjecture/Open, `content_sha256 21c08e1e…9fe3`)에 대한 **독립 컴퓨테이션 감사**다. 원문은 일부 사상균에서 7-nt 모티프 **AU|ACGUU**의 두 번째 본드 절단과 상류 조각의 원형화를 제안하고, 약하게 **DUF6590** (Pfam PF20233, 서열특이 endoribonuclease MazF 유사 fold로 *예측*)을 절단 효소 후보로 지목한다. 원문은 RNA-seq 원형 junction(원문: *F. graminearum* 1,181개/221자리, *N. crassa* 406, *T. reesei* 278, *F. asiaticum* 246; ±9 nt 대조 1–2), *Clonostachys* 5′-end(87/204 자리, 43%), ortholog 보존(248 vs 52.8), genus 수(31/54), *Clonostachys* DUF6590 mRNA 자체의 5′-end peak(756 reads)를 보고하나 **구조 모델은 없다**.
 
 1. **1단계 — 서열·좌표·기록 범위** (`docs/sequence_provenance_2026-12-28.md`, `docs/prior_audit_scope_2026-12-28.md`, 스냅샷 `data/`):
-   - *F. graminearum* PH-1 **A0A0E0RS31** (425 aa; FGRAMPH1_01T04499; HG970332.2 complement 6,119,917..6,120,253; DUF6590 259–403): stop codon **6,119,917–6,119,919**, DNA 모티프 **ATACGTT**(RNA AUACGUU)는 minus 가닥 **6,119,823–6,119,817** — stop codon 끝과 모티프 시작 사이 **93 nt** (모티프 시작 = stop 이후 **94번째 염기**). 15-nt 창 6,119,827–6,119,813 = **`AUAUAUACGUUCCUC`** (5′ flank AUAU + **AUACGUU** nt 5–11 + 3′ flank CCUC; 절단 본드 U6\|A7 = U2\|A3).
+   - *F. graminearum* PH-1 **A0A0E0RS31** (425 aa; FGRAMPH1_01T04499; HG970332.2 complement; CDS CEF74056.1: 9 exon, 총 CDS 1,278 nt, 전체 범위 6,119,917–6,121,664 [첫 exon 6,119,917..6,120,253 = 337 nt]; DUF6590 259–403): stop codon **6,119,917–6,119,919**, DNA 모티프 **ATACGTT**(RNA AUACGUU)는 minus 가닥 **6,119,823–6,119,817** — stop codon 끝과 모티프 시작 사이 **93 nt** (모티프 시작 = stop 이후 **94번째 염기**). 15-nt 창 6,119,827–6,119,813 = **`AUAUAUACGUUCCUC`** (5′ flank AUAU + **AUACGUU** nt 5–11 + 3′ flank CCUC; 절단 본드 U6\|A7 = U2\|A3).
    - 같은 게놈의 두 번째 DUF6590 복사본 **I1RW29** (364 aa; FGRAMPH1_01T10073; HG970333.1 complement 1,566,139..1,567,233; DUF6590 204–291): 하류 741-nt 창(gene direction)에 **ATACGTT도 ACGUU도 없음** → **모티프 부재 paralog 교환 대조**. 두 단백질은 전장 정렬 identity **16.2%**(452 정렬 열), 최고 국소 블록 55 aa 23.6% — 같은 DUF6590/PF20233 주석의 **먼 paralog**다.
    - 5차 웨이브 스카우팅 시점(2026-12-28 17:37–18:00 KST)에 확인한 공개 인덱스(DataCite·Zenodo·GitHub repo/issue·Europe PMC·OpenAlex·Crossref·허브 목록·웹)에서 **선행 독립 감사 0팀** (범위 한정, 우선권 주장 아님; GitHub code search 미인증 401 = 미확인). 원문 RNA-seq 통계는 **재계산하지 않음**.
 2. **2단계 — AF3 3조건 × 5모델 = 15모델, 전부 `useStructureTemplate: false`**:
@@ -37,6 +37,10 @@
 - **모든 지표는 원시 출력에서 코드로 재계산** → `results/summary_metrics.json` + CSV 4종 + `results/sha256_manifest.txt`.
 
 **주장하지 않는 것:** 난제의 반증; 생체 내 절단·결합·촉매 부재; 결합 강도·친화도(AF3는 결합·친화도를 측정하지 않음); DUF6590의 인과적 효소 동정; 원문 RNA-seq 통계의 재현; 우선권.
+
+**이 감사가 판정할 수 없는 것 (원 난제의 한계와 감사 범위 분리):** (a) DUF6590의 실제 nuclease 활성, (b) AUACGUU 염기서열 특이성, (c) 자기 전사체(self-transcript) 선호, (d) circRNA 생합성 기전, (e) I1RW29 결합 친화도 우위. 이 감사는 **세 단일-seed 입력 사이의 AF3 예측 신뢰도 차이만** 보고한다.
+
+**계획된 후속 실험 (대기 — 아직 실행 안 함):** 기존 Native·Paralog 입력의 교차 seed 반복(2회 AF3 shot, 2026-12-29 09:00 KST 예정)으로 seed 분산과 단백질 고유 차이를 분리한 뒤 1-nt 교체·길이 절단을 시도한다.
 
 **단일 seed 한계(우선 명시):** AF3 조건당 seed 1개(186001/186002/186003), 5모델은 그 한 seed의 확산 표본 5개 — **실질 n=1/조건**이다. 조건 효과와 seed 효과는 분리되지 않으며, 이 문서의 5/5·25/25·17/29는 독립 검증 횟수가 아닌 **탐색적 기술 분리(exploratory descriptive separation)**다. 모든 값은 AF3 계면 예측 신뢰도 지표이며 결합·친화도 측정값이 아니다.
 
@@ -64,8 +68,8 @@
 | fraction_disordered | 0.53–0.53 | 0.53–0.54 | 0.20–0.23 |
 
 - **역전 1 (native vs 셔플):** 모티프를 가진 native RNA는 조성 동일 셔플보다 계면 예측 신뢰도가 높지 않다 — 중앙값 ipTM 0.23 vs 0.40, RNA pLDDT 27.6 vs 34.4, PAE 최소 15.5 vs 9.4 Å, 접촉 36 vs 85(2.0–3.5 Å 접촉 중앙값 34 vs 85). **비교한 29개 지표 중 완전 5-vs-5 범위 분리는 0개**(모든 범위 겹침; 셔플 m4=ipTM 0.18/PAE 17.8 Å/접촉 0쌍으로 저신뢰) — 반전은 **분포 수준**의 탐색적 기술이며 5-vs-5 완전 분리로 과장하지 않는다.
-- **역전 2 (native vs paralog):** 모티프 부재 paralog I1RW29 + native RNA가 **PAE A→B 최소 25/25 교차쌍 완전 범위 분리**(5.6–8.5 vs 8.6–15.9 Å; 단측 정확 순열확률 1/252 if exchangeable; 탐색적 기술, 독립 검증 횟수 아님), **접촉 <3.5 Å 완전 분리 25/25**(108–201 vs 31–87), **2.0–3.5 Å 접촉 98–177 vs 31–83 완전 분리 25/25**(<2.0 Å 비물리적 쌍 제외), PAE 중앙값 −10 Å, pTM 0.57–0.59 vs 0.44, Cα pLDDT 25/25. 비교 29개 지표 중 **17개 완전 5-vs-5 범위 분리** — 계면 지표는 전부 paralog 우세(DUF 도메인 pLDDT만 native 약간 높음). **이는 AF3 계면 예측 신뢰도 차이일 뿐 실제 결합 강도·친화도 우위 주장은 철회/유보한다(AF3는 결합·친화도를 측정하지 않음).**
-- 비교: `native_vs_shuf` 완전 분리 0/29 · `native_vs_paralog` 17/29 · `shuf_vs_paralog` 12/29. 이 수치들은 탐색적 기술 분리이며 독립 검증 횟수가 아니다.
+- **역전 2 (native vs paralog):** 모티프 부재 paralog I1RW29 + native RNA가 **PAE A→B 최소 25/25 교차쌍 완전 범위 분리**(5.6–8.5 vs 8.6–15.9 Å; 단측 정확 순열확률 1/252 if exchangeable; 탐색적 기술, 독립 검증 횟수 아님), **접촉 <3.5 Å 완전 분리 25/25**(108–201 vs 31–87), **2.0–3.5 Å 접촉 98–177 vs 31–83 완전 분리 25/25**(<2.0 Å 비물리적 쌍 제외), PAE 중앙값 −10 Å, pTM 0.57–0.59 vs 0.44, Cα pLDDT 25/25. 비교 29개 지표 중 **17개 완전 5-vs-5 범위 분리 — paralog 우세 14, native 우세 2(DUF 도메인 pLDDT, <2.0 Å 겹침 수), 무방향 1(`fraction_disordered`)**. **shuf-vs-paralog를 분리하는 12/12 지표는 이 17개 지표의 진부분집합**이어서, 이 분리는 RNA 모티프 동일성보다 단백질 고유 차이를 시사한다. DUF6590 한정 2.0–3.5 Å 접촉은 native 31–59(중앙값 34), shufRNA 0–113(85), paralog 66–116(83) — native–paralog 분리는 유지되나 shufRNA–paralog 중앙값은 뒤집히고(85 vs 83), <2.0 Å 겹침이 있는 모델을 제외하면 paralog 모델은 0개가 남는다(3 native, 2 shufRNA). **이는 AF3 계면 예측 신뢰도 차이일 뿐 실제 결합 강도·친화도 우위 주장은 철회/유보한다(AF3는 결합·친화도를 측정하지 않음).**
+- 비교: `native_vs_shuf` 완전 분리 0/29 · `native_vs_paralog` 17/29 (paralog 우세 14 · native 우세 2 · 무방향 1) · `shuf_vs_paralog` 12/29 (paralog 우세 10 · shufRNA 우세 1 · 무방향 1; 12/12 모두 17개의 부분집합). 이 수치들은 탐색적 기술 분리이며 독립 검증 횟수가 아니다.
 
 ### 2.2 `has_clash = 0.0` 전역 플래그 vs 2.0 Å 미만 국소 겹침 — 10/15 모델에서 전역 충돌 임계치 이하 국소 중첩
 
@@ -81,8 +85,9 @@ AF3 공식 정의상 `has_clash`는 대규모 충돌 판정 플래그다(한 체
 - 최소: **paralog m1 0.76 Å** (42PHE CD2–nt4 U P; <1.5 Å 14쌍), paralog m0 0.96 Å, paralog m2 0.97 Å; shufRNA m1 1.15 Å; native m0 1.55 Å (419HIS CD2–nt15 C O3').
 - 겹침 다발 잔기: res 218 (18쌍), res 42 (17쌍), res 279 (9쌍), res 240 (6쌍), res 242 (4쌍). 전체 78쌍: `results/clashes_15.csv`.
 - **2.0–3.5 Å 재계산(<2.0 Å 제외):** native 31–83 (med 34; 평균 43.4), shufRNA 0–113 (med 85; 평균 74.6; 4/5 81–113), paralog 98–177 (med 148; 평균 140.2) — `results/models_15.csv`의 `contacts_lt3_5 − contacts_lt2_0`(mmCIF 좌표에서 직접 재유도와 일치). <2.0 Å 쌍을 제외해도 native–paralog 분리(98 > 83, 25/25)와 native 중앙값(34) < 셔플 중앙값(85)이 유지되어 분리가 중첩 때문만은 아니며, 중첩 좌표 자체의 물리적 신뢰성 한계는 남는다.
+- **DUF6590 한정 겹침 제거 민감도(2.0–3.5 Å):** native 31–59(중앙값 34; 평균 38.6), shufRNA 0–113(85; 74.6), paralog 66–116(83; 90.2; 모델별 66, 108, 116, 83, 78). native–paralog 분리 유지(paralog 최소 66 > native 최대 59), **shufRNA–paralog 중앙값은 뒤집힘(85 vs 83)**(전체 접촉 중앙값은 paralog 154 vs shufRNA 85). **<2.0 Å 겹침이 있는 모델을 제외하면 paralog 모델은 0개**(native 3, shufRNA 2) — 겹치는 쌍을 산술적으로 제거하는 것은 나머지 좌표의 물리적 타당성을 확립하지 못한다.
 
-### 2.3 `ranking_score`–계면 지표 불일치 — 공식 산식상 예상되는 순위 역전(알고리즘 결함 아님)
+### 2.3 `ranking_score`–계면 지표 불일치 — top/median/mean 요약을 나란히 보고(공식 산식상 예상, 알고리즘 결함 아님)
 
 | 조건 | m0 | m1 | m2 | m3 | m4 | 최고 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -90,8 +95,9 @@ AF3 공식 정의상 `has_clash`는 대규모 충돌 판정 플래그다(한 체
 | shufRNA | **0.72** | 0.69 | 0.67 | 0.61 | 0.50 | **0.72** |
 | paralog | 0.60 | 0.60 | 0.57 | 0.53 | 0.50 | 0.60 |
 
-- 15개 중 1위는 **shufRNA m0 (0.72)**, 최고 계면 예측 신뢰도 조건 **paralog는 최하위(0.60)**. 원인은 `fraction_disordered` 0.53 (A0A0E0RS31 10모델 전부) vs 0.20–0.23 (I1RW29 5모델).
-- 15개 요약 전부에서 공식 AF3 산식 **`ranking_score = 0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash`**(여기서 has_clash=0)가 성립(최대 |잔차| 0.007, 소수 2자리 입력) — +0.5·fd 항이 425-aa 모델에 ≈+0.15–0.17 이점을 주어 paralog의 더 높은 ipTM·더 낮은 PAE·더 많은 접촉을 누른다. 이는 순위 점수와 계면 지표 간 불일치이며 알고리즘 결함이 아니다.
+- **조건 요약 3종을 나란히 비교(선택 편향 방지):** 최고 모델 기준 `shuf 0.72 > native 0.69 > paralog 0.60`(paralog **3위**), 중앙값 기준 `shuf 0.67 > paralog 0.57 > native 0.54`(paralog **2위**), 평균 기준 `shuf 0.638 > native 0.562 ≈ paralog 0.560`(차이 **0.002**). 따라서 “모든 모델에서 보편적 순위 역전”으로 일반화하지 않는다.
+- 원인은 `fraction_disordered`: **A0A0E0RS31 10모델 중 9모델 0.53, 1모델(shufRNA m3) 0.54** vs I1RW29 5모델 0.20–0.23.
+- 15개 요약 전부에서 공식 AF3 산식 **`ranking_score = 0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash`**(여기서 has_clash=0)가 성립(최대 |잔차| 0.007, 소수 2자리 입력) — +0.5·fd 항이 425-aa 모델에 ≈+0.15–0.17 이점을 주어 paralog의 더 높은 ipTM·더 낮은 PAE·더 많은 접촉을 상쇄한다(최고 모델 기준 paralog 3위, 중앙값 기준 2위, 평균 기준 native와 0.002 차 동률). 이는 순위 점수와 계면 지표 간 불일치이며 알고리즘 결함이 아니다.
 
 ### 2.4 접촉 토폴로지 (보조 관찰)
 
@@ -110,11 +116,11 @@ AF3 공식 정의상 `has_clash`는 대규모 충돌 판정 플래그다(한 체
 
 1. **단일 seed(의사반복)** — 조건당 seed 1개, 5모델 = 한 seed의 확산 표본 5개(실질 n=1/조건); 조건 효과와 seed 효과 분리 불가; 완전 분리 시 정확 순열확률 1/252는 교환가능성 가정의 기술 통계이며, 5/5·25/25·17/29는 독립 검증 횟수가 아닌 탐색적 기술 분리다.
 2. **짧은 RNA** — 15 nt(4-nt flank); 원문 모티프는 7 nt(AU|ACGUU); 더 긴 RNA·구조 문맥이면 달라질 수 있음.
-3. **단백질 단독 apo · RNA 단독 · 두 번째 seed · 1ntmutRNA 없음** — 1nt 변이 대조(seed 186004)는 NOT EXECUTED.
+3. **단백질 단독 apo · RNA 단독 · 두 번째 seed(예정) · 1ntmutRNA 없음** — 1nt 변이 대조(seed 186004)는 NOT EXECUTED; 기존 Native·Paralog 입력의 교차 seed 반복(2회 AF3 shot, 2026-12-29 09:00 KST)은 **대기(pending), 아직 실행 안 함**.
 4. **원문 RNA-seq 통계 미재계산** — junction 1,181/406/278/246, 87/204, 248 vs 52.8, 31/54 등은 배경 인용만.
 5. **선행 감사 검색은 범위 한정** — 5차 스카우팅 인덱스; GitHub code 401 미확인; 우선권 아님.
 6. **paralog 정의** — I1RW29는 같은 게놈 두 번째 DUF6590/PF20233 복사본이지만 먼 친척(16.2% / 23.6%); gene-swap 대조.
-7. **AF3는 친화도·촉매를 측정하지 않음** — 음성 구조 판독은 난제를 반증하지 않음; AF3 신뢰도 지표는 계면 예측 신뢰도일 뿐 측정된 결합·친화도가 아님; 습식 없음; 동료심사 전; v1.1.0 GitHub main 반영(Release v1.0.0·기존 DOI 유지).
+7. **AF3는 친화도·촉매를 측정하지 않음** — 음성 구조 판독은 난제를 반증하지 않음; AF3 신뢰도 지표는 계면 예측 신뢰도일 뿐 측정된 결합·친화도가 아님; 습식 없음; 동료심사 전; v1.2.0 로컬 교정(로컬 커밋만, push 없음 — GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 유지).
 8. **구조 예측만** — MazF-like 활성부위·절단 미시험; ‘MazF-like fold’는 원문 예측.
 
 ---
@@ -124,7 +130,7 @@ AF3 공식 정의상 `has_clash`는 대규모 충돌 판정 플래그다(한 체
 | 경로 | 내용 |
 | --- | --- |
 | `MANUSCRIPT.md` | 영문 원고 (Abstract·1–7장·부록 A–C) |
-| `MANUSCRIPT_KO.pdf` | 국문 완결 PDF (14쪽; 표지·문서정보표·버전 이력·헤더/푸터에 `업데이트: 2026-12-28 20:45 KST`; v1.1.0 재빌드) |
+| `MANUSCRIPT_KO.pdf` | 국문 완결 PDF (14쪽; 표지·문서정보표·버전 이력·헤더/푸터에 `업데이트: 2026-12-28 22:45 KST`; v1.2.0 재빌드, 재생성 fig2·fig3 포함) |
 | `NOTICE.md`, `CITATION.cff`, `LICENSE`, `LICENSE-DATA`, `terms_of_use.md` | 감사 고지, 인용, 라이선스, AF3 약관 |
 | `results/summary_metrics.json` | 단일 파생 수치 파일 (15모델 행·범위·중앙값·비교·clash·`ranking_score` 불일치·접촉 토폴로지·provenance·입력 검증) |
 | `results/models_15.csv`, `results/clashes_15.csv` (78행), `results/clashes_summary_15.csv`, `results/contacts_per_nucleotide_15.csv` (225행) | 재현 CSV 4종 |
@@ -145,19 +151,19 @@ python3 scripts/01_analyze_15models.py --af3-root ../../research/conjecture-186
 python3 scripts/02_make_fig1_design_and_sequence.py
 python3 scripts/03_make_fig2_double_reversal.py
 python3 scripts/04_make_fig3_clash_and_ranking_trap.py
-CONJ186_UPDATE_TS="2026-12-28 20:45 KST" python3 scripts/05_write_manuscript_md.py
-CONJ186_UPDATE_TS="2026-12-28 20:45 KST" python3 scripts/06_build_ko_pdf.py
+CONJ186_UPDATE_TS="2026-12-28 22:45 KST" python3 scripts/05_write_manuscript_md.py
+CONJ186_UPDATE_TS="2026-12-28 22:45 KST" python3 scripts/06_build_ko_pdf.py
 python3 scripts/07_verify_package.py --write-manifest
 ```
 
 - `01_analyze_15models.py`는 `research/conjecture-186/af3_{nativeRNA,shufRNA,I1RW29_nativeRNA}` 원시 출력(`summary_confidences_*.json`, `full_data_*.json`, `model_*.cif`, `job_request.json`)을 직접 파싱·검증한다(템플릿 `_ma_template` 0, 체인 서열·토큰·원자 수 assert, 요약↔PAE 교차 확인, 서열 provenance 재유도).
-- 스크립트·수치·문서의 `업데이트` 시각은 `CONJ186_UPDATE_TS` 환경변수(기본 `2026-12-28 20:45 KST`)로 일괄 지정한다.
+- 스크립트·수치·문서의 `업데이트` 시각은 `CONJ186_UPDATE_TS` 환경변수(기본 `2026-12-28 22:45 KST`)로 일괄 지정한다.
 
 ---
 
 ## 6. 검증·QA
 
-`scripts/07_verify_package.py`가 패키지 무결성을 검사한다: 필수 파일, 그림 3장(300 dpi PNG + PDF), `results/summary_metrics.json` 내부 일관성(15모델·3조건·`_ma_template` 0·`templates/` 0·체인 검증 15/15·clash 15/15 has_clash=0 vs 10/15 <2.0 Å·78쌍·27쌍 <1.5 Å·최소 0.76 Å·`ranking_score` 불일치·비교 29지표·완전 분리 0/17/12), `results/sha256_manifest.txt` 전 파일 일치, PDF 페이지·스탬프·여백·글리프·금지 문자열, 텍스트 파일의 금지 문자열·시크릿 패턴 0건, git 상태(단일 커밋, 작업 트리 clean).
+`scripts/07_verify_package.py`가 패키지 무결성을 검사한다: 필수 파일, 그림 3장(300 dpi PNG + PDF), `results/summary_metrics.json` 내부 일관성(15모델·3조건·`_ma_template` 0·`templates/` 0·체인 검증 15/15·clash 15/15 has_clash=0 vs 10/15 <2.0 Å·78쌍·27쌍 <1.5 Å·최소 0.76 Å·`ranking_score` 불일치·비교 29지표·완전 분리 0/17/12·방향성 분해 14/2/1·12/12 부분집합·`fraction_disordered` 0.53 9모델+0.54 1모델·DUF 한정 2.0–3.5 Å 접촉·CEF74056.1 1,278 nt/6,119,917–6,121,664), `results/sha256_manifest.txt` 전 파일 일치, PDF 페이지·스탬프·여백·글리프·금지 문자열, 재생성 fig2·fig3 PDF 텍스트의 금지 문구 0건, 텍스트 파일의 금지 문자열·시크릿 패턴 0건, git 상태(branch main, 작업 트리 clean, remote 없음).
 
 ---
 
@@ -170,4 +176,4 @@ python3 scripts/07_verify_package.py --write-manifest
 
 ---
 
-**업데이트: 2026-12-28 20:45 KST** · v1.1.0 GitHub main 반영(Release v1.0.0·기존 DOI 유지; 공개 기록 v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-28 22:45 KST** · v1.2.0 로컬 교정(로컬 커밋만, push 없음 — GitHub main v1.1.0 유지; Release v1.0.0·기존 DOI 유지; 공개 기록 v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

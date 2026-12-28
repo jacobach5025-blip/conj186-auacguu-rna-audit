@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 18:55 KST
+# 업데이트: 2026-12-28 22:45 KST
 """03_make_fig2_double_reversal.py — Figure 2 for the #186 audit.
 
 15 AF3 models (3 conditions x 5 models): the double reversal of the native-motif hypothesis.
@@ -129,7 +129,7 @@ strip_panel(axD, "contacts_lt3_5", "D  Protein–RNA heavy-atom contact pairs < 
                  "within repeat: contacts at motif nt 5–11:  native median 2  ·  paralog median 96  (of <3.5 Å pairs)")
 
 fig.suptitle("Claude Conjecture #186 — AF3 3 conditions × 5 models = 15 models (all template-free): the double reversal\n"
-             "native motif RNA does not outperform a composition-matched shuffle, and the motif-absent paralog binds best",
+             "native motif RNA does not outperform a composition-matched shuffle; higher interface prediction confidence for paralog input (single seed)",
              fontsize=10.6, fontweight="bold", y=0.975, linespacing=1.25)
 fig.text(0.5, 0.030,
          "Each dot = one AF3 model (m0–m4); horizontal bar = median of 5 models; bracket = min–max range. One seed per "

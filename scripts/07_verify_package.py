@@ -1,25 +1,30 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 18:55 KST
-"""07_verify_package.py — verify the #186 local preprint package.
+# 업데이트: 2026-12-28 22:45 KST
+"""07_verify_package.py — verify the #186 local preprint package (v1.2.0).
 
 Checks (no network, read-only except optional --out report / --write-manifest):
   * required files exist; 3 figures (PNG 300 dpi + PDF); 3 executed + 1 NOT EXECUTED input JSON
   * results/summary_metrics.json internal consistency (3 conditions x 5 = 15 models, template-free,
     chain verified 15/15, no chain rearrangement, has_clash 0 in 15/15 vs <2.0 A in 10/15 models,
-    78 pairs <2.0 A, 27 pairs <1.5 A, min 0.76 A, ranking scores 0.72/0.69/0.60, comparisons 0/17/12,
+    78 pairs <2.0 A, 27 pairs <1.5 A, min 0.76 A, ranking scores 0.72/0.69/0.60, comparisons 0/17/12
+    with directional breakdown 14/2/1 and 12/12 subset, fraction_disordered 0.53 x9 + 0.54 x1,
+    DUF-only 2.0-3.5 A sensitivity, CEF74056.1 9 exons / 1,278 nt / 6,119,917-6,121,664,
     provenance coordinates, design sequences etc.)
-  * MANUSCRIPT_KO.pdf: pages (10-14), bytes, SHA-256, per-page update stamp, margin check,
-    glyph coverage per embedded font (0 missing), forbidden string / secret scan
+  * MANUSCRIPT_KO.pdf: pages (10-18), bytes, SHA-256, per-page update stamp, margin check,
+    glyph coverage per embedded font (0 missing), forbidden string / secret scan, v1.2.0 key phrases,
+    embedded figure images identical to the current regenerated PNGs
+  * figure PDFs: no stale wording; regenerated fig2/fig3 wording present
   * text files: update stamp, forbidden degree/exaggeration strings (0 hits), secret patterns (0 hits)
   * results/sha256_manifest.txt: covers every package file except .git/ and the manifest itself;
     every hash matches
-  * git (if repo present): one commit, clean working tree, branch main, no remote, tracked file count
+  * git (if repo present): clean working tree, branch main, no remote, commit count reported
 
 Usage:
   python3 scripts/07_verify_package.py [--out /path/outside/repo.json] [--write-manifest]
 Exit code 0 if all checks pass, 1 otherwise.
 """
 import argparse
+import glob
 import hashlib
 import json
 import os
@@ -33,11 +38,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-28 18:55 KST"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-28 22:45 KST"
 STAMP = f"업데이트: {UPDATE_TS}"
 
-# built from code points so that the literal strings never occur in this package
-FORBIDDEN = ["Pharm\u002eD\u002e", "\uc138\uacc4 \ucd5c\ucd08", "\ucd5c\ucd08", "world\u0027s first", "world\u2019s first"]
+# built from code points/concatenation so that the literal strings never occur in this package
+FORBIDDEN = ["Pharm\u002eD\u002e", "\uc138\uacc4 \ucd5c\ucd08", "\ucd5c\ucd08", "world\u0027s first",
+             "world\u2019s first", "\ubaa8\uc21c", "contra" + "diction", "binds" + " best"]
 
 REQUIRED = [
     "MANUSCRIPT.md", "MANUSCRIPT_KO.pdf", "README.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
@@ -109,6 +115,49 @@ def package_files():
                 continue
             out.append(rel)
     return sorted(out)
+
+
+def discover_font_cmaps():
+    """Cmap of Korean-capable fonts found in env/package/workspace/system locations (may be {})."""
+    dirs = []
+    env = os.environ.get("CONJ186_FONT_DIR")
+    if env:
+        dirs.append(env)
+    dirs += [os.path.join(PKG, "fonts"), FONT_DIR,
+             "/usr/share/fonts", "/usr/local/share/fonts",
+             os.path.expanduser("~/.fonts"), os.path.expanduser("~/.local/share/fonts"),
+             "/Library/Fonts", "/System/Library/Fonts", "/opt/homebrew/share/fonts"]
+    files = []
+    for d in dirs:
+        if d and os.path.isdir(d):
+            for ext in ("ttf", "otf", "TTF", "OTF"):
+                files.extend(glob.glob(os.path.join(d, "**", "*." + ext), recursive=True))
+    try:
+        out = subprocess.run(["fc-list", ":lang=ko", "file"], capture_output=True, text=True,
+                             timeout=10).stdout
+        for line in out.splitlines():
+            path = line.split(":", 1)[0].strip()
+            if path and os.path.isfile(path):
+                files.append(path)
+    except Exception:
+        pass
+    cmaps = {}
+    for f in sorted(set(files)):
+        base = os.path.splitext(os.path.basename(f))[0]
+        try:
+            cm = set(TTFont(f).getBestCmap().keys())
+        except Exception:
+            continue
+        cmaps[base] = cm
+        low = base.lower()
+        if ("kr" in low or "cjk" in low or "nanum" in low):
+            if "sans" in low:
+                for role in ("NotoSansKR-Regular", "NotoSansKR-Medium", "NotoSansKR-Bold"):
+                    cmaps.setdefault(role, cm)
+            if "serif" in low:
+                for role in ("NotoSerifKR-Regular", "NotoSerifKR-SemiBold", "NotoSerifKR-Bold", "NotoSerifKR-Black"):
+                    cmaps.setdefault(role, cm)
+    return cmaps
 
 
 def write_manifest():
@@ -185,6 +234,13 @@ def main():
     n_cmp = {k: cmp_[k]["n_metrics_compared"] for k in
              ("native_vs_shuf", "native_vs_paralog", "shuf_vs_paralog")}
 
+    sep_dir = {k: cmp_[k].get("separation_direction", {}) for k in
+               ("native_vs_shuf", "native_vs_paralog", "shuf_vs_paralog")}
+    ss = rt.get("summary_stats_by_condition", {})
+    duf_sens = D["contact_topology"].get("duf_2_0_3_5_sensitivity", {})
+    fd_dist = rt.get("fraction_disordered_distribution", {})
+    subset_check = D.get("separation_subset_check", {})
+
     def rng_is(cond, key, lo, hi, tol=0.011):
         r = rm[cond]["ranges"][key]
         return abs(r[0] - lo) <= tol and abs(r[1] - hi) <= tol
@@ -214,9 +270,39 @@ def main():
         and rt["top_model"] == {"condition": "shuf", "model": 0, "ranking_score": 0.72}
         and rt["max_by_condition"] == {"native": 0.69, "shuf": 0.72, "paralog": 0.6}
         and rt["max_abs_residual"] <= 0.01
-        and abs(rt["fraction_disordered_by_condition"]["native"]["mean"] - 0.53) < 1e-9
+        and "paralog_interface_best" not in rt
+        and fd_dist.get("A0A0E0RS31") == {"0.53": 9, "0.54": 1}
+        and fd_dist.get("A0A0E0RS31_models_by_value", {}).get("0.54") == ["shuf_m3"]
+        and fd_dist.get("I1RW29") == {"0.20": 1, "0.21": 1, "0.22": 1, "0.23": 2}
+        and (ss.get("top", {}).get("shuf"), ss.get("top", {}).get("native"), ss.get("top", {}).get("paralog")) == (0.72, 0.69, 0.6)
+        and (ss.get("median", {}).get("shuf"), ss.get("median", {}).get("paralog"), ss.get("median", {}).get("native")) == (0.67, 0.57, 0.54)
+        and (ss.get("mean", {}).get("shuf"), ss.get("mean", {}).get("native"), ss.get("mean", {}).get("paralog")) == (0.638, 0.562, 0.56)
+        and ss.get("mean_native_minus_paralog") == 0.002
         and n_cmp == {"native_vs_shuf": 29, "native_vs_paralog": 29, "shuf_vs_paralog": 29}
         and n_sep == {"native_vs_shuf": 0, "native_vs_paralog": 17, "shuf_vs_paralog": 12}
+        and (sep_dir["native_vs_paralog"].get("b_better"), sep_dir["native_vs_paralog"].get("a_better"),
+             sep_dir["native_vs_paralog"].get("nondirectional")) == (14, 2, 1)
+        and sep_dir["native_vs_paralog"].get("a_better_metrics") == ["contacts_lt2_0", "plddt_duf_mean"]
+        and sep_dir["native_vs_paralog"].get("nondirectional_metrics") == ["fraction_disordered"]
+        and (sep_dir["shuf_vs_paralog"].get("b_better"), sep_dir["shuf_vs_paralog"].get("a_better"),
+             sep_dir["shuf_vs_paralog"].get("nondirectional")) == (10, 1, 1)
+        and sep_dir["native_vs_shuf"].get("b_better") == 0 and sep_dir["native_vs_shuf"].get("a_better") == 0
+        and subset_check.get("shuf_vs_paralog_subset_of_native_vs_paralog") is True
+        and len(subset_check.get("shared_metrics", [])) == 12
+        and duf_sens.get("by_condition", {}).get("native", {}).get("range") == [31.0, 59.0]
+        and duf_sens.get("by_condition", {}).get("native", {}).get("median") == 34.0
+        and duf_sens.get("by_condition", {}).get("shuf", {}).get("range") == [0.0, 113.0]
+        and duf_sens.get("by_condition", {}).get("shuf", {}).get("median") == 85.0
+        and duf_sens.get("by_condition", {}).get("paralog", {}).get("range") == [66.0, 116.0]
+        and duf_sens.get("by_condition", {}).get("paralog", {}).get("median") == 83.0
+        and duf_sens.get("native_vs_paralog_separation_holds") is True
+        and duf_sens.get("shuf_vs_paralog_median_flip", {}).get("flipped_vs_total_contacts") is True
+        and duf_sens.get("models_excluding_any_sub2_pair") == {"native": 3, "shuf": 2, "paralog": 0}
+        and D.get("version") == "1.2.0"
+        and "DOI pending" not in D.get("status", "")
+        and D["provenance"].get("cef74056_1_annotation", {}).get("n_cds_exons") == 9
+        and D["provenance"].get("cef74056_1_annotation", {}).get("total_cds_nt") == 1278
+        and D["provenance"].get("cef74056_1_annotation", {}).get("full_span_genomic") == "6,119,917-6,121,664"
         and rng_is("native", "iptm", 0.19, 0.42) and med_is("native", "iptm", 0.23)
         and rng_is("shuf", "iptm", 0.18, 0.45) and med_is("shuf", "iptm", 0.40)
         and rng_is("paralog", "iptm", 0.36, 0.48) and med_is("paralog", "iptm", 0.43)
@@ -255,6 +341,14 @@ def main():
         "global_min_dist": clash["global_min_dist"], "ranking_max": rt["max_by_condition"],
         "ranking_top": rt["top_model"], "ranking_max_abs_residual": rt["max_abs_residual"],
         "comparisons_compared": n_cmp, "comparisons_separation": n_sep,
+        "separation_direction": sep_dir, "subset_check": subset_check,
+        "fraction_disordered_distribution": fd_dist,
+        "ranking_summary_stats": ss,
+        "duf_2_0_3_5_sensitivity": {k: {"range": duf_sens.get("by_condition", {}).get(k, {}).get("range"),
+                                          "median": duf_sens.get("by_condition", {}).get(k, {}).get("median")}
+                                      for k in ("native", "shuf", "paralog")},
+        "models_excluding_any_sub2_pair": duf_sens.get("models_excluding_any_sub2_pair"),
+        "cef74056_1": D["provenance"].get("cef74056_1_annotation"),
         "iptm_medians": {c: rm[c]["medians"]["iptm"] for c in ("native", "shuf", "paralog")},
         "pae_min_ranges": {c: rm[c]["ranges"]["pae_min_A_to_B"] for c in ("native", "shuf", "paralog")},
         "contact_ranges": {c: rm[c]["ranges"]["contacts_lt3_5"] for c in ("native", "shuf", "paralog")},
@@ -272,11 +366,7 @@ def main():
     stamp_pages = 0
     margin_bad = []
     glyph_missing = {}
-    fonts_needed = {}
-    for f in os.listdir(FONT_DIR):
-        if f.startswith("Noto") and f.endswith(".ttf") and "KR" in f:
-            cm = set(TTFont(os.path.join(FONT_DIR, f)).getBestCmap().keys())
-            fonts_needed[f[:-4]] = cm
+    fonts_needed = discover_font_cmaps()
     for i, page in enumerate(doc):
         t = page.get_text()
         full_text.append(t)
@@ -302,16 +392,59 @@ def main():
     pdf_text = "\n".join(full_text)
     forbidden_hits = {s: pdf_text.count(s) for s in FORBIDDEN}
     korean_ok = ("초록" in pdf_text and "논의" in pdf_text and "부록" in pdf_text)
-    pdf_ok = (10 <= pages <= 14 and stamp_pages == pages and not margin_bad and not glyph_missing
-              and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text and korean_ok)
+    required_phrases = ["12/12", "paralog 우세 14", "shufRNA m3", "6,121,664", "1,278", "2026-12-29 09:00",
+                        "0.002", "paralog 3위", "paralog 2위", "31–59", "66–116", "감사 범위 한계", "DUF6590 한정"]
+    phrase_hits = {s: pdf_text.count(s) for s in required_phrases}
+    phrases_ok = all(v > 0 for v in phrase_hits.values())
+    # embedded figure images must be byte-identical to the CURRENT regenerated PNGs
+    from PIL import Image as PILImage
+    embedded = []
+    for page in doc:
+        for img in page.get_images(full=True):
+            pix = pymupdf.Pixmap(doc, img[0])
+            embedded.append((pix.width, pix.height, bytes(pix.samples)))
+    fig_embed = {}
+    for name in ["fig1_design_and_sequence", "fig2_double_reversal_15models", "fig3_clash_and_ranking_trap"]:
+        im = PILImage.open(os.path.join(PKG, "figures", name + ".png")).convert("RGB")
+        target = im.tobytes()
+        fig_embed[name] = any(w == im.width and h == im.height and b == target for w, h, b in embedded)
+    embed_ok = all(fig_embed.values())
+    pdf_ok = (10 <= pages <= 18 and stamp_pages == pages and not margin_bad and not glyph_missing
+              and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text and korean_ok
+              and phrases_ok and embed_ok)
     report["checks"]["pdf"] = {
         "path": os.path.relpath(pdf_path, PKG), "pages": pages, "bytes": os.path.getsize(pdf_path),
         "sha256": sha256(pdf_path), "update_stamp_pages": f"{stamp_pages}/{pages}",
         "stamp_string": STAMP, "margin_out_of_bounds_blocks": len(margin_bad), "margin_examples": margin_bad[:5],
-        "glyph_missing": glyph_missing, "forbidden_hits": forbidden_hits, "nul_chars": pdf_text.count("\x00"),
-        "korean_text_ok": bool(korean_ok),
+        "glyph_missing": glyph_missing, "glyph_check_fonts_found": sorted(fonts_needed.keys()),
+        "forbidden_hits": forbidden_hits, "nul_chars": pdf_text.count("\x00"),
+        "korean_text_ok": bool(korean_ok), "required_phrase_hits": phrase_hits,
+        "embedded_figures_match_current_png": fig_embed, "embedded_figures_ok": bool(embed_ok),
         "first_page_title_snippet": full_text[0][:180].replace("\n", " "), "ok": bool(pdf_ok)}
     if not pdf_ok:
+        report["ok"] = False
+
+    # ---------- figure PDFs: stale wording / v1.2.0 wording
+    stale_fig_terms = ["binds" + " best", "contra" + "diction", "\ubaa8\uc21c", "all 10", "0.53 (all 10)"]
+    figtext = {}
+    try:
+        for name, required in [
+            ("fig2_double_reversal_15models", ["higher interface prediction confidence for paralog input"]),
+            ("fig3_clash_and_ranking_trap", ["local overlaps below the global clash threshold", "0.53 (9/10)",
+                                             "paralog 3rd", "paralog 2nd", "0.002"]),
+        ]:
+            fd = pymupdf.open(os.path.join(PKG, "figures", name + ".pdf"))
+            txt = "\n".join(pg.get_text() for pg in fd)
+            stale = {s: txt.count(s) for s in stale_fig_terms}
+            req = {s: (s in txt) for s in required}
+            figtext[name] = {"text_len": len(txt), "stale_hits": stale, "required_present": req,
+                             "ok": all(v == 0 for v in stale.values()) and all(req.values())}
+        figtext_ok = all(v["ok"] for v in figtext.values())
+    except Exception as e:  # noqa
+        figtext_ok = False
+        figtext["error"] = repr(e)
+    report["checks"]["figures_text"] = {"figures": figtext, "ok": bool(figtext_ok)}
+    if not figtext_ok:
         report["ok"] = False
 
     # ---------- text files: stamp, forbidden, secrets
@@ -386,8 +519,8 @@ def main():
         git_report = {"repo": True, "n_commits": int(commits) if commits.isdigit() else commits, "HEAD": sha,
                       "status_clean": status == "", "tracked_files": len(tracked), "branch": branch,
                       "remotes": remotes.splitlines() if remotes else []}
-        git_ok = (git_report["status_clean"] and git_report["n_commits"] == 1
-                  and branch == "main" and not git_report["remotes"])
+        git_ok = (git_report["status_clean"] and isinstance(git_report["n_commits"], int)
+                  and git_report["n_commits"] >= 1 and branch == "main" and not git_report["remotes"])
     else:
         git_report = {"repo": False, "note": "no .git yet (commit after verification)"}
         git_ok = True
@@ -405,7 +538,8 @@ def main():
     p = report["checks"]["pdf"]
     print(f"\nPDF: pages={p['pages']} bytes={p['bytes']} sha256={p['sha256']}")
     print(f"     stamp {p['update_stamp_pages']} | margin violations {p['margin_out_of_bounds_blocks']} | "
-          f"glyph missing {len(p['glyph_missing'])} | forbidden {p['forbidden_hits']} | korean_ok {p['korean_text_ok']}")
+          f"glyph missing {len(p['glyph_missing'])} | forbidden {p['forbidden_hits']} | korean_ok {p['korean_text_ok']} | "
+          f"phrases_ok {all(v > 0 for v in p['required_phrase_hits'].values())} | embedded_figs_ok {p['embedded_figures_ok']}")
     j = report["checks"]["verification_json"]
     print(f"JSON: models={j['n_models']} conditions={j['conditions']} ma_template={j['ma_template_rows_total']} "
           f"template_dirs={j['n_template_dirs']} chain_verified={j['chain_verified']} has_clash0={j['has_clash_zero_models']}/15 "

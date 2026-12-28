@@ -1,6 +1,6 @@
 # #186 A0A0E0RS31 DUF6590 × AU|ACGUU RNA — AlphaFold Server v3 입력 4종 (실행 3종 · 미실행 1종)
 
-> **업데이트: 2026-12-28 18:55 KST**
+> **업데이트: 2026-12-28 22:45 KST**
 > 작성: Gilboda (@gilboda1), Ph.D. · 로컬 preprint 패키지(`publish/conj186-auacguu-rna-audit/`) · **실행 3종(각 5모델, 15모델) · 미실행 1종(NOT EXECUTED)**
 
 ## 무엇이 들어 있나

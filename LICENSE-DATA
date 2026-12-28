@@ -6,8 +6,8 @@ results/contacts_per_nucleotide_15.csv, data/), the figures (figures/), the
 AF3 input JSON files (inputs/) and the manuscript (MANUSCRIPT.md,
 MANUSCRIPT_KO.pdf) to the extent they are authored works of the author.
 
-Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (published), 2026-12-28.
-업데이트: 2026-12-28 19:14 KST
+Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (published record), 2026-12-28; v1.2.0 local correction 2026-12-28 (local-only commit, not pushed; GitHub main v1.1.0; Release v1.0.0 and existing DOI unchanged).
+업데이트: 2026-12-28 22:45 KST
 
 You are free to:
   • Share — copy and redistribute the material in any medium or format

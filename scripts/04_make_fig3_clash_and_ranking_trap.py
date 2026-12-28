@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 18:55 KST
+# 업데이트: 2026-12-28 22:45 KST
 """04_make_fig3_clash_and_ranking_trap.py — Figure 3 for the #186 audit.
 
 (A) has_clash = 0.0 (15/15 models) vs recomputed protein-RNA heavy-atom pairs <2.0 A
@@ -47,7 +47,7 @@ fig = plt.figure(figsize=(13.6, 9.6))
 gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.0], hspace=0.42, wspace=0.22,
                       left=0.06, right=0.955, top=0.885, bottom=0.085)
 
-# =================================================================== (A) clash contradiction
+# =================================================================== (A) local overlaps below the global clash threshold
 axA = fig.add_subplot(gs[0, :])
 order = [r for cond in CONDS for r in MODELS if r["condition"] == cond]
 xs = np.arange(len(order))
@@ -102,26 +102,29 @@ for cond, mk in [("native", "o"), ("shuf", "s"), ("paralog", "D")]:
     axB.plot(range(5), v, "-", marker=mk, ms=5.2, lw=1.5, color=COL[cond],
              label=f"{LAB[cond]} (max {max(v):.2f})")
 axB.scatter([0], [RT["max_by_condition"]["shuf"]], s=170, facecolor="none", edgecolor=C_RED, lw=1.9, zorder=5)
-axB.annotate("ranking top: shufRNA m0 = 0.72\n> native m0 = 0.69\n> paralog m0 = 0.60 (worst interface)",
-             xy=(0.08, 0.72), xytext=(1.55, 0.705), fontsize=6.0, color=C_RED, fontweight="bold",
-             linespacing=1.25, arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.0))
+axB.annotate("ranking top (m0): shufRNA 0.72\n> native 0.69\n> paralog 0.60 (lowest ranking_score\n   but highest interface confidence)",
+             xy=(0.08, 0.72), xytext=(1.42, 0.735), fontsize=6.0, color=C_RED, fontweight="bold",
+             linespacing=1.2, arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.0))
 axB.set_xticks(range(5))
 axB.set_xticklabels([f"m{i}" for i in range(5)], fontsize=7.0)
 axB.set_xlabel("model index within condition (one seed per condition)", fontsize=7.6)
 axB.set_ylabel("AF3 ranking_score", fontsize=7.8)
-axB.set_ylim(0.44, 0.79)
+axB.set_ylim(0.44, 0.90)
 axB.grid(axis="y", alpha=0.16)
 for s in ("top", "right"):
     axB.spines[s].set_visible(False)
-axB.set_title("B  ranking_score inversion — the best-interface condition (paralog) ranks last",
+axB.set_title("B  ranking_score vs interface metrics — top-model, median and mean summaries differ",
               loc="left", fontsize=8.9, fontweight="bold")
 axB.legend(fontsize=5.9, frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.0))
+ss = RT["summary_stats_by_condition"]
 axB.text(0.012, 0.975,
-         "ranking order at m0:  shufRNA 0.72 > native 0.69 > paralog 0.60\n"
-         "interface quality at m0:  paralog ipTM 0.48, PAE min 5.6 Å, 154 contacts\n"
+         f"top model:  shufRNA {ss['top']['shuf']:.2f} > native {ss['top']['native']:.2f} > paralog {ss['top']['paralog']:.2f}  (paralog 3rd)\n"
+         f"median:     shufRNA {ss['median']['shuf']:.2f} > paralog {ss['median']['paralog']:.2f} > native {ss['median']['native']:.2f}  (paralog 2nd)\n"
+         f"mean:       shufRNA {ss['mean']['shuf']:.3f} > native {ss['mean']['native']:.3f} ≈ paralog {ss['mean']['paralog']:.3f}  (diff {ss['mean_native_minus_paralog']:.3f})\n"
+         "interface metrics at m0:  paralog ipTM 0.48, PAE min 5.6 Å, 154 contacts\n"
          "                          shufRNA ipTM 0.45, PAE min 9.0 Å,  95 contacts\n"
          "                          native  ipTM 0.42, PAE min 8.6 Å,  87 contacts",
-         transform=axB.transAxes, fontsize=5.7, color="#33465C", va="top", ha="left", linespacing=1.28,
+         transform=axB.transAxes, fontsize=5.5, color="#33465C", va="top", ha="left", linespacing=1.25,
          bbox=dict(boxstyle="round,pad=0.28", fc="#F4F7FA", ec="#CBD3DD", lw=0.6))
 
 # =================================================================== (C) decomposition
@@ -154,19 +157,19 @@ axC.set_ylim(0.0, 0.98)
 axC.grid(axis="y", alpha=0.16)
 for s in ("top", "right"):
     axC.spines[s].set_visible(False)
-axC.set_title("C  the trap: +0.5·fraction_disordered outweighs the paralog's better interface",
+axC.set_title("C  +0.5·fraction_disordered outweighs the paralog's higher interface metrics (m0)",
               loc="left", fontsize=8.9, fontweight="bold")
 axC.legend(fontsize=5.4, frameon=True, framealpha=0.9, edgecolor="#CBD3DD", loc="upper left",
            ncol=2, bbox_to_anchor=(0.0, 1.0))
 axC.text(2.52, 0.52,
          f"ranking_score =\n0.8·ipTM + 0.2·pTM\n+ 0.5·fraction_disordered\n\n"
          f"reproduces all 15 summaries\n(max |residual| = {RT['max_abs_residual']:.3f};\n2-decimal inputs)\n\n"
-         f"fraction_disordered:\nA0A0E0RS31 0.53 (all 10)\nI1RW29 0.20–0.23\n\n"
+         f"fraction_disordered:\nA0A0E0RS31 0.53 (9/10), 0.54 (1: shuf m3)\nI1RW29 0.20–0.23\n\n"
          f"⇒ +0.15–0.17 ranking\nadvantage to 425-aa models",
          fontsize=5.5, color="#8A6A2C", va="center", ha="left", linespacing=1.3, fontweight="bold")
 
-fig.suptitle("Claude Conjecture #186 — AF3 15-model audit: the has_clash = 0.0 contradiction (78 sub-2.0 Å pairs)\n"
-             "and the ranking_score inversion driven by fraction_disordered",
+fig.suptitle("Claude Conjecture #186 — AF3 15-model audit: local overlaps below the global clash threshold (78 sub-2.0 Å pairs)\n"
+             "and ranking_score–interface discordance driven by fraction_disordered (official formula)",
              fontsize=10.8, fontweight="bold", y=0.975, linespacing=1.25)
 fig.text(0.5, 0.024,
          "All numbers recomputed from local AF3 outputs by scripts/01_analyze_15models.py → results/summary_metrics.json "
