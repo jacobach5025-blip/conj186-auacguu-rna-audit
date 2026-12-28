@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 18:55 KST
+# 업데이트: 2026-12-28 20:45 KST
 """06_build_ko_pdf.py — Claude Conjecture #186 (A0A0E0RS31 DUF6590 x AU|ACGUU RNA) 국문 PDF 빌더.
 
 ReportLab으로 publish/conj186-auacguu-rna-audit/MANUSCRIPT_KO.pdf를 만든다.
@@ -21,8 +21,8 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 CondPageBreak, Table, TableStyle, Image, KeepTogether, Flowable,
                                 NextPageTemplate)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-28 18:55 KST"
-VERSION = "v1.0.0"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-28 20:45 KST"
+VERSION = "v1.1.0"
 DATADATE = "2026-12-28"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -276,7 +276,7 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, H - 70, "RESEARCH PAPER · PREPRINT", charSpace=2.0)
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR", 7.2)
-    c.drawRightString(W - LM, H - 70, f"데이터 기준일 {DATADATE} (KST) · {VERSION} · 로컬 빌드(미투고 · DOI pending)")
+    c.drawRightString(W - LM, H - 70, f"데이터 기준일 {DATADATE} (KST) · {VERSION} · GitHub main 반영 (Release v1.0.0 · 기존 DOI 유지)")
     c.setStrokeColor(RULE)
     c.setLineWidth(0.7)
     c.line(LM + 4, H - 84, W - LM, H - 84)
@@ -302,7 +302,7 @@ def draw_cover(c, doc):
     c.setFillColor(TERRA_DARK)
     c.setFont("NotoSansKR-Medium", 6.1)
     c.drawString(LM + 4, H - 294,
-                 "— “native 모티프 RNA가 조성 동일 셔플보다 낫지 않고, 모티프 없는 paralog I1RW29가 native RNA를 5/5로 더 잘 결합한다”")
+                 "— “native 모티프 RNA는 조성 동일 셔플보다 높은 계면 예측 신뢰도를 보이지 않고, 모티프 없는 paralog I1RW29가 더 높다 (탐색적 기술 5-vs-5 분리 · 결합·친화도 주장 아님)”")
     c.setFillColor(MUTED)
     c.setFont("NotoSansKR", 6.2)
     c.drawString(LM + 4, H - 310,
@@ -320,14 +320,14 @@ def draw_cover(c, doc):
     c.setLineWidth(0.7)
     c.roundRect(px, py, pw, ph, 3, fill=1, stroke=1)
     stats = [
-        ("native — 모티프 RNA", "ipTM 0.19–0.42 (med 0.23)",
-         "1/5 모델만 ≥ 0.40 · RNA pLDDT med 27.6\nPAE A→B 최소 8.6–15.9 Å (med 15.5)", BLUE),
+        ("native — 모티프 RNA (계면 예측 신뢰도)", "ipTM 0.19–0.42 (med 0.23)",
+         "1/5 모델만 ≥ 0.40 · RNA pLDDT med 27.6\nPAE 최소 8.6–15.9 Å (med 15.5) · 2.0–3.5 Å 접촉 31–83", BLUE),
         ("shufRNA — 조성 동일 셔플", "ipTM 0.18–0.45 (med 0.40)",
-         "3/5 모델 ≥ 0.40 · RNA pLDDT med 34.4\nPAE 최소 9.0–9.4 (3/5) · med 9.4 Å", GOLD_DARK),
-        ("paralog I1RW29 — 모티프 부재", "PAE 최소 5.6–8.5 Å (5/5)",
-         "native 8.6–15.9 Å와 완전 분리 25/25\n접촉 108–201쌍 vs 31–87쌍 (25/25)", GREEN),
-        ("has_clash=0 vs ranking", "10/15 모델 <2.0 Å (78쌍)",
-         "27쌍 <1.5 Å · 최소 0.76 Å · ranking\nshuf m0 0.72 > N 0.69 > P 0.60 (역전)", RED_DARK),
+         "3/5 모델 ≥ 0.40 · RNA pLDDT med 34.4\nPAE 최소 9.0–9.4 (3/5) · 2.0–3.5 Å 접촉 0–113 (med 85)", GOLD_DARK),
+        ("paralog I1RW29 — 모티프 부재", "PAE 최소 5.6–8.5 Å (탐색적 5/5)",
+         "native 8.6–15.9 Å와 완전 범위 분리 25/25\n2.0–3.5 Å 접촉 98–177쌍 vs 31–83쌍", GREEN),
+        ("has_clash=0 vs ranking", "10/15 <2.0 Å 국소 중첩 (78쌍)",
+         "27쌍 <1.5 Å · 최소 0.76 Å · 전역 임계치 이하\nranking은 공식 산식상 계면 지표와 불일치", RED_DARK),
     ]
     colw = pw / 4.0
     for i, (nm, val, sub, col) in enumerate(stats):
@@ -355,9 +355,9 @@ def draw_cover(c, doc):
     c.drawString(LM + 18, H - 545,
                  "“정확한 주장은 ‘HG970332.2에서 ATACGTT가 stop+93 nt(94번째 염기)에 있고, AF3 15모델에서 native 모티프 RNA가")
     c.drawString(LM + 18, H - 558,
-                 "조성 동일 셔플보다 낫지 않으며, 모티프가 없는 paralog I1RW29가 native RNA를 5/5로 더 잘 결합한다’까지다.")
+                 "조성 동일 셔플보다 높은 계면 예측 신뢰도를 보이지 않으며, 모티프가 없는 paralog I1RW29가 더 높은 계면 예측 신뢰도를 보인다(결합·친화도 주장 아님)’까지다.")
     c.drawString(LM + 18, H - 571,
-                 "has_clash=0.0은 겹침이 없음이 아니고, ranking_score는 가장 좋은 계면 조건(paralog)을 최하위로 채점한다.”  — Ⅳ장")
+                 "has_clash=0.0은 전역 임계치 이하 국소 중첩을 표시하지 않는 전역 플래그이고, ranking_score는 공식 산식상 계면 지표와 불일치한다.”  — Ⅳ장")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR", 6.2)
     c.drawString(LM + 18, H - 584, "본 논문 Ⅳ장 논의 요지")
@@ -372,8 +372,8 @@ def draw_cover(c, doc):
     verdicts = [
         ("Phase 1 서열·좌표", "재현 (HG970332.2)", "ATACGTT 6,119,823–6,119,817\nstop+93 nt · 15-nt 일치", GREEN),
         ("native vs 셔플", "모티프 우위 없음", "0/29 지표 완전분리 · 중앙값은\n셔플 우세 (ipTM 0.23→0.40)", BLUE),
-        ("paralog I1RW29", "역전 — 5/5 우세", "PAE 최소·접촉 25/25 완전 분리\n모티프 부재 유전자가 더 결합", GOLD_DARK),
-        ("has_clash=0 / ranking", "모순 · 역전 적발", "10/15 <2.0 Å (78쌍, 0.76 Å)\n+0.5·fd가 순위를 뒤집음", RED_DARK),
+        ("paralog I1RW29", "역전 — 탐색적 5/5 우세", "PAE 최소·접촉 25/25 완전 범위 분리\n모티프 부재 유전자의 계면 예측 신뢰도가 더 높음", GOLD_DARK),
+        ("has_clash=0 / ranking", "전역 임계치 · 지표 불일치", "10/15 <2.0 Å 국소 중첩 (78쌍, 0.76 Å)\n공식 산식 0.8·ipTM+0.2·pTM+0.5·fd−100·has_clash", RED_DARK),
     ]
     vw4 = vw / 4.0
     for i, (h, deg, verdict, col) in enumerate(verdicts):
@@ -414,11 +414,11 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, 106, "문서 성격 · 자원 유형")
     c.setFillColor(NAVY)
     c.setFont("NotoSansKR-Medium", 7.2)
-    c.drawString(LM + 4, 89, "로컬 프리프린트 패키지(Preprint, 미투고 · DOI pending) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · 작성: Gilboda (@gilboda1), Ph.D.")
+    c.drawString(LM + 4, 89, "프리프린트 패키지(Preprint) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · v1.1.0 GitHub main (Release v1.0.0·기존 DOI 유지) · Gilboda (@gilboda1), Ph.D.")
     c.setFillColor(GOLD_DARK)
     c.setFont("NotoSansKR-Bold", 5.9)
     c.drawString(LM + 4, 72,
-                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색된 공개 인덱스)  ·  local build / DOI pending")
+                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색된 공개 인덱스)  ·  GitHub main 반영 (Release v1.0.0 · 기존 DOI 유지)")
     c.setStrokeColor(RULE_LIGHT)
     c.line(LM + 4, 56, W - LM, 56)
     c.setFillColor(LIGHT)
@@ -444,7 +444,7 @@ def _header_footer(c, doc):
     c.setFillColor(LIGHT)
     c.setFont("NotoSansKR", 5.9)
     c.drawString(LM, 33,
-                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  로컬 패키지(미투고 · DOI pending)  ·  AF3 Terms 적용  ·  의료 조언 아님")
+                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  GitHub main 반영 · Release v1.0.0 (기존 DOI 유지)  ·  AF3 Terms 적용  ·  의료 조언 아님")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR-Bold", 7.7)
     c.drawRightString(W - RM, 32.5, f"{doc.page:02d}")
@@ -484,6 +484,11 @@ def build_story():
     st.append(Paragraph("초록", S["h1plain"]))
     st.append(Rule(64, 2.2, NAVY, 2, 9, "left"))
     st.append(P(
+        "<b>단일 seed 한계 (최상단 명시).</b> 세 조건은 각각 seed 1개(186001 / 186002 / 186003)로 실행되었고, 조건당 5모델은 그 한 seed의 "
+        "확산(diffusion) 표본 5개 — <b>실질 n = 1/조건</b>이다. 조건 효과와 seed 효과는 분리되지 않으며, 아래의 모든 «5/5», «25/25», «17/29» "
+        "진술은 독립 검증 횟수가 아닌 <b>탐색적 기술 분리(exploratory descriptive separation)</b>다. 모든 값은 AF3 계면 예측 신뢰도 지표이며 "
+        "측정된 결합·친화도가 아니다.", "abstract"))
+    st.append(P(
         f"<b>배경.</b> Claude Conjecture #186(버전 1, 2026-12-17T16:20:51Z; <code>conjectures.claude.com/genome-gazing/186</code>; "
         f"<code>content_sha256 21c08e1e…9fe3</code>; status conjecture/Open)는 «일부 사상균이 7-nt 모티프 <b>AU|ACGUU</b>의 두 번째 "
         f"본드에서 mRNA를 절단하고 상류 조각이 원형화된다»고 제안하며, 약하게 <b>DUF6590</b>(Pfam PF20233, 서열특이 endoribonuclease "
@@ -504,35 +509,38 @@ def build_story():
         f"미인증 401 = 미확인). 원문 RNA-seq 통계(1,181 / 406 / 278 / 246 junction, 87/204 cut-end, 31/54 genus 등)는 "
         f"<b>재계산하지 않았다</b>.", "abstract"))
     st.append(P(
-        f"<b>2단계 (3조건 × 5모델 = 15모델, 전부 템플릿-프리; 조건당 seed 1개).</b> (1) <b>native 모티프 RNA가 가장 약하다:</b> "
+        f"<b>2단계 (3조건 × 5모델 = 15모델, 전부 템플릿-프리; 조건당 seed 1개 = 실질 n = 1/조건).</b> 모든 값은 계면 예측 신뢰도 지표다. "
+        f"(1) <b>native 모티프 RNA가 가장 낮은 계면 예측 신뢰도:</b> "
         f"A0A0E0RS31 + AUAUAUACGUUCCUC(seed 186001)는 ipTM {R('native','iptm')}(중앙값 {MD('native','iptm')}; 1/5만 ≥ 0.40), "
         f"RNA all-atom pLDDT {R('native','plddt_rna_all','{:.1f}')}(중앙값 {MD('native','plddt_rna_all','{:.1f}')}), PAE A→B 최소 "
         f"{R('native','pae_min_A_to_B','{:.1f}')} Å(중앙값 {MD('native','pae_min_A_to_B','{:.1f}')}), 3.5 Å 접촉 "
-        f"{R('native','contacts_lt3_5','{:.0f}')}쌍(중앙값 {MD('native','contacts_lt3_5','{:.0f}')}). (2) <b>역전 1 — 조성 동일 셔플이 "
-        f"최소 동등:</b> A0A0E0RS31 + CAUUCUAAUCUCAUG(seed 186002; A4 U6 C4 G1 동일 조성)는 ipTM {R('shuf','iptm')}(중앙값 "
+        f"{R('native','contacts_lt3_5','{:.0f}')}쌍(중앙값 {MD('native','contacts_lt3_5','{:.0f}')})이고, 2.0 Å 미만 쌍을 제외한 <b>2.0–3.5 Å 접촉은 31–83쌍(중앙값 34)</b>이다. "
+        f"(2) <b>역전 1 — 조성 동일 셔플이 최소 동등:</b> A0A0E0RS31 + CAUUCUAAUCUCAUG(seed 186002; A4 U6 C4 G1 동일 조성)는 ipTM {R('shuf','iptm')}(중앙값 "
         f"{MD('shuf','iptm')}; 3/5 ≥ 0.40), RNA pLDDT {R('shuf','plddt_rna_all','{:.1f}')}(중앙값 {MD('shuf','plddt_rna_all','{:.1f}')}), "
         f"PAE A→B 최소 {R('shuf','pae_min_A_to_B','{:.1f}')} Å(중앙값 {MD('shuf','pae_min_A_to_B','{:.1f}')}; 3/5에서 ≤ 9.4 Å), "
-        f"3.5 Å 접촉 {R('shuf','contacts_lt3_5','{:.0f}')}쌍(4/5 모델 83–126; m4 = 0). native vs 셔플은 "
+        f"3.5 Å 접촉 {R('shuf','contacts_lt3_5','{:.0f}')}쌍(4/5 모델 83–126; m4 = 0), 2.0–3.5 Å 접촉 0–113쌍(4/5 모델 81–113; 중앙값 85). native vs 셔플은 "
         f"<b>{CMP['native_vs_shuf']['n_metrics_compared']}개 지표 중 완전 5-vs-5 분리가 {CMP['native_vs_shuf']['n_metrics_complete_separation']}개</b>"
         f"(범위 겹침) — 반전은 분포(중앙값·≥0.40 개수·최상위 모델) 수준이며 과장 없이 그렇게 표기한다. (3) <b>역전 2 — 모티프 부재 "
-        f"paralog I1RW29가 native RNA를 5/5로 더 잘 결합:</b> PAE A→B 최소 {R('paralog','pae_min_A_to_B','{:.1f}')} Å(native "
-        f"{R('native','pae_min_A_to_B','{:.1f}')} Å; <b>완전 5-vs-5 분리 25/25 교차쌍</b>, 교환가능 가정 시 단측 정확 순열확률 "
-        f"1/252), PAE A→B 중앙값 {R('paralog','pae_median_A_to_B','{:.1f}')} vs {R('native','pae_median_A_to_B','{:.1f}')} Å(≈ −10 Å), "
-        f"3.5 Å 접촉 {R('paralog','contacts_lt3_5','{:.0f}')}쌍(5/5 ≥ 100; <b>완전 분리 25/25</b>), ipTM {R('paralog','iptm')}"
-        f"(중앙값 {MD('paralog','iptm')}), pTM {R('paralog','ptm')}(native 0.44). (4) <b><code>has_clash = 0.0</code> 모순:</b> "
-        f"15/15 요약이 0.0인데도 재계산한 단백질–RNA 중원자 &lt;2.0 Å 쌍은 10/15 모델(native 2/5, 셔플 3/5, paralog 5/5)에 "
+        f"paralog I1RW29가 native RNA에서 더 높은 계면 예측 신뢰도(탐색적 기술 5-vs-5 분리):</b> PAE A→B 최소 {R('paralog','pae_min_A_to_B','{:.1f}')} Å(native "
+        f"{R('native','pae_min_A_to_B','{:.1f}')} Å; <b>완전 범위 분리 25/25 교차쌍</b>, 교환가능 가정 시 단측 정확 순열확률 "
+        f"1/252 — 탐색적, 독립 검증 아님), PAE A→B 중앙값 {R('paralog','pae_median_A_to_B','{:.1f}')} vs {R('native','pae_median_A_to_B','{:.1f}')} Å(≈ −10 Å), "
+        f"3.5 Å 접촉 {R('paralog','contacts_lt3_5','{:.0f}')}쌍(5/5 ≥ 100; <b>완전 범위 분리</b>), 2.0–3.5 Å 접촉 98–177쌍(native 31–83과 완전 범위 분리), ipTM {R('paralog','iptm')}"
+        f"(중앙값 {MD('paralog','iptm')}), pTM {R('paralog','ptm')}(native 0.44). <b>이는 AF3 계면 예측 신뢰도의 차이일 뿐이며, 결합력·친화도 우위는 주장하지 않는다(AF3는 결합·친화도를 측정하지 않음).</b> "
+        f"(4) <b><code>has_clash = 0.0</code>은 전역 임계치 플래그이며 겹침 없음 보증이 아니다:</b> "
+        f"AF3 공식 정의상 전역 플래그는 한 체인 원자의 50% 초과 또는 체인 쌍의 100개 원자 초과가 충돌할 때만 상승한다. 그런데도 재계산한 단백질–RNA 중원자 &lt;2.0 Å 쌍은 10/15 모델(native 2/5, 셔플 3/5, paralog 5/5)에 "
         f"있다 — 총 {CL['total_sub2_pairs']}쌍, {CL['total_sub15_pairs']}쌍 &lt;1.5 Å, 최소 {CL['global_min_dist']} Å"
-        f"(paralog m1 42PHE CD2–nt4 U P; &lt;1.5 Å 14쌍). (5) <b><code>ranking_score</code> 역전:</b> 셔플 m0 "
+        f"(paralog m1 42PHE CD2–nt4 U P; &lt;1.5 Å 14쌍) — <b>전역 충돌 임계치 이하의 국소 중첩</b>이다. (5) <b><code>ranking_score</code>와 계면 지표의 불일치:</b> 셔플 m0 "
         f"{RT['max_by_condition']['shuf']:.2f} &gt; native m0 {RT['m0_by_condition']['native']:.2f} &gt; paralog m0 "
         f"{RT['m0_by_condition']['paralog']:.2f}; fraction_disordered는 A0A0E0RS31 10모델 모두 0.53, I1RW29는 0.20–0.23이며 "
-        f"15개 ranking_score 전부가 <code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered</code>로 재현된다(최대 |잔차| "
-        f"{RT['max_abs_residual']:.3f}) — +0.15–0.17의 이 항이 가장 좋은 계면 조건(paralog)을 최하위로 만든다.", "abstract"))
+        f"15개 ranking_score 전부가 공식 산식 <code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash</code>(여기서 has_clash = 0)로 재현된다(최대 |잔차| "
+        f"{RT['max_abs_residual']:.3f}) — +0.5·fraction_disordered 항이 가장 높은 계면 신뢰도 조건(paralog)을 최하위로 만든다. 이는 공식 산식에서 예상되는 순위–계면 지표 불일치이며 알고리즘 결함이 아니다.", "abstract"))
     st.append(P(
-        f"<b>결론.</b> 이 감사는 원문의 절단·원형화 주장을 반증하지 않고, 촉매·결합을 시험하지 않으며, 원문 RNA-seq 통계를 재계산하지 "
+        f"<b>결론 (범위 진술).</b> 이 감사는 원문의 절단·원형화 주장을 반증하지 않고, 촉매·결합을 시험하지 않으며, 원문 RNA-seq 통계를 재계산하지 "
         f"않는다. 확인한 것은 1단계 서열 기록(ATACGTT가 stop+93 nt에 존재; I1RW29 하류에는 부재)과 15개 template-free AF3 모델이 "
-        f"보여 주는 것 — <b>A0A0E0RS31은 native 모티프 RNA를 조성 동일 셔플보다 잘 결합하지 않고, 모티프가 없는 DUF6590 paralog "
-        f"I1RW29가 같은 native RNA를 더 잘 결합한다</b> — 이며, 두 AF3 요약 아티팩트(<code>has_clash = 0.0</code>이 78쌍 &lt;2.0 Å "
-        f"겹침을 놓치고, <code>ranking_score</code>가 최고 계면 조건을 최하위로 채점)도 재현·설명한다. 습식 실험 없음, 동료심사 전.", "abstract"))
+        f"보여 주는 것 — <b>15-nt native RNA는 A0A0E0RS31에서 조성 동일 셔플보다 높은 계면 예측 신뢰도를 받지 못하고, 모티프가 없는 DUF6590 paralog "
+        f"I1RW29가 같은 native RNA에서 A0A0E0RS31보다 더 높은 계면 예측 신뢰도를 보인다(결합·친화도 주장 아님)</b> — 이며, "
+        f"<code>has_clash = 0.0</code> 전역 플래그가 78쌍의 &lt;2.0 Å 국소 중첩을 표시하지 않고(전역 충돌 임계치 이하), "
+        f"<code>ranking_score</code>가 가장 높은 계면 신뢰도 조건을 최하위로 채점한다(공식 산식상 예상되는 계면 지표와의 불일치). 습식 실험 없음, 동료심사 전.", "abstract"))
     st.append(Spacer(1, 2))
     st.append(P(
         "<b>키워드:</b> Claude Conjecture #186 · <i>Fusarium graminearum</i> · A0A0E0RS31 · DUF6590 (PF20233) · AU|ACGUU 7-nt RNA 모티프 · "
@@ -543,8 +551,8 @@ def build_story():
         ["항목", "값"],
         ["제목", "Claude Conjecture #186 독립 컴퓨테이션 감사 — DUF6590(A0A0E0RS31) × AU|ACGUU RNA의 AF3 3조건 15모델: native · 조성 동일 셔플 RNA · 모티프 부재 paralog I1RW29 교환 (template-free)"],
         ["저자 · ORCID", "Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561"],
-        ["버전 · 자원 유형", f"{VERSION} · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · 로컬 git 저장소 <code>publish/conj186-auacguu-rna-audit/</code>"],
-        ["상태 · DOI", "로컬 preprint 빌드 — 단일 로컬 커밋; <b>외부 push·Release·Zenodo·DOI 없음</b> (local build / DOI pending). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (Concept 10.5281/zenodo.25705161; 참조 [2])"],
+        ["버전 · 자원 유형", f"{VERSION} (GitHub main 반영; 공개 기록 v1.0.0) · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <code>publish/conj186-auacguu-rna-audit/</code>"],
+        ["상태 · DOI", "v1.1.0 GitHub main 반영(2026-12-28 KST; <b>Release v1.0.0·기존 DOI 무변경, v1.1.0 Release·Zenodo 없음</b>). 공개 기록 v1.0.0: GitHub Release v1.0.0(id 500668240) · Zenodo record 25713266(Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (Concept 10.5281/zenodo.25705161; 참조 [2])"],
         ["<b>업데이트</b>", f"<b>업데이트: {UPDATE_TS}</b>"],
         ["데이터 기준일", "2026-12-28 (KST): Phase 1 서열·기록 스냅샷 + AF3 3작업 출력 저장(18:18–18:32 KST)"],
         ["난제", "Claude Conjecture <b>#186</b> · 버전 1 (2026-12-17T16:20:51Z) · <b>conjecture (Open)</b> · <code>content_sha256 21c08e1e…9fe3</code> · 제목 “Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments”"],
@@ -555,14 +563,20 @@ def build_story():
         ["템플릿", "<b>3개 출력 폴더 모두 <code>templates/</code> 없음; 15/15 mmCIF에서 <code>_ma_template</code> 행 0</b>"],
         ["체인 귀속 (모델별 검증)", "<b>A = 단백질 (425 aa A0A0E0RS31 / 364 aa I1RW29) · B = 15-nt RNA</b> — 제출 순서 그대로, <b>AF3 체인 재배치 없음</b> · 토큰 440 / 379 · 원자 A 3,375 / 2,912 · B 312"],
         ["라이선스", "문서·표·그림·스크립트·파생 데이터 CC BY 4.0 (<code>LICENSE</code>, <code>LICENSE-DATA</code>) · AF3 파생 지표는 AlphaFold Server Output Terms of Use(<code>terms_of_use.md</code>)"],
-        ["정직성 고지", "선행 감사 0팀(범위 한정); 원문 RNA-seq 통계 미재계산; 단일 seed(의사반복); 15-nt RNA; 1ntmut 미실행; native vs 셔플 완전분리 0/29; paralog 25/25 완전 분리; <code>has_clash = 0.0</code>은 겹침 없음이 아님(10/15 &lt;2.0 Å); ranking_score 역전(+0.5·fd); 습식 없음"],
+        ["정직성 고지", "선행 감사 0팀(범위 한정); 원문 RNA-seq 통계 미재계산; 단일 seed(5 확산 표본 = 실질 n=1/조건; 5/5·25/25·17/29는 탐색적 기술 분리); 15-nt RNA; 1ntmut 미실행; native vs 셔플 완전분리 0/29; paralog 17/29 탐색적 분리; <code>has_clash = 0.0</code>은 전역 임계치 플래그이며 겹침 없음 보증 아님(10/15 &lt;2.0 Å 국소 중첩); ranking_score는 공식 산식상 계면 지표와 불일치; 결합·친화도 주장 아님; 습식 없음"],
     ]
     st.append(table_block(1, "문서 정보", make_table(docinfo, [82, 421], font_size=6.7, leading=8.9)))
 
     verhist = [
         ["버전", "작성일 · 업데이트", "내용"],
+        ["<b>v1.1.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
+         "<b>Major Revision — GitHub main 반영(Release v1.0.0·기존 DOI 무변경; v1.1.0 Release·Zenodo 없음).</b> "
+         "초록 내부 불일치 제거(결합·친화도 주장 철회 → 계면 예측 신뢰도만), <code>has_clash = 0.0</code>을 전역 충돌 임계치 이하 국소 중첩으로 재정의, "
+         "2.0–3.5 Å 접촉 재계산 병기(native 31–83, shufRNA 0–113, paralog 98–177), 단일 seed(5 확산 표본 = 실질 n=1/조건) 한계 최상단 명시, "
+         "5/5·25/25·17/29를 탐색적 기술 분리로 격하, <code>ranking_score</code>를 공식 산식상 순위–계면 지표 불일치로 재정의. "
+         "v1.0.0 과학 수치 무변경; 국문 PDF 재빌드(전 페이지 스탬프 갱신)."],
         ["<b>v1.0.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
-         "초기 빌드(로컬 전용 패키지, <code>publish/conj186-auacguu-rna-audit/</code>; 미투고 · DOI pending). "
+         "초기 빌드 — GitHub 공개·Release v1.0.0(id 500668240)·Zenodo record 25713266(Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265). "
          "1단계 서열·좌표 재확인(HG970332.2 ATACGTT 6,119,823–6,119,817, stop+93 nt; HG970333.1 하류 모티프 부재; 선행 감사 0팀 범위 한정). "
          "<b>AF3 3조건 × 5모델 = 15모델</b>(native 186001; shufRNA 186002; paralog 186003) — 전부 <code>useStructureTemplate: false</code>, "
          "<code>_ma_template</code> 0행; 출력 mmCIF·토큰 수로 체인 귀속 확인. 1ntmutRNA(186004)는 NOT EXECUTED 표시. "
@@ -594,15 +608,19 @@ def build_story():
         "이 감사는 2단계다. <b>1단계</b>는 공개 게놈 기록에서 A0A0E0RS31 하류의 모티프·좌표와 15-nt RNA 설계를 재유도하고, 같은 게놈 "
         "두 번째 DUF6590 복사본 I1RW29의 모티프 부재를 확인하며, 스카우팅 시점의 선행 감사 확인 범위를 정직하게 기록한다. <b>2단계</b>는 "
         "AlphaFold Server v3(template-free)로 (N) <b>native</b> A0A0E0RS31 + 15-nt RNA AUAUAUACGUUCCUC, (S) <b>shufRNA</b> "
-        "A0A0E0RS31 + 조성 동일 셔플 CAUUCUAAUCUCAUG, (P) <b>paralog</b> I1RW29(모티프 부재) + native RNA를 각 5모델씩 비교한다. "
+        "A0A0E0RS31 + 조성 동일 셔플 CAUUCUAAUCUCAUG, (P) <b>paralog</b> I1RW29(모티프 부재) + native RNA를 각 5모델씩 비교한다 "
+        "(조건당 seed 1개 — 5모델은 한 seed의 확산 표본 5개, 실질 n = 1/조건). "
         "네 번째 입력인 1nt 변이 RNA(<b>1ntmutRNA</b>, C8→G8, seed 186004)는 준비만 하고 <b>실행하지 않았다</b>. 원문의 RNA-seq 통계는 "
         "재계산하지 않았고, 한 대표 locus의 구조 검증만 수행했다.", "body"))
     st.append(P(
         "<b>주장하는 것:</b> (i) HG970332.2에서 ATACGTT가 A0A0E0RS31 stop codon 하류 93 nt(94번째 염기)에 있고 I1RW29 하류에는 없다; "
-        "(ii) template-free AF3에서 native 모티프 RNA는 조성 동일 셔플보다 낫지 않고, 모티프 없는 paralog I1RW29가 같은 native RNA를 "
-        "더 잘 결합한다; (iii) <code>has_clash = 0.0</code>이 10/15 모델의 2.0 Å 미만 겹침을 가린다; (iv) AF3 <code>ranking_score</code>가 "
-        "fraction_disordered 때문에 최고 계면 조건을 최하위로 채점한다. <b>주장하지 않는 것:</b> 난제의 반증, 생체 내 절단 부재, 결합·촉매 "
-        "부재, DUF6590의 인과적 효소 동정, 우선권, 원문 RNA-seq 통계의 재현.", "body"))
+        "(ii) template-free AF3에서 native 모티프 RNA는 조성 동일 셔플보다 높은 계면 예측 신뢰도를 보이지 않고, 모티프 없는 paralog I1RW29가 "
+        "같은 native RNA에서 A0A0E0RS31보다 높은 계면 예측 신뢰도를 보인다(탐색적 기술 5-vs-5 분리); "
+        "(iii) <code>has_clash = 0.0</code> 전역 플래그는 10/15 모델의 2.0 Å 미만 국소 중첩을 표시하지 않는다(전역 충돌 임계치 이하); "
+        "(iv) AF3 <code>ranking_score</code>는 공식 산식 <code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash</code>(has_clash = 0)에서 "
+        "예상되는 대로 계면 지표와 불일치한다 — 가장 높은 계면 신뢰도 조건이 최하위로 채점된다(알고리즘 결함 아님). "
+        "<b>주장하지 않는 것:</b> 난제의 반증, 생체 내 절단 부재, 결합·촉매 부재, 결합 강도·친화도(AF3는 결합·친화도를 측정하지 않음), "
+        "DUF6590의 인과적 효소 동정, 우선권, 원문 RNA-seq 통계의 재현.", "body"))
     st.append(P(
         "<b>문맥 한 줄.</b> 다른 난제 #301은 1회 AF3 음성(ipTM 0.12, 접촉 0쌍)을 보였으나 #301은 이 감사에 포함되지 않으며 그 결과를 "
         "여기에 결합하지 않는다.", "body"))
@@ -702,7 +720,7 @@ def build_story():
         "mmCIF 값을 쓴다. 템플릿-프리: 작업 요청 3/3 <code>useStructureTemplate: false</code>, <code>templates/</code> 디렉터리 0개, "
         "<b>15/15 mmCIF에서 <code>_ma_template</code> 행 0</b>.", "body"))
 
-    st.extend(h2("3.2 조건 요약 — 이중 역전"))
+    st.extend(h2("3.2 조건 요약 — 이중 역전 (계면 예측 신뢰도)"))
     t_sum = [["지표 (5모델 범위, 중앙값)", "N native RNA", "S shufRNA", "P paralog I1RW29 + native RNA"]]
     for key, lab, fmt in [
         ("iptm", "ipTM (chain-pair A–B)", "{:.2f}"),
@@ -726,32 +744,40 @@ def build_story():
     t_sum.append(["PAE 최소 ≤ 10.0 Å 모델", f"{RM_['native']['n_pae_min_le_10']}/5", f"{RM_['shuf']['n_pae_min_le_10']}/5", f"{RM_['paralog']['n_pae_min_le_10']}/5"])
     t_sum.append(["접촉 &lt;3.5 Å ≥ 100쌍 모델", f"{RM_['native']['n_contacts_lt3_5_ge100']}/5", f"{RM_['shuf']['n_contacts_lt3_5_ge100']}/5", f"{RM_['paralog']['n_contacts_lt3_5_ge100']}/5"])
     t_sum.append(["&lt;2.0 Å 쌍이 있는 모델", f"{RM_['native']['n_models_sub2_gt0']}/5", f"{RM_['shuf']['n_models_sub2_gt0']}/5", f"{RM_['paralog']['n_models_sub2_gt0']}/5"])
-    st.extend(table_split(7, "조건별 5모델 범위·중앙값과 핵심 개수 (PAE는 full-data, pLDDT는 mmCIF)", make_table(t_sum, [138, 122, 122, 121], font_size=5.9, leading=8.0)))
+    v235 = {c: sorted(m["contacts_lt3_5"] - m["contacts_lt2_0"] for m in MODELS if m["condition"] == c)
+            for c in ("native", "shuf", "paralog")}
+    t_sum.append(["단백질–RNA 원자쌍 2.0–3.5 Å (&lt;2.0 Å 제외)",
+                  f"{v235['native'][0]:.0f}–{v235['native'][-1]:.0f} (med {v235['native'][2]:.0f})",
+                  f"{v235['shuf'][0]:.0f}–{v235['shuf'][-1]:.0f} (med {v235['shuf'][2]:.0f})",
+                  f"{v235['paralog'][0]:.0f}–{v235['paralog'][-1]:.0f} (med {v235['paralog'][2]:.0f})"])
+    st.extend(table_split(7, "조건별 5모델 범위·중앙값과 핵심 개수 (PAE는 full-data, pLDDT는 mmCIF; 2.0–3.5 Å 접촉은 contacts_lt3_5 − contacts_lt2_0)", make_table(t_sum, [138, 122, 122, 121], font_size=5.9, leading=8.0)))
     st.append(P(
-        f"<b>역전 1 — native 모티프 RNA vs 조성 동일 셔플.</b> 모티프를 가진 native RNA는 같은 조성(A4 U6 C4 G1)의 셔플 RNA보다 "
-        f"A0A0E0RS31을 더 잘 결합·폴딩하지 못한다: ipTM 중앙값 {MD('native','iptm')} vs {MD('shuf','iptm')}(≥0.40 1/5 vs 3/5), "
+        f"<b>역전 1 — native 모티프 RNA vs 조성 동일 셔플 (계면 예측 신뢰도).</b> 모티프를 가진 native RNA는 같은 조성(A4 U6 C4 G1)의 셔플 RNA보다 "
+        f"A0A0E0RS31에서 더 높은 계면 예측 신뢰도나 폴딩 신뢰도를 보이지 않는다: ipTM 중앙값 {MD('native','iptm')} vs {MD('shuf','iptm')}(≥0.40 1/5 vs 3/5), "
         f"RNA pLDDT 중앙값 {MD('native','plddt_rna_all','{:.1f}')} vs {MD('shuf','plddt_rna_all','{:.1f}')}, PAE A→B 최소 중앙값 "
         f"{MD('native','pae_min_A_to_B','{:.1f}')} vs {MD('shuf','pae_min_A_to_B','{:.1f}')} Å(셔플 3/5에서 ≤ 9.4 Å), &lt;3.5 Å 접촉 "
-        f"중앙값 {MD('native','contacts_lt3_5','{:.0f}')} vs {MD('shuf','contacts_lt3_5','{:.0f}')}(셔플 4/5 모델 83–126 vs native 31–87). "
+        f"중앙값 {MD('native','contacts_lt3_5','{:.0f}')} vs {MD('shuf','contacts_lt3_5','{:.0f}')}(셔플 4/5 모델 83–126 vs native 31–87; &lt;2.0 Å 쌍을 제외한 2.0–3.5 Å 접촉은 "
+        f"native 31–83·중앙값 34 vs 셔플 0–113·중앙값 85, 셔플 4/5 모델 81–113). "
         f"형식 비교에서 <b>{CMP['native_vs_shuf']['n_metrics_compared']}개 지표 중 native와 셔플을 완전 5-vs-5로 분리하는 지표는 "
         f"{CMP['native_vs_shuf']['n_metrics_complete_separation']}개</b>(모든 범위가 겹침; 셔플 m4는 ipTM 0.18, PAE 최소 17.8 Å, "
-        f"접촉 0쌍으로 붕괴). 따라서 반전은 <b>분포 수준</b>(중앙값·≥0.40 개수·최상위 모델) 반전이며 5-vs-5 완전 분리로 과장하지 않는다.", "body"))
+        f"접촉 0쌍의 저신뢰 모델). 따라서 반전은 <b>분포 수준</b>(중앙값·≥0.40 개수·최상위 모델) 반전이며 5-vs-5 완전 분리로 과장하지 않는다(탐색적 기술 분리; 조건당 seed 1개).", "body"))
     st.append(P(
-        f"<b>역전 2 — 모티프 부재 paralog I1RW29가 native RNA를 더 잘 결합(5/5).</b> 자신의 하류에 모티프가 없는 두 번째 DUF6590 복사본 "
+        f"<b>역전 2 — 모티프 부재 paralog I1RW29가 native RNA에서 더 높은 계면 예측 신뢰도(탐색적 기술 5-vs-5 분리).</b> 자신의 하류에 모티프가 없는 두 번째 DUF6590 복사본 "
         f"I1RW29 + 같은 native RNA는 PAE A→B 최소 {R('paralog','pae_min_A_to_B','{:.1f}')} Å vs native {R('native','pae_min_A_to_B','{:.1f}')} Å — "
-        f"<b>완전 5-vs-5 분리(25/25 교차쌍)</b>, PAE A→B 중앙값 {R('paralog','pae_median_A_to_B','{:.1f}')} vs {R('native','pae_median_A_to_B','{:.1f}')} Å"
-        f"(≈ −10 Å), &lt;3.5 Å 접촉 {R('paralog','contacts_lt3_5','{:.0f}')} vs {R('native','contacts_lt3_5','{:.0f}')}(완전 분리 25/25; "
-        f"paralog 5/5 ≥ 100), pTM {R('paralog','ptm')} vs {R('native','ptm')}(25/25), 단백질 Cα pLDDT {R('paralog','plddt_protein_CA')} vs "
+        f"<b>완전 범위 분리(25/25 교차쌍; 탐색적 기술 분리, 독립 검증 아님)</b>, PAE A→B 중앙값 {R('paralog','pae_median_A_to_B','{:.1f}')} vs {R('native','pae_median_A_to_B','{:.1f}')} Å"
+        f"(≈ −10 Å), &lt;3.5 Å 접촉 {R('paralog','contacts_lt3_5','{:.0f}')} vs {R('native','contacts_lt3_5','{:.0f}')}(완전 범위 분리; "
+        f"paralog 5/5 ≥ 100), 2.0–3.5 Å 접촉 98–177 vs native 31–83(완전 범위 분리), pTM {R('paralog','ptm')} vs {R('native','ptm')}(25/25), 단백질 Cα pLDDT {R('paralog','plddt_protein_CA')} vs "
         f"{R('native','plddt_protein_CA')}(25/25), ipTM {R('paralog','iptm')} vs {R('native','iptm')}(paralog 우세 23/25 교차쌍). 비교한 "
         f"{CMP['native_vs_paralog']['n_metrics_compared']}개 지표 중 <b>{CMP['native_vs_paralog']['n_metrics_complete_separation']}개가 완전 "
         f"5-vs-5 분리</b>이며, 계면 지표들은 전부 paralog 우세다(DUF 도메인 pLDDT만 native가 약간 높음 — 표 8·부록 A). 이는 모티프 특이 "
-        f"인식 모형과 반대 방향이다: 자기 유전자 하류에 모티프를 가진 단백질이 모티프가 없는 paralog보다 모티프 RNA를 더 잘 결합하지 않는다.", "body"))
+        f"인식 모형과 반대 방향이다: 자기 유전자 하류에 모티프를 가진 단백질이 모티프가 없는 paralog보다 모티프 RNA에서 더 높은 계면 예측 신뢰도를 보이지 않는다. "
+        f"<b>이것은 AF3 계면 예측 신뢰도의 차이일 뿐이며, 결합력·친화도 우위는 주장하지 않는다(AF3는 결합·친화도를 측정하지 않음).</b>", "body"))
     st.append(P(
         f"전체 비교: <code>native_vs_shuf</code> 완전 분리 {CMP['native_vs_shuf']['n_metrics_complete_separation']}/{CMP['native_vs_shuf']['n_metrics_compared']} · "
         f"<code>native_vs_paralog</code> {CMP['native_vs_paralog']['n_metrics_complete_separation']}/{CMP['native_vs_paralog']['n_metrics_compared']} · "
         f"<code>shuf_vs_paralog</code> {CMP['shuf_vs_paralog']['n_metrics_complete_separation']}/{CMP['shuf_vs_paralog']['n_metrics_compared']}. "
-        f"완전 분리 시 교환가능성 가정의 정확 순열확률은 단측 1/252(양측 2/252). 조건당 seed 1개이므로 5모델은 의사반복이며 기술적 기술"
-        f"(descriptive)로만 읽는다.", "body"))
+        f"완전 분리 시 교환가능성 가정의 정확 순열확률은 단측 1/252(양측 2/252). 조건당 seed 1개이므로 5모델은 의사반복(한 seed의 확산 표본 5개, 실질 n=1/조건)이며 "
+        f"5/5·25/25·17/29는 독립 검증 횟수가 아닌 탐색적 기술 분리(exploratory descriptive separation)로만 읽는다.", "body"))
 
     st.extend(h2("3.3 비교 표 — native vs 셔플, native vs paralog"))
     t_cmp = [["지표 (5모델 범위)", "N native", "S shufRNA", "P paralog", "N vs S 분리", "N vs P 분리"]]
@@ -789,7 +815,12 @@ def build_story():
         f"paralog은 DUF6590({RM_['paralog']['stats']['contact_pairs_duf']['mean']:.0f})과 도메인 밖({RM_['paralog']['stats']['contact_pairs_out_duf']['mean']:.0f})을 "
         f"모두 쓴다. 15-nt RNA·단일 seed 모델의 관찰이며 기전이 아니다.", "body"))
 
-    st.extend(h2("3.5 has_clash = 0.0 vs 2.0 Å 미만 겹침 — 10/15 모델 모순"))
+    st.extend(h2("3.5 has_clash = 0.0 vs 2.0 Å 미만 겹침 — 전역 충돌 임계치 이하 국소 중첩 (10/15 모델)"))
+    st.append(P(
+        "<b>AF3의 <code>has_clash</code> 정의.</b> 공식 AlphaFold 3 정의에서 <code>has_clash</code>는 전역 대규모 충돌 플래그다 — "
+        "한 체인 원자의 50% 초과 또는 체인 쌍의 100개 초과 원자가 충돌할 때만 상승한다. 따라서 작은 국소 중첩은 표시하지 않으며 "
+        "0.0이 겹침 없음 보증(clash-free certificate)은 아니다. 아래에서 재계산한 단백질–RNA &lt;2.0 Å 쌍은 "
+        "<b>전역 충돌 임계치 이하의 국소 중첩(local overlaps below the global clash thresholds)</b>이며, 이 전역 임계치 정의와 일관된다.", "body"))
     t_cl = [["조건", "has_clash=0", "min&lt;2.0 Å 모델", "min&lt;1.5 Å 모델", "쌍 &lt;2.0 Å", "쌍 &lt;1.5 Å", "최소 거리 (Å)", "모델당 쌍"]]
     for cond, nm in [("native", "native"), ("shuf", "shufRNA"), ("paralog", "paralog")]:
         b = CL["by_condition"][cond]
@@ -804,10 +835,16 @@ def build_story():
     top_res = ", ".join(f"res {r}({n}쌍)" for r, n in CL["sub2_pair_residue_top"])
     ex = "; ".join(f"{e['condition']} m{e['model']} {e['pair']} {e['dist']} Å" for e in CL["examples"])
     st.append(P(
-        f"겹침 다발 잔기: {top_res}. 예: {ex}. <code>has_clash</code> 플래그는 15/15 모델에서 0.0이며 이 겹침들을 포착하지 못한다. "
+        f"겹침 다발 잔기: {top_res}. 예: {ex}. <code>has_clash</code> 플래그는 15/15 모델에서 0.0이며 이 국소 겹침들을 표시하지 않는다(전역 충돌 임계치 이하). "
         f"전체 쌍 목록은 <code>results/clashes_15.csv</code>(78행).", "body"))
+    st.append(P(
+        f"<b>&lt;2.0 Å 쌍을 제외한 2.0–3.5 Å 접촉 수 재계산.</b> 모델별로 <code>contacts_lt3_5 − contacts_lt2_0</code>로 계산하고 mmCIF 중원자 좌표에서도 재유도했다: "
+        f"native 31–83쌍(중앙값 34; 평균 43.4; 모델별 83, 31, 33, 34, 36), shufRNA 0–113(중앙값 85; 평균 74.6; 모델별 94, 113, 85, 81, 0), "
+        f"paralog 98–177(중앙값 148; 평균 140.2; 모델별 148, 175, 177, 103, 98). "
+        f"&lt;2.0 Å의 비물리적 쌍을 제외해도 native–paralog 분리는 유지되고(paralog 최소 98 &gt; native 최대 83, 25/25 교차쌍), "
+        f"native 중앙값(34)은 shufRNA 중앙값(85, 4/5 모델 81–113) 아래에 머물러 분리가 중첩 효과만은 아니지만, 중첩 좌표 자체의 물리적 신뢰성 한계는 남는다.", "body"))
 
-    st.extend(h2("3.6 ranking_score 역전 — 최고 계면 조건이 최하위"))
+    st.extend(h2("3.6 ranking_score와 계면 지표의 불일치 — 공식 산식상 가장 높은 계면 신뢰도 조건이 최하위"))
     t_rk = [["조건", "m0", "m1", "m2", "m3", "m4", "최고", "fraction_disordered"]]
     for cond, nm in [("native", "native"), ("shuf", "shufRNA"), ("paralog", "paralog")]:
         v = [x["ranking_score"] for x in RT["by_condition"][cond]]
@@ -817,11 +854,12 @@ def build_story():
     st.append(P(
         f"15개 모델 중 가장 높은 <code>ranking_score</code>는 <b>shufRNA m0({RT['max_by_condition']['shuf']:.2f})</b>이며 native m0"
         f"({RT['m0_by_condition']['native']:.2f})·paralog m0({RT['m0_by_condition']['paralog']:.2f})보다 높다. 그러나 paralog는 모든 모델에서 "
-        f"최고의 계면 지표(ipTM 0.36–0.48, PAE 최소 5.6–8.5 Å, 접촉 108–201쌍)를 가진다. 원인은 <code>fraction_disordered</code> — "
-        f"A0A0E0RS31 10모델 모두 0.53, I1RW29 5모델 0.20–0.23이다. 15개 요약 전부에서 <code>ranking_score</code>는 "
-        f"<b><code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered</code></b>로 재현된다(최대 |잔차| {RT['max_abs_residual']:.3f}, 소수 2자리 입력). "
+        f"가장 높은 계면 예측 신뢰도 지표(ipTM 0.36–0.48, PAE 최소 5.6–8.5 Å, 접촉 108–201쌍)를 가진다. 원인은 <code>fraction_disordered</code> — "
+        f"A0A0E0RS31 10모델 모두 0.53, I1RW29 5모델 0.20–0.23이다. 15개 요약 전부에서 <code>ranking_score</code>는 공식 산식 "
+        f"<b><code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash</code></b>(여기서 has_clash = 0)로 재현된다(최대 |잔차| {RT['max_abs_residual']:.3f}, 소수 2자리 입력). "
         f"즉 +0.5 가중의 fraction_disordered 항이 425-aa 모델에 ≈+0.15–0.17의 ranking 이점을 주어 paralog의 더 높은 계면 신뢰도를 누른다. "
-        f"ranking 기반 모델 선택은 셔플 RNA 복합체(shufRNA m0)를 고르고 최고 계면 조건(paralog)을 최하위로 채점하게 된다.", "body"))
+        f"ranking 기반 모델 선택은 셔플 RNA 복합체(shufRNA m0)를 고르고 가장 높은 계면 신뢰도 조건(paralog)을 최하위로 채점하게 된다 — "
+        f"<b>이는 공식 산식에서 예상되는 순위–계면 지표 불일치이며 알고리즘 결함이 아니다.</b>", "body"))
     st.append(Spacer(1, 4))
 
     # ================= figures =================
@@ -831,7 +869,7 @@ def build_story():
     st.append(figure_block(2, "fig2_double_reversal_15models.png",
                            "15모델 산점+범위 4패널 — A ipTM · B min PAE A→B · C RNA pLDDT · D &lt;3.5 Å 접촉: native vs 셔플 vs paralog 이중 역전."))
     st.append(figure_block(3, "fig3_clash_and_ranking_trap.png",
-                           "has_clash=0.0 vs 재계산 &lt;2.0 Å 겹침(A) · ranking_score 역전(B) · +0.5·fraction_disordered 분해(C)."))
+                           "has_clash=0.0(전역 임계치 플래그) vs 재계산 &lt;2.0 Å 국소 중첩(A) · ranking_score–계면 지표 불일치(B) · 공식 산식과 +0.5·fraction_disordered 분해(C)."))
 
     # ================= Ⅳ. 논의 =================
     st.extend(h1("Ⅳ", "논의와 정직한 해석"))
@@ -841,20 +879,20 @@ def build_story():
         "정확히 일치한다. 같은 게놈의 DUF6590 paralog I1RW29는 하류 741 nt 창에 ATACGTT/ACGUU가 없다. 이는 원문 구조 시험의 서열 전제를 "
         "확인할 뿐 절단을 확인하지는 않는다.", "body"))
     st.append(P(
-        "2. <b>native 모티프 선호는 검출되지 않는다.</b> A0A0E0RS31이 AUACGUU를 특이적으로 인식한다면 native RNA가 조성 동일 셔플보다 "
-        "나아야 한다. 실제로는 native가 중앙값 ipTM(0.23)·RNA pLDDT(27.6)·PAE 최소(15.5 Å)·접촉(중앙값 36)에서 가장 약하고, 셔플이 "
-        "최소 동등하다(중앙값 0.40 / 34.4 / 9.4 Å / 85; ipTM ≥0.40 3/5 vs 1/5). 조건당 seed 1개이고 셔플 m4가 붕괴해 어느 단일 지표도 "
-        "완전 5-vs-5 분리에 이르지 못하므로, 정직한 진술은 «native는 셔플보다 낫지 않다; 분포는 셔플 쪽으로 기운다»이다.", "body"))
+        "2. <b>native 모티프 RNA의 계면 예측 신뢰도 우위는 검출되지 않는다.</b> A0A0E0RS31이 AUACGUU를 특이적으로 인식한다면 native RNA가 조성 동일 셔플보다 "
+        "더 높은 계면 예측 신뢰도를 보여야 한다. 실제로는 native가 중앙값 ipTM(0.23)·RNA pLDDT(27.6)·PAE 최소(15.5 Å)·접촉(중앙값 36)에서 가장 낮고, 셔플이 "
+        "최소 동등하다(중앙값 0.40 / 34.4 / 9.4 Å / 85; ipTM ≥0.40 3/5 vs 1/5; 2.0–3.5 Å 접촉 31–83 vs 0–113). 조건당 seed 1개이고 셔플 m4가 저신뢰 모델이어서 어느 단일 지표도 "
+        "완전 5-vs-5 분리에 이르지 못하므로, 정직한 진술은 «native는 셔플보다 높지 않다; 분포는 셔플 쪽으로 기운다»이며 탐색적 기술 진술이다.", "body"))
     st.append(P(
-        "3. <b>모티프 부재 paralog가 native RNA를 더 잘 결합한다(5/5).</b> I1RW29 + native RNA는 A0A0E0RS31 + native RNA보다 "
-        "PAE A→B 최소(완전 분리 25/25), PAE A→B 중앙값(−10 Å), &lt;3.5 Å 접촉(완전 분리 25/25; 108–201 vs 31–87), pTM, 단백질 pLDDT에서 "
-        "앞서고 ipTM은 23/25 교차쌍에서 높다. 하류 모티프가 없는 쪽이 모티프 RNA의 더 나은 결합자다. 이는 모티프 기반 자기인식과 반대 "
-        "방향이다(더 잘 접힌 DUF6590 계면 때문일 수도 있고, 15-nt RNA가 특이성을 담기엔 짧기 때문일 수도 있다 — Ⅴ장).", "body"))
+        "3. <b>모티프 부재 paralog가 native RNA에서 더 높은 계면 예측 신뢰도를 보인다(탐색적 기술 5-vs-5 분리).</b> I1RW29 + native RNA는 A0A0E0RS31 + native RNA보다 "
+        "PAE A→B 최소(완전 범위 분리 25/25), PAE A→B 중앙값(−10 Å), &lt;3.5 Å 접촉(완전 범위 분리 25/25; 108–201 vs 31–87), 2.0–3.5 Å 접촉(98–177 vs 31–83), pTM, 단백질 pLDDT에서 "
+        "앞서고 ipTM은 23/25 교차쌍에서 높다. 하류 모티프가 없는 쪽이 모티프 RNA에서 더 높은 계면 예측 신뢰도를 보인다. 이는 모티프 기반 자기인식과 반대 "
+        "방향이다(더 잘 접힌 DUF6590 계면 때문일 수도 있고, 15-nt RNA가 특이성을 담기엔 짧기 때문일 수도 있다 — Ⅴ장). <b>결합력·친화도 주장은 아니다(AF3는 결합·친화도를 측정하지 않음).</b>", "body"))
     st.append(P(
-        "4. <b>AF3 요약 아티팩트 2종이 재현·설명된다.</b> (i) <code>has_clash = 0.0</code> 15/15 모델에서 10/15 모델의 단백질–RNA 중원자 "
-        "&lt;2.0 Å 겹침 78쌍(native 2/5, 셔플 3/5, paralog 5/5; &lt;1.5 Å 27쌍; 최소 0.76 Å)이 공존한다. (ii) <code>ranking_score</code>는 "
-        "최고 계면 조건(paralog)을 최하위로, shufRNA m0를 1위로 채점하며, 경험적 항등식 <code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered</code>"
-        "(15개 전부 0.007 이내)가 0.53 vs 0.20–0.23의 fraction_disordered 차이로 역전을 설명한다.", "body"))
+        "4. <b>AF3 요약 플래그·산식의 해석 2종이 재현·설명된다.</b> (i) <code>has_clash = 0.0</code>은 전역 대규모 충돌 플래그(한 체인 원자 50% 초과 또는 체인 쌍 100개 초과 원자 충돌 시에만 상승)로, 15/15 모델에서 0.0인데도 10/15 모델의 단백질–RNA 중원자 "
+        "&lt;2.0 Å 국소 중첩 78쌍(native 2/5, 셔플 3/5, paralog 5/5; &lt;1.5 Å 27쌍; 최소 0.76 Å)이 공존한다 — 전역 충돌 임계치 이하의 국소 중첩이다. (ii) <code>ranking_score</code>는 "
+        "가장 높은 계면 신뢰도 조건(paralog)을 최하위로, shufRNA m0를 1위로 채점하며, 공식 산식 <code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash</code>"
+        "(15개 전부 0.007 이내)가 0.53 vs 0.20–0.23의 fraction_disordered 차이로 이 순위–계면 지표 불일치를 설명한다(알고리즘 결함 아님).", "body"))
     st.append(P(
         "5. <b>해석을 바꿀 것.</b> 단백질 단독 apo 기저, 1-nt 변이 RNA(준비·미실행), 더 긴 RNA(예 20–30 nt), 조건당 두 번째 seed, "
         "그리고 paralog × 셔플 RNA 교차가 필요하다. 습식 결합·절단 실험(또는 원문 RNA-seq 통계의 재현)은 실험 영역이다.", "body"))
@@ -862,13 +900,13 @@ def build_story():
     # ================= Ⅴ. 한계 =================
     st.extend(h1("Ⅴ", "한계와 자기반증"))
     st.append(P(
-        "1. <b>조건당 seed 1개</b> — 조건당 5모델은 의사반복이며, 정확 순열확률(1/252)은 교환가능성 가정하의 기술적 값이다.<br/>"
+        "1. <b>조건당 seed 1개</b> — 조건당 5모델은 한 seed의 확산 표본 5개(실질 n = 1/조건)인 의사반복이며, 정확 순열확률(1/252)은 교환가능성 가정하의 기술적 값이고 5/5·25/25·17/29는 탐색적 기술 분리다.<br/>"
         "2. <b>짧은 RNA</b> — 15 nt(4-nt flank); 원문 모티프는 7 nt(AU|ACGUU); 더 긴 RNA, 구조 문맥, 전장 mRNA 구간이면 결합이 달라질 수 있다.<br/>"
         "3. <b>단백질 단독 apo · RNA 단독 · 두 번째 seed · 1ntmutRNA 없음</b> — 준비한 1-nt 변이 대조(AUAUAUAGGUUCCUC, seed 186004)는 NOT EXECUTED.<br/>"
         "4. <b>원문 RNA-seq 통계 미재계산</b> — junction 수(1,181/406/278/246), 5′-end 농축(87/204), ortholog 보존(248 vs 52.8), genus 수(31/54)는 배경 인용만 했다.<br/>"
         "5. <b>선행 감사 검색은 범위 한정</b> — 5차 스카우팅 인덱스만; GitHub code search 미인증 401(미확인); 우선권 주장 아님.<br/>"
         "6. <b>paralog 정의</b> — I1RW29는 같은 게놈의 두 번째 DUF6590/PF20233 복사본이지만 먼 친척(전장 identity 16.2%; 최고 국소 블록 55 aa 23.6%)이며 gene-swap 대조이지 가까운 상동체가 아니다.<br/>"
-        "7. <b>AF3는 친화도·촉매를 측정하지 않는다</b> — 음성 구조 판독이 난제를 반증하지 않고, 양성 판독도 결합을 증명하지 않는다. 습식 실험 없음, 동료심사 전, 로컬 빌드(DOI pending).<br/>"
+        "7. <b>AF3는 친화도·촉매를 측정하지 않는다</b> — 음성 구조 판독이 난제를 반증하지 않고, 양성 판독도 결합을 증명하지 않는다; AF3 신뢰도 지표는 계면 예측 신뢰도일 뿐 측정된 결합·친화도가 아니다. 습식 실험 없음, 동료심사 전, v1.1.0 GitHub main 반영(Release v1.0.0·기존 DOI 유지).<br/>"
         "8. <b>구조 예측만</b> — MazF-like 활성부위 기하·RNA 절단은 시험하지 않았다; ‘MazF-like fold’ 진술은 원문의 예측이다.", "body"))
 
     # ================= Ⅵ. 재현 =================
@@ -881,7 +919,7 @@ def build_story():
         "<code>python3 scripts/07_verify_package.py --write-manifest</code>", "body"))
     t_files = [
         ["경로", "내용"],
-        ["<code>results/summary_metrics.json</code>", "15모델 전체 값·범위·중앙값·비교·clash·ranking 역전·접촉 토폴로지·provenance·입력 검증"],
+        ["<code>results/summary_metrics.json</code>", "15모델 전체 값·범위·중앙값·비교·clash 국소 중첩·ranking_score 불일치·접촉 토폴로지·provenance·입력 검증"],
         ["<code>results/models_15.csv</code>", "15모델 표"],
         ["<code>results/clashes_15.csv</code>", "단백질–RNA 중원자 &lt;2.0 Å 쌍 78행"],
         ["<code>results/clashes_summary_15.csv</code>", "모델별 clash 개수·최소 거리 (15행)"],
@@ -934,10 +972,10 @@ def build_story():
         ["B2", "paralog I1RW29 하류 모티프 부재", "HG970333.1 741-nt 창", "ATACGTT 없음 · ACGUU 없음", "<b>확인</b>"],
         ["B3", "선행 독립 감사", "DataCite·Zenodo·GitHub·EPMC·OpenAlex·Crossref·허브·웹", "0팀(범위 한정); GitHub code 401 미확인", "<b>0팀(한정)</b>"],
         ["B4", "템플릿 순환성", "useStructureTemplate / templates / _ma_template", "false 3/3; dirs 0; 15/15 행 0", "<b>없음</b>"],
-        ["B5", "native 모티프 RNA가 셔플보다 선호", "ipTM·PAE·pLDDT·접촉", "native가 중앙값 열세; 완전분리 0/29", "<b>미지지</b>"],
-        ["B6", "A0A0E0RS31이 모티프 부재 paralog보다 모티프 RNA를 잘 결합", "native vs paralog", "paralog 25/25 (PAE 최소·접촉); 17/29 완전분리", "<b>역전</b>"],
-        ["B7", "<code>has_clash = 0.0</code> = 겹침 없음", "중원자 거리 재계산", "10/15 &lt;2.0 Å; 78쌍; 27쌍 &lt;1.5 Å; 최소 0.76 Å", "<b>반박(플래그 한계)</b>"],
-        ["B8", "ranking_score가 최적 모델을 고른다", "15모델 순위", "shuf m0 0.72 &gt; native 0.69 &gt; paralog 0.60; +0.5·fd", "<b>역전 적발</b>"],
+        ["B5", "native 모티프 RNA가 셔플보다 높은 계면 예측 신뢰도", "ipTM·PAE·pLDDT·접촉", "native가 중앙값 열세; 탐색적 완전분리 0/29", "<b>미지지</b>"],
+        ["B6", "A0A0E0RS31이 모티프 부재 paralog보다 모티프 RNA에서 높은 계면 신뢰도", "native vs paralog", "paralog 우세 25/25 (PAE 최소·접촉); 탐색적 17/29 분리", "<b>역전 (계면 신뢰도)</b>"],
+        ["B7", "<code>has_clash = 0.0</code> = 겹침 없음", "중원자 거리 재계산", "10/15 &lt;2.0 Å; 78쌍; 27쌍 &lt;1.5 Å; 최소 0.76 Å", "<b>전역 임계치 이하 국소 중첩 (플래그 한계)</b>"],
+        ["B8", "ranking_score가 최상의 계면 모델을 고른다", "15모델 순위", "shuf m0 0.72 &gt; native 0.69 &gt; paralog 0.60; 공식 산식 +0.5·fd", "<b>공식 산식상 지표 불일치</b>"],
         ["B9", "DUF6590이 생체 내 AU|ACGUU nuclease", "—", "습식 없음; 원문 RNA-seq 미재계산; 1ntmut 미실행", "<b>미결</b>"],
     ]
     st.extend(table_split("B1", "주장별 판정표 — 지지/미지지/역전/미결을 분리",
@@ -952,15 +990,16 @@ def build_story():
         "• <b>RNA 좌표</b> — 15-nt RNA의 1–15번; 5–11번 = AUACGUU(native); 절단 본드 U6|A7 = AU|ACGUU의 U2|A3 = genomic minus 가닥 6,119,822와 6,119,821 사이.<br/>"
         f"• <b>게놈 좌표</b> — HG970332.2(plus) stop codon 6,119,917–6,119,919; 모티프 minus 가닥 6,119,823–6,119,817; 15-nt 창 6,119,827–6,119,813; "
         f"stop 끝–모티프 시작 사이 {PROV['bases_between_stop_and_motif']} nt. 하류 창 6,119,400–6,119,920(plus 521 nt; gene direction 역상보).<br/>"
-        "• <b>ipTM / pTM / PAE / pLDDT</b> — AlphaFold 3 계면 predicted TM, predicted TM, predicted aligned error(Å; 최소·중앙값), 원자별 신뢰도(0–100).<br/>"
+        "• <b>ipTM / pTM / PAE / pLDDT</b> — AlphaFold 3 계면 predicted TM, predicted TM, predicted aligned error(Å; 최소·중앙값), 원자별 신뢰도(0–100). 이들은 <b>계면 예측 신뢰도(interface prediction confidence)</b> 지표이며 측정된 결합·친화도가 아니다.<br/>"
         "• <b>fraction_disordered</b> — AF3 요약 필드; A0A0E0RS31 10모델 0.53, I1RW29 5모델 0.20–0.23.<br/>"
-        "• <b>완전 분리</b> — 두 조건의 5모델 범위가 겹치지 않음; 교환가능성 가정에서 정확 순열확률 단측 1/252.<br/>"
+        "• <b>has_clash</b> — AF3의 전역 대규모 충돌 플래그(한 체인 원자 50% 초과 또는 체인 쌍 100개 초과 원자 충돌 시에만 상승). 0.0이 충돌 없음 보증은 아니며, 재계산한 &lt;2.0 Å 쌍은 전역 충돌 임계치 이하의 국소 중첩이다.<br/>"
+        "• <b>완전 분리 / 탐색적 기술 분리</b> — 두 조건의 5모델 범위가 겹치지 않음; 교환가능성 가정에서 정확 순열확률 단측 1/252. 조건당 seed 1개(5 확산 표본 = 실질 n=1/조건)이므로 5/5·25/25·17/29는 독립 검증이 아닌 탐색적 기술 분리(exploratory descriptive separation)다.<br/>"
         "• <b>pLDDT 일치</b> — mmCIF <code>B_iso_or_equiv</code> vs full-data <code>atom_plddts</code> 최대 차이 0.10(반올림); 지표는 mmCIF 값 사용.", "body"))
 
     st.append(Spacer(1, 8))
     st.append(Rule(CONTENT_W, 0.8, RULE, 2, 4, "left"))
     st.append(P(
-        f"<i>업데이트: {UPDATE_TS} · {VERSION} (로컬 빌드; DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
+        f"<i>업데이트: {UPDATE_TS} · {VERSION} (GitHub main 반영 · Release v1.0.0 · 기존 DOI 유지) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
         "AF3 지표는 <code>scripts/01_analyze_15models.py</code>가 <code>results/summary_metrics.json</code>으로 재계산.</i>", "note"))
     return st
 

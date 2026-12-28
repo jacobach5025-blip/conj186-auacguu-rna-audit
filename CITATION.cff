@@ -1,22 +1,28 @@
-# 업데이트: 2026-12-28 19:14 KST
-# Status: published preprint — GitHub Release v1.0.0 (id 500668240) · Zenodo record 25713266 (v1.0.0) · Version DOI 10.5281/zenodo.25713266 · Concept DOI 10.5281/zenodo.25713265
+# 업데이트: 2026-12-28 20:45 KST
+# Status: v1.1.0 major revision on GitHub main (2026-12-28 20:45 KST; Release v1.0.0 and existing DOI unchanged; no v1.1.0 Release/Zenodo record). Published record remains v1.0.0 — GitHub Release v1.0.0 (id 500668240) · Zenodo record 25713266 (v1.0.0) · Version DOI 10.5281/zenodo.25713266 · Concept DOI 10.5281/zenodo.25713265
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0; published preprint; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265; Zenodo record https://zenodo.org/records/25713266; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #186 (Version 1, 2026-12-17T16:20:51Z; https://conjectures.claude.com/genome-gazing/186) and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.1.0 major revision on GitHub main, 2026-12-28; Release v1.0.0 and existing DOI unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265; Zenodo record https://zenodo.org/records/25713266; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #186 (Version 1, 2026-12-17T16:20:51Z; https://conjectures.claude.com/genome-gazing/186) and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
 type: software
 title: "Independent computational audit of Claude Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3 template-free test (native motif RNA vs composition-matched shuffled RNA vs motif-absent paralog I1RW29 exchange)"
 abstract: >-
   Independent computational audit of Claude Conjecture #186 (Some molds may
   cleave mRNAs at a seven-nucleotide motif and circularize the upstream
   fragments; Version 1, released 2026-12-17T16:20:51Z, status
-  conjecture/Open; content_sha256 21c08e1e...9fe3). Phase 1 re-derives the
-  sequence and coordinates from the public genome record: in Fusarium
-  graminearum PH-1, the DUF6590 gene FGRAMPH1_01T04499 (protein A0A0E0RS31,
-  425 aa; EMBL HG970332.2, complement strand) has its stop codon at
-  6,119,917-6,119,919 and the DNA motif ATACGTT (RNA AUACGUU) on the minus
-  strand at 6,119,823-6,119,817, 93 nt after the stop-codon end (the motif
-  starts at the 94th base after the stop). The 15-nt window 6,119,827-6,119,813
-  reads AUAUAUACGUUCCUC (AUAU flank + AUACGUU at nt 5-11, cleavage bond U6|A7
-  = U2|A3 + CCUC flank). A second DUF6590/PF20233 copy in the same genome,
+  conjecture/Open; content_sha256 21c08e1e...9fe3). v1.1.0 major
+  revision on GitHub main (2026-12-28; Release v1.0.0 and existing DOI
+  unchanged). Single-seed limitation:
+  each condition was run with one seed (5 diffusion samples = effectively
+  n = 1 per condition; condition and seed effects are not separated), so all
+  5/5, 25/25 and 17/29 statements are exploratory descriptive separations,
+  not counts of independent validations. Phase 1 re-derives the sequence and
+  coordinates from the public genome record: in Fusarium graminearum PH-1,
+  the DUF6590 gene FGRAMPH1_01T04499 (protein A0A0E0RS31, 425 aa; EMBL
+  HG970332.2, complement strand) has its stop codon at 6,119,917-6,119,919
+  and the DNA motif ATACGTT (RNA AUACGUU) on the minus strand at
+  6,119,823-6,119,817, 93 nt after the stop-codon end (the motif starts at
+  the 94th base after the stop). The 15-nt window 6,119,827-6,119,813 reads
+  AUAUAUACGUUCCUC (AUAU flank + AUACGUU at nt 5-11, cleavage bond U6|A7 =
+  U2|A3 + CCUC flank). A second DUF6590/PF20233 copy in the same genome,
   I1RW29 (364 aa; HG970333.1), is a distant paralog (global identity 16.2%)
   whose 741-nt downstream window contains neither ATACGTT nor ACGUU
   (motif-absent gene-swap control). No prior independent audit was found in
@@ -28,33 +34,44 @@ abstract: >-
   A = protein 425 aa / 364 aa, B = 15-nt RNA): native RNA (seed 186001),
   composition-identical shuffled RNA CAUUCUAAUCUCAUG (seed 186002) and the
   motif-absent paralog I1RW29 + native RNA (seed 186003). The prepared
-  1-nt variant (C8->G8, seed 186004) was NOT EXECUTED. Results: (1) the
-  native motif RNA is the weakest condition - ipTM 0.19-0.42 (median 0.23;
-  1/5 >= 0.40), RNA pLDDT 23.5-34.1 (median 27.6), min PAE A->B 8.6-15.9 A
-  (median 15.5), <3.5 A contacts 31-87; (2) the composition-matched shuffle
-  is at least as good - ipTM 0.18-0.45 (median 0.40; 3/5 >= 0.40), RNA pLDDT
-  median 34.4, min PAE median 9.4 A, contacts 0-126 (4/5: 83-126); no metric
-  separates native from shufRNA 5-vs-5 (0 of 29 compared metrics); (3) the
-  motif-absent paralog I1RW29 + native RNA beats A0A0E0RS31 5/5 - min PAE
-  A->B 5.6-8.5 A vs 8.6-15.9 A (complete 25/25 separation), median PAE A->B
-  18.3-20.6 vs 29.1-30.6 A (about -10 A), <3.5 A contacts 108-201 vs 31-87
-  (complete 25/25 separation), ipTM 0.36-0.48 (median 0.43), pTM 0.57-0.59
-  vs 0.44; 17 of 29 compared metrics separate 5-vs-5 in favour of the
-  paralog; (4) has_clash = 0.0 in 15/15 summaries yet protein-RNA
-  heavy-atom pairs <2.0 A occur in 10/15 models (native 2/5, shufRNA 3/5,
-  paralog 5/5; 78 pairs; 27 <1.5 A; minimum 0.76 A at paralog m1 42PHE
-  CD2-nt4 U P); (5) ranking_score inversion - shufRNA m0 0.72 > native m0
-  0.69 > paralog m0 0.60; fraction_disordered 0.53 (all 10 A0A0E0RS31 models)
-  vs 0.20-0.23 (I1RW29); all 15 ranking scores are reproduced (max
-  |residual| 0.007) by ranking_score = 0.8*ipTM + 0.2*pTM +
-  0.5*fraction_disordered. No wet-lab data; not peer reviewed. Published
-  preprint (v1.0.0; Version DOI 10.5281/zenodo.25713266; Concept DOI
-  10.5281/zenodo.25713265; Zenodo record 25713266).
+  1-nt variant (C8->G8, seed 186004) was NOT EXECUTED. Results (all values
+  are AF3 interface prediction confidence, not binding or affinity): (1) the
+  native motif RNA has the lowest interface prediction confidence - ipTM
+  0.19-0.42 (median 0.23; 1/5 >= 0.40), RNA pLDDT 23.5-34.1 (median 27.6),
+  min PAE A->B 8.6-15.9 A (median 15.5), <3.5 A contacts 31-87 (median 36),
+  2.0-3.5 A contacts 31-83 (median 34; excluding <2.0 A pairs); (2) the
+  composition-matched shuffle is at least as high - ipTM 0.18-0.45 (median
+  0.40; 3/5 >= 0.40), RNA pLDDT median 34.4, min PAE median 9.4 A, <3.5 A
+  contacts 0-126 (4/5: 83-126), 2.0-3.5 A contacts 0-113 (4/5: 81-113); no
+  metric separates native from shufRNA 5-vs-5 (0 of 29 compared metrics);
+  (3) the motif-absent paralog I1RW29 + native RNA shows higher interface
+  prediction confidence than A0A0E0RS31 (exploratory descriptive 25/25
+  range separation) - min PAE A->B 5.6-8.5 A vs 8.6-15.9 A, median PAE
+  A->B 18.3-20.6 vs 29.1-30.6 A (about -10 A), <3.5 A contacts 108-201 vs
+  31-87, 2.0-3.5 A contacts 98-177 vs 31-83, ipTM 0.36-0.48 (median 0.43),
+  pTM 0.57-0.59 vs 0.44; 17 of 29 compared metrics show complete range
+  separation in favour of the paralog; binding strength or affinity
+  superiority is NOT claimed (AF3 does not measure binding or affinity);
+  (4) has_clash = 0.0 in 15/15 summaries is a global-threshold flag (raised
+  only for large-scale clashes: >50% of a chain's atoms or >100 clashing
+  atoms), yet protein-RNA heavy-atom pairs <2.0 A occur in 10/15 models
+  (native 2/5, shufRNA 3/5, paralog 5/5; 78 pairs; 27 <1.5 A; minimum
+  0.76 A at paralog m1 42PHE CD2-nt4 U P) - local overlaps below the global
+  clash thresholds; (5) ranking_score discordance with interface metrics -
+  shufRNA m0 0.72 > native m0 0.69 > paralog m0 0.60; fraction_disordered
+  0.53 (all 10 A0A0E0RS31 models) vs 0.20-0.23 (I1RW29); all 15 ranking
+  scores are reproduced (max |residual| 0.007) by the official formula
+  ranking_score = 0.8*ipTM + 0.2*pTM + 0.5*fraction_disordered -
+  100*has_clash (has_clash = 0), so the discordance is expected from the
+  formula, not an algorithm defect. No wet-lab data; not peer reviewed.
+  Public record v1.0.0 (Version DOI 10.5281/zenodo.25713266; Concept DOI
+  10.5281/zenodo.25713265; Zenodo record 25713266); v1.1.0 major
+  revision on GitHub main (Release v1.0.0 and existing DOI unchanged).
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
     orcid: "https://orcid.org/0009-0007-7658-6561"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-28
 license: CC-BY-4.0
 keywords:
@@ -75,7 +92,14 @@ keywords:
   - gene-swap paralog control
   - has_clash
   - ranking_score
-# v1.0.0 (this version) — Version DOI: 10.5281/zenodo.25713266 — Concept DOI (all versions): 10.5281/zenodo.25713265 — Zenodo record (v1.0.0): https://zenodo.org/records/25713266 — GitHub: https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit — Release v1.0.0 (id 500668240): https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 19:14 KST
+  - composition-matched shuffle RNA control
+  - gene-swap paralog control
+  - single seed (n = 1 per condition)
+  - interface prediction confidence
+  - 2.0-3.5 A contacts
+  - has_clash
+  - ranking_score
+# v1.1.0 = major revision on GitHub main (2026-12-28 20:45 KST; Release v1.0.0 and existing DOI unchanged; no v1.1.0 Release/Zenodo record). Published record v1.0.0 — Version DOI: 10.5281/zenodo.25713266 — Concept DOI (all versions): 10.5281/zenodo.25713265 — Zenodo record (v1.0.0): https://zenodo.org/records/25713266 — GitHub: https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit — Release v1.0.0 (id 500668240): https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 20:45 KST
 doi: "10.5281/zenodo.25713266"
 url: "https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit"
 identifiers:
@@ -105,4 +129,4 @@ references:
   - type: generic
     title: "Claude Conjectures — Conjecture #186: Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments (Version 1)"
     url: "https://conjectures.claude.com/genome-gazing/186"
-# 업데이트: 2026-12-28 19:14 KST · v1.0.0 published preprint (Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+# 업데이트: 2026-12-28 20:45 KST · v1.1.0 major revision on GitHub main (Release v1.0.0·기존 DOI 유지; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
