@@ -1,0 +1,16 @@
+condition,short,model,has_clash_flag,fraction_disordered,n_pairs_lt2_0,n_pairs_lt1_5,min_dist_A,min_pair
+native,N,0,0.0,0.53,4,0,1.55,419HIS CD2-nt15C O3'
+native,N,1,0.0,0.53,0,0,2.38,349SER CB-nt5A OP1
+native,N,2,0.0,0.53,0,0,2.01,326LYS NZ-nt15C C5'
+native,N,3,0.0,0.53,3,0,1.72,281VAL CG2-nt10U O2
+native,N,4,0.0,0.53,0,0,2.03,278GLY N-nt15C N4
+shuf,S,0,0.0,0.53,1,0,1.76,279SER OG-nt11U O2'
+shuf,S,1,0.0,0.53,13,2,1.15,279SER CB-nt10C O2
+shuf,S,2,0.0,0.53,0,0,2.26,321LYS CE-nt5C C2'
+shuf,S,3,0.0,0.54,2,0,1.53,326LYS NZ-nt8A OP2
+shuf,S,4,0.0,0.53,0,0,3.66,372LYS NZ-nt10C OP1
+paralog,P,0,0.0,0.21,6,1,0.96,218ARG NH1-nt8C O2'
+paralog,P,1,0.0,0.23,26,14,0.76,42PHE CD2-nt4U P
+paralog,P,2,0.0,0.22,8,4,0.97,218ARG NH2-nt10U OP2
+paralog,P,3,0.0,0.23,5,0,1.64,240LYS NZ-nt7A OP2
+paralog,P,4,0.0,0.2,10,6,1.15,218ARG NH1-nt8C O2'

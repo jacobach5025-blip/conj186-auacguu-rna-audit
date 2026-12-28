@@ -1,0 +1,101 @@
+{
+ "conjecture": "186",
+ "updated": "2026-12-28 18:55 KST",
+ "representative_protein": {
+  "accession": "A0A0E0RS31",
+  "gene": "FGRAMPH1_01T04499",
+  "embl": "HG970332.2",
+  "length": 425,
+  "duf6590_1based": [
+   259,
+   403
+  ],
+  "sequence": "MYQTSRSGWSEWSQWIWNTDYQQYYRQRVDVSGNSDIQWQSEYEAVQNNQTPRTPVEQMTQQFGAVNIRSPEQTVGDEQNNDDYTVTSSSSKVKSRSSRSHSSSSKSKSKSSKTSTGKGKAPVQEDIPEDDEQDYDDRHTQRKVSIPQEEMYYDEATQQYLAYPQTAQGVSTPTPAQPYTETSGEYEDPVLQDALAQSKQYTRDRYGSGESSSATYTAYTQDDEDQPTPAVSAGNQEHIIGTSGESETLDPRYTVAPSHMFQPGEVFKVLWPEPAGGGSIVEETVYRDQYGGRIFVHFRRFIVVANDLGHCTCIPISTYGKKGCKKSGVKAEQHGIVAESSNRNPVPLSNEPRLGFPPVRVHISEPGERISKESRVNYSKLTTVEHNVKVLFIGRVVGSDWDVVTEAVNTSWANKMHTHKKKHRR"
+ },
+ "paralog": {
+  "accession": "I1RW29",
+  "gene": "FGRAMPH1_01T10073",
+  "embl": "HG970333.1",
+  "length": 364,
+  "duf6590_1based": [
+   204,
+   291
+  ],
+  "sequence": "MFRNYGYRIEKASSQRSDYGPRSAFDNKPVRNRPTKKKVKYFAHIHFTPSDPKRGPEKREAAWLQAEKLDAPALMSASIKEAADDWDCKGCSLKVRMLADKFNLKLHDELSATPTPQFTPSLGTSDGHIDVNPPPLSSGEIYEGLSSFVSRNIEGHRRQTLERDAGDGQPFYGIHQAHFDLSRGESVKVHMRQSDRVYGRHDLTPGTIISAPFHSQYRYNTVSTDNHNTAVSAFGAIHSKYRKMVIIESWDEHVSCLPIYTYNGCGLASRLDMVSEYMDIRDADERNPLEGDTGEEPLLAVRDDEWFGKNTFIAGRSVVKLTERTAHMLFQKCSIEGRVKTAHFRRLYKELNKLIQAKALEFCP",
+  "downstream_motif": "absent (ATACGTT and ACGUU not found in 741-nt gene-direction window)"
+ },
+ "rna": {
+  "native": "AUAUAUACGUUCCUC",
+  "native_motif": "AUACGUU",
+  "motif_positions_1based": [
+   5,
+   11
+  ],
+  "cleavage_bond": "U6|A7 = U2|A3 of AU|ACGUU",
+  "flank5": "AUAU",
+  "flank3": "CCUC",
+  "shuf": "CAUUCUAAUCUCAUG",
+  "shuf_composition": "A4 U6 C4 G1",
+  "not_executed_1ntmut": "AUAUAUAGGUUCCUC",
+  "not_executed_mutation": "C8->G8"
+ },
+ "genomic_coordinates": {
+  "hg970332_stop_codon": "6,119,917-6,119,919 (complement strand, gene direction)",
+  "hg970332_motif_minus_strand": "6,119,823-6,119,817",
+  "hg970332_15nt_window_minus_strand": "6,119,827-6,119,813",
+  "bases_between_stop_and_motif": 93,
+  "motif_starts_at_nth_base_after_stop": 94
+ },
+ "jobs": [
+  {
+   "file": "af3_186_A0A0E0RS31_nativeRNA.json",
+   "name": "CONJ186_A0A0E0RS31_nativeRNA",
+   "seed": "186001",
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "AUAUAUACGUUCCUC",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "research/conjecture-186/af3_nativeRNA/",
+   "n_models": 5
+  },
+  {
+   "file": "af3_186_A0A0E0RS31_shufRNA.json",
+   "name": "CONJ186_A0A0E0RS31_shufRNA",
+   "seed": "186002",
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "CAUUCUAAUCUCAUG",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "research/conjecture-186/af3_shufRNA/",
+   "n_models": 5
+  },
+  {
+   "file": "af3_186_I1RW29_nativeRNA.json",
+   "name": "CONJ186_I1RW29_nativeRNA",
+   "seed": "186003",
+   "protein": "I1RW29 (364 aa)",
+   "rna": "AUAUAUACGUUCCUC",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "research/conjecture-186/af3_I1RW29_nativeRNA/",
+   "n_models": 5
+  },
+  {
+   "file": "not_executed/af3_186_A0A0E0RS31_1ntmutRNA.json",
+   "name": "CONJ186_A0A0E0RS31_1ntmutRNA",
+   "seed": "186004",
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "AUAUAUAGGUUCCUC",
+   "tokens": 440,
+   "status": "NOT EXECUTED",
+   "output_dir": null,
+   "n_models": 0
+  }
+ ],
+ "sha256": {
+  "af3_186_A0A0E0RS31_nativeRNA_json": "bd41a824fbe32b8a7c4bc3db9b3f226b5abd9d3bf3731fe9e1f0ab439842afbc",
+  "af3_186_A0A0E0RS31_shufRNA_json": "5e0734ad220d0e22ee1ef900e98de0682b58fa47fab56cfd0af73b109560dc1e",
+  "af3_186_I1RW29_nativeRNA_json": "587db66481cb6d0fafda15b4cf540ec380ee2e1e05edb3864db0f5023a9b093c",
+  "af3_186_A0A0E0RS31_1ntmutRNA_json": "25f017a58fe364505c1b6c9a7e92f3e4e6f356924649c81f980437f981d7699d"
+ }
+}

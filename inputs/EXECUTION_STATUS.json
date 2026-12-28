@@ -1,0 +1,46 @@
+{
+ "conjecture": "186",
+ "updated": "2026-12-28 18:55 KST",
+ "executed": [
+  {
+   "file": "af3_186_A0A0E0RS31_nativeRNA.json",
+   "name": "CONJ186_A0A0E0RS31_nativeRNA",
+   "seed": "186001",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "research/conjecture-186/af3_nativeRNA/",
+   "n_models": 5,
+   "design": "A0A0E0RS31 425 aa + native RNA AUAUAUACGUUCCUC (AU|ACGUU nt 5-11)"
+  },
+  {
+   "file": "af3_186_A0A0E0RS31_shufRNA.json",
+   "name": "CONJ186_A0A0E0RS31_shufRNA",
+   "seed": "186002",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "research/conjecture-186/af3_shufRNA/",
+   "n_models": 5,
+   "design": "A0A0E0RS31 425 aa + composition-identical shuffled RNA CAUUCUAAUCUCAUG"
+  },
+  {
+   "file": "af3_186_I1RW29_nativeRNA.json",
+   "name": "CONJ186_I1RW29_nativeRNA",
+   "seed": "186003",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "research/conjecture-186/af3_I1RW29_nativeRNA/",
+   "n_models": 5,
+   "design": "I1RW29 364 aa (motif-absent paralog) + native RNA AUAUAUACGUUCCUC"
+  }
+ ],
+ "not_executed": [
+  {
+   "file": "not_executed/af3_186_A0A0E0RS31_1ntmutRNA.json",
+   "name": "CONJ186_A0A0E0RS31_1ntmutRNA",
+   "seed": "186004",
+   "tokens": 440,
+   "design": "A0A0E0RS31 + 1-nt variant RNA AUAUAUAGGUUCCUC (C8->G8)",
+   "status": "NOT EXECUTED"
+  }
+ ]
+}
