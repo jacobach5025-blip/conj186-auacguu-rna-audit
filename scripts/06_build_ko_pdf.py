@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 22:45 KST
+# 업데이트: 2026-12-29 13:30 KST
 """06_build_ko_pdf.py — Claude Conjecture #186 (A0A0E0RS31 DUF6590 x AU|ACGUU RNA) 국문 PDF 빌더.
 
 ReportLab으로 publish/conj186-auacguu-rna-audit/MANUSCRIPT_KO.pdf를 만든다.
-입력: results/summary_metrics.json + figures/fig1–fig3 (*.png).
+입력: results/summary_metrics.json (v1.2.0 코어 + v13_2x2_supplement) + figures/fig1–fig4 (*.png).
 폰트: 한국어 폰트 자동 탐색 — CONJ186_FONT_DIR → 패키지 fonts/ → reports/assets/fonts/ →
       시스템 폰트 디렉터리(fc-list :lang=ko 포함). 아무 한국어 TTF도 없으면 ReportLab CID 폰트로
       폴백하므로 격리된 클론에서도 빌드가 실패하지 않는다.
@@ -25,9 +25,9 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 CondPageBreak, Table, TableStyle, Image, KeepTogether, Flowable,
                                 NextPageTemplate)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-28 22:45 KST"
-VERSION = "v1.2.0"
-DATADATE = "2026-12-28"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-29 13:30 KST"
+VERSION = "v1.3.0"
+DATADATE = "2026-12-29"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
@@ -197,6 +197,18 @@ IC = D["input_checks"]
 NE = D["not_executed_input"]
 DESIGN = D["af3_design"]
 CONJ = D["conjecture"]
+S13 = D["v13_2x2_supplement"]
+QA13 = S13["qa_anchors_v130"]
+JS13 = S13["job_summaries"]
+MS13 = S13["models"]
+CL13 = S13["clash_analysis_v130"]
+RK13 = S13["ranking_score_v130"]
+CR13 = S13["cross_seed_replication"]
+CT13 = S13["factorial_descriptive_contrasts"]["v130_only"]
+CP13 = S13["cross_pair_5x5"]["comparisons"]
+DID13 = S13["seed_186001_interaction_did"]
+TRC13 = S13["shuf_terminal_reverse_complement"]
+SD13 = S13["shuf_rna_sequence_descriptors"]
 
 
 def esc(s):
@@ -369,7 +381,7 @@ def figure_block(num, fname, caption, width=None):
     ])
 
 
-TITLE_KO = "Claude Conjecture #186 독립 컴퓨테이션 감사 — DUF6590(A0A0E0RS31) × AU|ACGUU RNA의 AF3 3조건 15모델"
+TITLE_KO = "Claude Conjecture #186 독립 컴퓨테이션 감사 — DUF6590(A0A0E0RS31) × AU|ACGUU RNA의 AF3 3조건 15모델 (v1.3.0 보충: 2×2 요인설계 25모델)"
 
 
 def draw_cover(c, doc):
@@ -384,8 +396,8 @@ def draw_cover(c, doc):
     c.setFont("NotoSansKR-Bold", 8.4)
     c.drawString(LM + 4, H - 70, "RESEARCH PAPER · PREPRINT", charSpace=2.0)
     c.setFillColor(SLATE)
-    c.setFont("NotoSansKR", 7.2)
-    c.drawRightString(W - LM, H - 70, f"데이터 기준일 {DATADATE} (KST) · {VERSION} · 로컬 교정(push 없음) · GitHub main v1.1.0 · Release v1.0.0·DOI 유지")
+    c.setFont("NotoSansKR", 6.5)
+    c.drawRightString(W - LM, H - 70, f"기준일 {DATADATE} (KST) · {VERSION} · 로컬 보충(push 없음) · GitHub main v1.1.0 · Release v1.0.0·DOI 유지")
     c.setStrokeColor(RULE)
     c.setLineWidth(0.7)
     c.line(LM + 4, H - 84, W - LM, H - 84)
@@ -393,9 +405,9 @@ def draw_cover(c, doc):
     c.setFillColor(NAVY)
     c.roundRect(LM + 4, H - 126, 500, 22, 2, fill=1, stroke=0)
     c.setFillColor(white)
-    c.setFont("NotoSansKR-Bold", 6.3)
+    c.setFont("NotoSansKR-Bold", 6.0)
     c.drawCentredString(LM + 4 + 250, H - 119.5,
-                        "CLAUDE CONJECTURE #186  ·  A0A0E0RS31 DUF6590 × AU|ACGUU RNA  ·  AF3 3 CONDITIONS × 5 MODELS = 15  ·  TEMPLATE-FREE")
+                        "CLAUDE CONJECTURE #186  ·  DUF6590(A0A0E0RS31) × AU|ACGUU RNA  ·  AF3 15 (v1.2.0) + 2×2 25 (v1.3.0)  ·  TEMPLATE-FREE")
 
     c.setFillColor(NAVY)
     c.setFont("NotoSerifKR-Black", 22.4)
@@ -403,7 +415,7 @@ def draw_cover(c, doc):
     c.setFont("NotoSerifKR-Black", 17.6)
     c.drawString(LM + 2, H - 224, "독립 컴퓨테이션 감사 — DUF6590 × AU|ACGUU RNA")
     c.setFont("NotoSerifKR-Black", 17.6)
-    c.drawString(LM + 2, H - 255, "AF3 3조건 × 5모델 = 15모델 (이중 역전)")
+    c.drawString(LM + 2, H - 255, "AF3 3조건 × 5모델 = 15모델 + v1.3.0 2×2 보충 25모델")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR-Medium", 6.8)
     c.drawString(LM + 4, H - 278,
@@ -415,13 +427,13 @@ def draw_cover(c, doc):
     c.setFillColor(MUTED)
     c.setFont("NotoSansKR", 6.2)
     c.drawString(LM + 4, H - 310,
-                 "체인 검증(15/15): A = 단백질 (425 aa A0A0E0RS31 / 364 aa I1RW29) · B = 15-nt RNA — AF3 체인 재배치 없음 · 템플릿 0 (15/15 _ma_template = 0)")
+                 "체인 검증 15/15 (v1.2.0) + 25/25 (v1.3.0): A = 단백질 (425 aa A0A0E0RS31 / 364 aa I1RW29) · B = 15-nt RNA — 체인 재배치 없음 · 템플릿 0 (40/40 _ma_template = 0)")
     c.setFillColor(GOLD)
     c.rect(LM + 4, H - 327, 54, 2.4, fill=1, stroke=0)
 
     c.setFillColor(NAVY)
     c.setFont("NotoSansKR-Bold", 8.0)
-    c.drawString(LM + 4, H - 347, "핵심 수치 — AF3 3조건 × 5모델 = 15모델 (전수 재계산)", charSpace=0.6)
+    c.drawString(LM + 4, H - 347, "핵심 수치 — v1.2.0 AF3 3조건 × 5모델 = 15모델 (전수 재계산)", charSpace=0.6)
 
     px, py, pw, ph = LM + 4, H - 503, W - 2 * LM - 8, 124
     c.setFillColor(white)
@@ -433,10 +445,10 @@ def draw_cover(c, doc):
          "1/5 모델만 ≥ 0.40 · RNA pLDDT med 27.6\nPAE 최소 8.6–15.9 Å (med 15.5) · 2.0–3.5 Å 접촉 31–83", BLUE),
         ("shufRNA — 조성 동일 셔플", "ipTM 0.18–0.45 (med 0.40)",
          "3/5 모델 ≥ 0.40 · RNA pLDDT med 34.4\nPAE 최소 9.0–9.4 (3/5) · 2.0–3.5 Å 접촉 0–113 (med 85)", GOLD_DARK),
-        ("paralog I1RW29 — 모티프 부재", "PAE 최소 5.6–8.5 Å (탐색적 5/5)",
-         "native 8.6–15.9 Å와 완전 범위 분리 25/25\n2.0–3.5 Å 접촉 98–177쌍 vs 31–83쌍", GREEN),
-        ("has_clash=0 vs ranking", "10/15 <2.0 Å 국소 중첩 (78쌍)",
-         "27쌍 <1.5 Å · 최소 0.76 Å · 전역 임계치 이하\nranking은 공식 산식상 계면 지표와 불일치", RED_DARK),
+        ("paralog I1RW29 — 모티프 부재", "PAE 최소 5.6–8.5 Å",
+         "탐색적 5/5 우세 · native 8.6–15.9 Å와 완전 범위 분리 25/25\n2.0–3.5 Å 접촉 98–177쌍 vs 31–83쌍", GREEN),
+        ("has_clash=0 vs ranking", "10/15 <2.0 Å 국소 중첩",
+         "78쌍 (27쌍 <1.5 Å · 최소 0.76 Å) · 전역 임계치 이하\nranking은 공식 산식상 계면 지표와 불일치", RED_DARK),
     ]
     colw = pw / 4.0
     for i, (nm, val, sub, col) in enumerate(stats):
@@ -448,7 +460,7 @@ def draw_cover(c, doc):
         c.setFont("NotoSansKR-Bold", 5.6)
         c.drawString(cx + 7, py + ph - 19, nm)
         c.setFillColor(NAVY)
-        c.setFont("NotoSerifKR-Bold", 8.9 if len(val) > 19 else 10.4)
+        c.setFont("NotoSerifKR-Bold", 8.0 if len(val) > 19 else 9.6)
         c.drawString(cx + 6, py + ph - 47, val)
         c.setFillColor(MUTED)
         c.setFont("NotoSansKR", 4.35)
@@ -505,7 +517,7 @@ def draw_cover(c, doc):
     c.setLineWidth(0.7)
     c.line(LM + 4, 172, W - LM, 172)
     meta = [
-        ("데이터 기준일", "2026-12-28 (KST)", LM + 4),
+        ("데이터 기준일", "2026-12-29 (KST)", LM + 4),
         ("작성일", "2026-12-28", LM + 104),
         ("업데이트", UPDATE_TS, LM + 176),
         ("버전", VERSION, LM + 340),
@@ -523,11 +535,11 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, 106, "문서 성격 · 자원 유형")
     c.setFillColor(NAVY)
     c.setFont("NotoSansKR-Medium", 6.5)
-    c.drawString(LM + 4, 89, "프리프린트(Preprint) — 컴퓨테이션 · 동료심사 전 · 습식 없음 · v1.2.0 로컬 교정(push 없음; GitHub main v1.1.0; Release v1.0.0·DOI 유지) · Gilboda (@gilboda1), Ph.D.")
+    c.drawString(LM + 4, 89, "프리프린트(Preprint) — 컴퓨테이션 · 동료심사 전 · 습식 없음 · v1.3.0 로컬 보충(push 없음; GitHub main v1.1.0; Release v1.0.0·DOI 유지) · Gilboda (@gilboda1), Ph.D.")
     c.setFillColor(GOLD_DARK)
     c.setFont("NotoSansKR-Bold", 5.9)
     c.drawString(LM + 4, 72,
-                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색 인덱스)  ·  로컬 교정(push 없음; GitHub main v1.1.0; Release v1.0.0·DOI 유지)")
+                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색 인덱스)  ·  로컬 보충(push 없음; GitHub main v1.1.0; Release v1.0.0·DOI 유지)")
     c.setStrokeColor(RULE_LIGHT)
     c.line(LM + 4, 56, W - LM, 56)
     c.setFillColor(LIGHT)
@@ -544,7 +556,7 @@ def _header_footer(c, doc):
     c.saveState()
     c.setFillColor(MUTED)
     c.setFont("NotoSansKR", 6.2)
-    c.drawString(LM, H - 46, "Claude Conjecture #186 독립 감사 · A0A0E0RS31 DUF6590 × AU|ACGUU RNA · AF3 3조건 15모델")
+    c.drawString(LM, H - 46, "Claude Conjecture #186 독립 감사 · A0A0E0RS31 DUF6590 × AU|ACGUU RNA · v1.2.0 15모델 + v1.3.0 2×2 보충 25모델")
     c.drawRightString(W - RM, H - 46, f"PREPRINT · 업데이트 {UPDATE_TS}")
     c.setStrokeColor(RULE_LIGHT)
     c.setLineWidth(0.6)
@@ -553,7 +565,7 @@ def _header_footer(c, doc):
     c.setFillColor(LIGHT)
     c.setFont("NotoSansKR", 5.9)
     c.drawString(LM, 33,
-                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  로컬 교정(push 없음) · GitHub main v1.1.0 · Release v1.0.0 (기존 DOI 유지)  ·  AF3 Terms 적용  ·  의료 조언 아님")
+                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  로컬 보충(push 없음) · GitHub main v1.1.0 · Release v1.0.0 (기존 DOI 유지)  ·  AF3 Terms 적용  ·  의료 조언 아님")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR-Bold", 7.7)
     c.drawRightString(W - RM, 32.5, f"{doc.page:02d}")
@@ -660,6 +672,18 @@ def build_story():
         "(d) circRNA 생합성 기전, (e) I1RW29 결합 친화도 우위를 판정할 수 없다</b>. 세 단일-seed 입력 사이의 <b>AF3 예측 신뢰도 차이만</b> 보고한다. "
         "<b>계획된 후속 실험(대기 — 아직 실행 안 함):</b> 기존 Native·Paralog 입력의 교차 seed 반복(2회 AF3 shot, 2026-12-29 09:00 KST 예정)으로 "
         "seed 분산과 단백질 고유 차이를 분리한 뒤 1-nt 교체·길이 절단을 시도한다.", "abstract"))
+    st.append(P(
+        "<b>v1.3.0 보충 (2026-12-29; 5작업 × 5모델 = 25모델, 전부 template-free).</b> 2단백질 × 2RNA 2×2 요인설계의 4번째 칸(I1RW29 × shufRNA)과 "
+        "교차 seed를 추가했다(A0A0E0RS31×native 186003; A0A0E0RS31×shufRNA 186001·186003; I1RW29×native 186001; I1RW29×shufRNA 186001). "
+        "셔플 RNA가 두 단백질 모두에서 native보다 높은 계면 예측 신뢰도를 보였다(중앙값 ipTM A0A0E0RS31 0.46 vs 0.24; I1RW29 0.47 vs 0.40; "
+        "5×5 교차쌍 23/25·24/25·21/25 shufRNA 우위; seed 186001 상호작용 DiD +0.160, 625조합 +0.050~+0.205). 즉 «시험한 단백질 및 RNA "
+        "조건에서 AUACGUU 모티프에 대한 선택적 인식을 지지하는 AF3 계면 신뢰도 우위는 관찰되지 않았으며, 조성 보존 셔플에서 오히려 높은 "
+        "신뢰도가 반복 관찰되었다. 생물학적 특이 인식 자체를 기각하는 단계는 아니다.» 단일 shufRNA(CAUUCUAAUCUCAUG)는 말단 3-bp "
+        "Watson–Crick 역상보(C1–G15, A2–U14, U3–A13; 동일 조성 3,153,150개 중 50,400개 = 1.60%, 사후 서열 특징 빈도이며 유의확률 아님)로 "
+        "3-bp 말단 줄기(헤어핀 유사 자기구조)를 형성할 수 있어, 셔플 우위가 shufRNA 자기구조 효과일 가능성도 배제하지 않는다. "
+        "has_clash = 0.0은 25/25 전역 플래그지만 23/25 모델에 <2.0 Å 국소 중첩(154쌍, 49쌍 <1.5 Å, 최소 0.30 Å)이 있다. "
+        "추론적 p-값은 사용하지 않는다(5모델 = 한 seed의 확산 표본 = 의사반복). ranking_score에는 0.8·ipTM이 포함되어 독립 검증이 아니다. "
+        "v1.2.0 코어 15모델 수치·본문은 무변경이다.", "abstract"))
     st.append(Spacer(1, 2))
     st.append(P(
         "<b>키워드:</b> Claude Conjecture #186 · <i>Fusarium graminearum</i> · A0A0E0RS31 · DUF6590 (PF20233) · AU|ACGUU 7-nt RNA 모티프 · "
@@ -668,28 +692,34 @@ def build_story():
 
     docinfo = [
         ["항목", "값"],
-        ["제목", "Claude Conjecture #186 독립 컴퓨테이션 감사 — DUF6590(A0A0E0RS31) × AU|ACGUU RNA의 AF3 3조건 15모델: native · 조성 동일 셔플 RNA · 모티프 부재 paralog I1RW29 교환 (template-free)"],
+        ["제목", "Claude Conjecture #186 독립 컴퓨테이션 감사 — DUF6590(A0A0E0RS31) × AU|ACGUU RNA의 AF3 3조건 15모델: native · 조성 동일 셔플 RNA · 모티프 부재 paralog I1RW29 교환 (template-free) · v1.3.0 보충: AF3 2×2 요인설계 5작업 × 5모델 = 25모델"],
         ["저자 · ORCID", "Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561"],
-        ["버전 · 자원 유형", f"{VERSION} (로컬 교정, push 없음 — GitHub main v1.1.0 유지; 공개 기록 v1.0.0) · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <code>publish/conj186-auacguu-rna-audit/</code>"],
-        ["상태 · DOI", "v1.2.0 로컬 수학·통계 교정(2026-12-28 KST; <b>로컬 커밋만, push 없음 — GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 무변경, v1.2.0 Release·Zenodo 없음</b>). 공개 기록 v1.0.0: GitHub Release v1.0.0(id 500668240) · Zenodo record 25713266(Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (Concept 10.5281/zenodo.25705161; 참조 [2])"],
+        ["버전 · 자원 유형", f"{VERSION} (v1.3.0 로컬 보충, push 없음 — GitHub main v1.1.0 유지; 공개 기록 v1.0.0) · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <code>publish/conj186-auacguu-rna-audit/</code>"],
+        ["상태 · DOI", "v1.3.0 로컬 보충(2026-12-29 KST; <b>로컬 커밋만, push 없음 — GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 무변경, v1.3.0 Release·Zenodo 없음</b>) — v1.2.0 코어 15모델 수치 무변경. v1.2.0 로컬 수학·통계 교정(2026-12-28 KST; 로컬 커밋만, push 없음). 공개 기록 v1.0.0: GitHub Release v1.0.0(id 500668240) · Zenodo record 25713266(Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (Concept 10.5281/zenodo.25705161; 참조 [2])"],
         ["<b>업데이트</b>", f"<b>업데이트: {UPDATE_TS}</b>"],
-        ["데이터 기준일", "2026-12-28 (KST): Phase 1 서열·기록 스냅샷 + AF3 3작업 출력 저장(18:18–18:32 KST)"],
+        ["데이터 기준일", "2026-12-29 (KST): Phase 1 서열·기록 스냅샷 + v1.2.0 AF3 3작업(2026-12-28) + v1.3.0 AF3 5작업(2026-12-29)"],
+        ["v1.3.0 보충 (2×2)", "2026-12-29 AF3 5작업 × 5모델 = <b>25모델</b>, 전부 <code>useStructureTemplate: false</code>·<code>has_clash = 0.0</code> 25/25: A0A0E0RS31×native(<b>186003</b>), A0A0E0RS31×shufRNA(<b>186001·186003</b>), I1RW29×native(<b>186001</b>), I1RW29×shufRNA(<b>186001</b>) — 미실행 4번째 칸(I1RW29×shufRNA) 완성. 중앙값 ipTM: A0A0E0RS31 native 0.24 vs shufRNA 0.46 / I1RW29 native 0.40 vs shufRNA 0.47; 5×5 교차쌍 23/25·24/25·21/25 shufRNA 우위; seed 186001 상호작용 DiD <b>+0.160</b> (625조합 <b>+0.050~+0.205</b>, 625/625 양성). 단일 shufRNA 말단 3-bp WC 역상보(C1–G15, A2–U14, U3–A13; 50,400/3,153,150 = <b>1.60%</b>, 사후 빈도) 명시. 입력 <code>inputs/v130/</code>, 데이터 <code>results/v130_*</code>, 그림 4."],
         ["난제", "Claude Conjecture <b>#186</b> · 버전 1 (2026-12-17T16:20:51Z) · <b>conjecture (Open)</b> · <code>content_sha256 21c08e1e…9fe3</code> · 제목 “Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments”"],
         ["대표 단백질", "A0A0E0RS31 425 aa (FGRAMPH1_01T04499; <b>EMBL CDS CEF74056.1: 9 exon, 총 CDS 1,278 nt, 전체 범위 6,119,917–6,121,664</b> [첫 exon 6,119,917..6,120,253 = 337 nt]; DUF6590 259–403; disordered 70–149, 199–233; <i>F. graminearum</i> PH-1) · 하류 stop+93 nt에 DNA ATACGTT"],
         ["paralog 대조", "I1RW29 364 aa (FGRAMPH1_01T10073; DUF6590 204–291; disordered 11–33) — <b>하류 741 nt에 모티프 없음</b> · 전장 identity 16.2% (최고 국소 블록 23.6%) · 두 번째 DUF6590 복사본"],
         ["15-nt RNA", "<b>native</b> <code>AUAUAUACGUUCCUC</code>(5′ flank AUAU + <b>AUACGUU</b> nt 5–11 + 3′ flank CCUC; 절단 본드 U6|A7) · <b>shufRNA</b> <code>CAUUCUAAUCUCAUG</code>(A4 U6 C4 G1 동일 조성) · <b>1ntmutRNA</b> <code>AUAUAUAGGUUCCUC</code>(C8→G8) 미실행"],
-        ["AF3 입력", "제출 3작업 JSON(v3, dialect <code>alphafoldserver</code>, 전부 <code>useStructureTemplate: false</code>): native(<b>186001</b>, 440 tok), shufRNA(<b>186002</b>, 440 tok), paralog(<b>186003</b>, 379 tok) — 각 5모델 = <b>15모델</b>. 미실행: 1ntmutRNA 186004"],
-        ["템플릿", "<b>3개 출력 폴더 모두 <code>templates/</code> 없음; 15/15 mmCIF에서 <code>_ma_template</code> 행 0</b>"],
-        ["체인 귀속 (모델별 검증)", "<b>A = 단백질 (425 aa A0A0E0RS31 / 364 aa I1RW29) · B = 15-nt RNA</b> — 제출 순서 그대로, <b>AF3 체인 재배치 없음</b> · 토큰 440 / 379 · 원자 A 3,375 / 2,912 · B 312"],
+        ["AF3 입력", "v1.2.0 제출 3작업 JSON(v3, dialect <code>alphafoldserver</code>, 전부 <code>useStructureTemplate: false</code>): native(<b>186001</b>, 440 tok), shufRNA(<b>186002</b>, 440 tok), paralog(<b>186003</b>, 379 tok) — 각 5모델 = <b>15모델</b>. 미실행: 1ntmutRNA 186004. | v1.3.0 보충 5작업: <code>inputs/v130/</code> JSON 5종(동일 형식) — 각 5모델 = <b>25모델</b>"],
+        ["템플릿", "<b>v1.2.0 3개 + v1.3.0 5개 출력 폴더 모두 <code>templates/</code> 없음; 40/40 mmCIF(15+25)에서 <code>_ma_template</code> 행 0</b>"],
+        ["체인 귀속 (모델별 검증)", "<b>A = 단백질 (425 aa A0A0E0RS31 / 364 aa I1RW29) · B = 15-nt RNA</b> — 제출 순서 그대로, <b>AF3 체인 재배치 없음</b> · 토큰 440 / 379 · 원자 A 3,375 / 2,912 · B 312 (v1.2.0 15/15 + v1.3.0 25/25 별도 재검증)"],
         ["라이선스", "문서·표·그림·스크립트·파생 데이터 CC BY 4.0 (<code>LICENSE</code>, <code>LICENSE-DATA</code>) · AF3 파생 지표는 AlphaFold Server Output Terms of Use(<code>terms_of_use.md</code>)"],
-        ["정직성 고지", "선행 감사 0팀(범위 한정); 원문 RNA-seq 통계 미재계산; 단일 seed(5 확산 표본 = 실질 n=1/조건; 5/5·25/25·17/29는 탐색적 기술 분리); 15-nt RNA; 1ntmut 미실행; native vs 셔플 완전분리 0/29; paralog 17/29 (paralog 우세 14·native 우세 2[DUF pLDDT, &lt;2.0 Å 겹침 수]·무방향 1), shuf-vs-paralog 12/29 모두 그 부분집합; DUF 한정 2.0–3.5 Å 접촉 native 31–59·shuf 0–113·paralog 66–116 &lt;2.0 Å 겹침 있는 모델 제외 시 paralog 0개; <code>has_clash = 0.0</code>은 전역 임계치 플래그이며 겹침 없음 보증 아님(10/15 &lt;2.0 Å 국소 중첩); ranking_score top/median/mean = paralog 3위/2위/평균 0.002 차; 결합·친화도 주장 아님; 습식 없음"],
-        ["감사 범위 한계", "이 감사는 (a) DUF6590의 실제 nuclease 활성, (b) AUACGUU 서열 특이성, (c) 자기 전사체(self-transcript) 선호, (d) circRNA 생합성 기전, (e) I1RW29 결합 친화도 우위를 <b>판정할 수 없다</b> — 세 단일-seed 입력 사이의 AF3 예측 신뢰도 차이만 보고한다."],
-        ["후속 실험 (대기)", "기존 Native·Paralog 입력의 교차 seed 반복(2회 AF3 shot, 2026-12-29 09:00 KST 예정)으로 seed 분산과 단백질 고유 차이를 분리한 뒤 1-nt 교체·길이 절단을 시도 — <b>NOT yet run (pending)</b>."],
+        ["정직성 고지", "선행 감사 0팀(범위 한정); 원문 RNA-seq 통계 미재계산; 단일 seed(5 확산 표본 = 실질 n=1/조건; 5/5·25/25·17/29는 탐색적 기술 분리); 15-nt RNA; 1ntmut 미실행; native vs 셔플 완전분리 0/29; paralog 17/29 (paralog 우세 14·native 우세 2[DUF pLDDT, &lt;2.0 Å 겹침 수]·무방향 1), shuf-vs-paralog 12/29 모두 그 부분집합; DUF 한정 2.0–3.5 Å 접촉 native 31–59·shuf 0–113·paralog 66–116 &lt;2.0 Å 겹침 있는 모델 제외 시 paralog 0개; <code>has_clash = 0.0</code>은 전역 임계치 플래그이며 겹침 없음 보증 아님(10/15 &lt;2.0 Å 국소 중첩); ranking_score top/median/mean = paralog 3위/2위/평균 0.002 차; 결합·친화도 주장 아님; 습식 없음 | <b>v1.3.0 보충:</b> 단일 shufRNA 말단 3-bp WC 역상보(C1–G15·A2–U14·U3–A13; 1.60%, 사후 빈도·유의확률 아님), 국소 <2.0 Å 중첩 23/25 모델·154쌍·49쌍 &lt;1.5 Å·최소 0.30 Å, seed 배분 불균형(2/3/2/1), ranking_score에 0.8·ipTM 포함(독립 검증 아님), 추론적 p-값 없음, 생물학적 특이 인식 자체를 기각하지 않음"],
+        ["감사 범위 한계", "이 감사는 (a) DUF6590의 실제 nuclease 활성, (b) AUACGUU 서열 특이성, (c) 자기 전사체(self-transcript) 선호, (d) circRNA 생합성 기전, (e) I1RW29 결합 친화도 우위를 <b>판정할 수 없다</b> — v1.2.0 15모델과 v1.3.0 25모델(AF3 2×2)의 예측 신뢰도 차이만 보고한다."],
+        ["후속 실험 (v1.3.0에서 실행)", "v1.2.0의 계획(기존 Native·Paralog 입력 교차 seed 반복 2회 AF3 shot, 2026-12-29 09:00 KST 예정)은 <b>2026-12-29 v1.3.0 보충으로 실행 완료</b> — 5작업 × 5모델 = 25모델(A0A0E0RS31×native 186003; A0A0E0RS31×shufRNA 186001·186003; I1RW29×native 186001; I1RW29×shufRNA 186001). 1ntmutRNA(186004)·단백질 단독 apo는 여전히 미실행."],
     ]
     st.append(table_block(1, "문서 정보", make_table(docinfo, [82, 421], font_size=6.7, leading=8.9)))
 
     verhist = [
         ["버전", "작성일 · 업데이트", "내용"],
+        ["<b>v1.3.0</b>", f"2026-12-29<br/><b>업데이트: {UPDATE_TS}</b>",
+         "<b>로컬 보충(로컬 커밋만, push 없음 — GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 무변경; v1.3.0 Release·Zenodo 없음).</b> "
+         "AF3 2×2 요인설계 5작업 × 5모델 = <b>25모델</b>(2026-12-29, 전부 template-free·has_clash 0.0): A0A0E0RS31×native 186003 / A0A0E0RS31×shufRNA 186001·186003 / I1RW29×native 186001 / I1RW29×shufRNA 186001 — 4번째 칸 완성. "
+         "shufRNA가 두 단백질 모두에서 native보다 높은 계면 예측 신뢰도(중앙값 ipTM A0A 0.46 vs 0.24; I1 0.47 vs 0.40; min PAE 9.15 vs 14.2 Å / 5.1 vs 7.7 Å), 5×5 교차쌍 23/25·24/25·21/25, seed 186001 DiD +0.160(625조합 +0.050~+0.205, 625/625 양성) — AUACGUU 선택적 인식 지지 안 함, 생물학적 특이 인식 자체를 기각하는 단계 아님. "
+         "단일 shufRNA 한계(말단 3-bp WC 역상보 C1–G15·A2–U14·U3–A13; 50,400/3,153,150 = 1.60%, 사후 빈도), 국소 <2.0 Å 중첩 23/25·154쌍(49쌍 <1.5 Å, 최소 0.30 Å), ranking_score에 0.8·ipTM 포함 한계 명시; 추론적 p-값 없음. v1.2.0 코어 15모델 수치 무변경; 그림 4·부록 D 추가."],
         ["<b>v1.2.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
          "<b>로컬 수학·통계 교정(로컬 커밋만, push 없음 — GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 무변경; v1.2.0 Release·Zenodo 없음).</b> "
          "fig2·fig3를 중립적 계면 예측 신뢰도·전역 충돌 임계치 용어로 재생성하고 <code>MANUSCRIPT_KO.pdf</code>를 새 그림으로 재빌드; "
@@ -710,7 +740,7 @@ def build_story():
          "전 지표 원시 출력에서 재계산 → <code>results/summary_metrics.json</code> (+ CSV 4종). 그림 1–3(300 dpi PNG+PDF), "
          "15모델 전체 표(부록 A), 주장별 판정표(부록 B), 용어·좌표(부록 C), 국문 PDF."],
         ["—", f"<b>{UPDATE_TS}</b>",
-         "문서 최종 업데이트 시각 — 표지·문서정보표(표 1)·모든 페이지 머리글/꼬리글·본 버전 이력에 동일 기재. ORCID 0009-0007-7658-6561; AF3 3조건(15모델) 실행 명시."],
+         "문서 최종 업데이트 시각 — 표지·문서정보표(표 1)·모든 페이지 머리글/꼬리글·본 버전 이력에 동일 기재. ORCID 0009-0007-7658-6561; AF3 v1.2.0 3조건(15모델) + v1.3.0 2×2 보충 5작업(25모델) 실행 명시."],
     ]
     st.append(table_block(2, "버전 이력", make_table(verhist, [40, 102, 361], font_size=6.8, leading=9.0)))
 
@@ -1062,21 +1092,23 @@ def build_story():
         "<code>cd publish/conj186-auacguu-rna-audit</code><br/>"
         "<code>python3 scripts/01_analyze_15models.py --af3-root ../../research/conjecture-186</code><br/>"
         "<code>python3 scripts/02_make_fig1_design_and_sequence.py</code> · <code>03_make_fig2_double_reversal.py</code> · <code>04_make_fig3_clash_and_ranking_trap.py</code><br/>"
+        "<code>python3 scripts/08_analyze_v130_2x2.py --af3-root ../../tmp/af3_today</code> · <code>09_make_fig4_v130_2x2.py</code><br/>"
         f"<code>CONJ186_UPDATE_TS=\"{UPDATE_TS}\" python3 scripts/05_write_manuscript_md.py</code> · <code>06_build_ko_pdf.py</code><br/>"
         "<code>python3 scripts/07_verify_package.py --write-manifest</code>", "body"))
     t_files = [
         ["경로", "내용"],
-        ["<code>results/summary_metrics.json</code>", "15모델 전체 값·범위·중앙값·비교·clash 국소 중첩·ranking_score 불일치·접촉 토폴로지·provenance·입력 검증"],
-        ["<code>results/models_15.csv</code>", "15모델 표"],
-        ["<code>results/clashes_15.csv</code>", "단백질–RNA 중원자 &lt;2.0 Å 쌍 78행"],
-        ["<code>results/clashes_summary_15.csv</code>", "모델별 clash 개수·최소 거리 (15행)"],
-        ["<code>results/contacts_per_nucleotide_15.csv</code>", "모델×RNA 뉴클레오타이드 225행: &lt;3.5 Å 접촉·최소 거리"],
+        ["<code>results/summary_metrics.json</code>", "v1.2.0 15모델 전체 값·범위·중앙값·비교·clash 국소 중첩·ranking_score 불일치·접촉 토폴로지·provenance·입력 검증 + <code>v13_2x2_supplement</code>(v1.3.0 25모델)"],
+        ["<code>results/models_15.csv</code>", "v1.2.0 15모델 표"],
+        ["<code>results/clashes_15.csv</code>", "v1.2.0 단백질–RNA 중원자 &lt;2.0 Å 쌍 78행"],
+        ["<code>results/clashes_summary_15.csv</code>", "v1.2.0 모델별 clash 개수·최소 거리 (15행)"],
+        ["<code>results/contacts_per_nucleotide_15.csv</code>", "v1.2.0 모델×RNA 뉴클레오타이드 225행"],
+        ["<code>results/v130_2x2_summary.json</code> · <code>v130_models_25.csv</code> · <code>v130_clashes_25.csv</code> · <code>v130_clashes_summary_25.csv</code> · <code>v130_contacts_per_nucleotide_25.csv</code>", "v1.3.0 보충 25모델 파생 데이터 (clash 154행, 뉴클레오타이드 375행 포함)"],
         ["<code>results/sha256_manifest.txt</code>", "패키지 전 파일(.git·manifest 제외) SHA-256"],
-        ["<code>inputs/</code> · <code>inputs/not_executed/</code>", "실행 3종 JSON + 메타·FASTA·<code>EXECUTION_STATUS.json</code> · 미실행 1ntmutRNA JSON"],
+        ["<code>inputs/</code> · <code>inputs/not_executed/</code> · <code>inputs/v130/</code>", "v1.2.0 실행 3종 JSON + 메타·FASTA·<code>EXECUTION_STATUS.json</code> · 미실행 1ntmutRNA JSON · v1.3.0 입력 5종 JSON"],
         ["<code>data/</code>", "난제 페이지 스냅샷, UniProt 스냅샷, HG970332/HG970333 하류 FASTA 창"],
-        ["<code>docs/</code>", "서열 provenance·선행 감사 범위 노트"],
-        ["<code>figures/</code>", "그림 3장 (300 dpi PNG + PDF)"],
-        ["<code>scripts/</code>", "재현·검증 스크립트 7종 + README"],
+        ["<code>docs/</code>", "서열 provenance·선행 감사 범위 노트 + v1.3.0 보충 노트"],
+        ["<code>figures/</code>", "그림 4장 (300 dpi PNG + PDF; fig4 = v1.3.0 2×2 보충)"],
+        ["<code>scripts/</code>", "재현·검증 스크립트 9종 + README"],
     ]
     st.extend(table_split(11, "패키지 파일 목록", make_table(t_files, [170, 333], font_size=6.3, leading=8.4)))
 
@@ -1125,7 +1157,8 @@ def build_story():
         ["B8", "ranking_score가 최상의 계면 모델을 고른다", "15모델 순위", "top: shuf 0.72 &gt; native 0.69 &gt; paralog 0.60 (P 3위); 중앙값: shuf 0.67 &gt; P 0.57 &gt; N 0.54 (P 2위); 평균: 0.638 &gt; 0.562 ≈ 0.560 (차 0.002); fd 0.53 9모델·0.54 1모델", "<b>공식 산식상 지표 불일치</b>"],
         ["B9", "DUF6590이 생체 내 AU|ACGUU nuclease", "—", "습식 없음; 원문 RNA-seq 미재계산; 1ntmut 미실행", "<b>미결</b>"],
         ["B10", "이 감사가 DUF6590 활성·AUACGUU 특이성·자기 전사체 선호·circRNA 기전·I1RW29 친화도를 판정", "—", "세 단일-seed 입력 사이의 AF3 예측 신뢰도 차이만 보고 (a–e 범위 밖)", "<b>범위 밖</b>"],
-        ["B11", "교차 seed 반복", "계획된 후속 실험", "기존 Native·Paralog 입력 2회 AF3 shot, 2026-12-29 09:00 KST 예정 — NOT yet run", "<b>대기</b>"],
+        ["B11", "교차 seed 반복", "v1.3.0 보충으로 실행", "2026-12-29 5작업 × 5모델 = 25모델(4번째 칸 포함); 중앙값 ipTM shufRNA 우위 — 미지지", "<b>실행 완료 (v1.3.0)</b>"],
+        ["B12", "AUACGUU 선택적 인식 (v1.3.0 2×2)", "5×5 교차쌍 · DiD", "23/25·24/25·21/25 shufRNA 우위; DiD +0.160 (625조합 +0.050~+0.205); 단일 shufRNA 말단 3-bp WC 역상보 1.60%", "<b>미지지 (생물학적 특이 인식 기각 아님)</b>"],
     ]
     st.extend(table_split("B1", "주장별 판정표 — 지지/미지지/역전/미결을 분리",
                           make_table(t_verdict, [22, 115, 76, 190, 92], font_size=5.9, leading=8.0)))
@@ -1145,11 +1178,141 @@ def build_story():
         "• <b>완전 분리 / 탐색적 기술 분리</b> — 두 조건의 5모델 범위가 겹치지 않음; 교환가능성 가정에서 정확 순열확률 단측 1/252. 조건당 seed 1개(5 확산 표본 = 실질 n=1/조건)이므로 5/5·25/25·17/29는 독립 검증이 아닌 탐색적 기술 분리(exploratory descriptive separation)다.<br/>"
         "• <b>pLDDT 일치</b> — mmCIF <code>B_iso_or_equiv</code> vs full-data <code>atom_plddts</code> 최대 차이 0.10(반올림); 지표는 mmCIF 값 사용.", "body"))
 
+    # ================= 보충 S1 (v1.3.0) =================
+    st.extend(h1("보충 S1", "v1.3.0 — AF3 2×2 요인설계 후속 (2026-12-29, 5작업 × 5모델 = 25모델, template-free)"))
+    st.extend(h2("S1.1 설계·검증 — 4번째 칸(I1RW29 × shufRNA) 완성 + 교차 seed"))
+    st.append(P(
+        "v1.2.0 코어(15모델, 3조건)의 계획된 교차 seed 후속과 미실행 4번째 칸(I1RW29 × shufRNA)을 2026-12-29(KST) AF3 5작업 × 5모델 = <b>25모델</b>으로 완성했다: "
+        "A0A0E0RS31×native <b>186003</b> · A0A0E0RS31×shufRNA <b>186001·186003</b> · I1RW29×native <b>186001</b> · I1RW29×shufRNA <b>186001</b>. "
+        "전부 <code>useStructureTemplate: false</code>(5/5 작업 요청), <code>templates/</code> 디렉터리 0, <b>25/25 mmCIF에서 <code>_ma_template</code> 0행</b>, <b><code>has_clash = 0.0</code> 25/25</b>. "
+        "포장 입력은 <code>inputs/v130/</code> 5종 JSON(제출된 <code>job_request.json</code>과 객체 수준 동일). 모든 모델은 출력 mmCIF·full-data JSON에서 재검증해 체인 A = 단백질(425/364 aa), 체인 B = 15-nt RNA, "
+        "토큰 440/379, 원자 A 3,375/2,912 · B 312, <code>chain_pair_iptm[0][1] = iptm</code>, full-data PAE 최소 ↔ 요약 <code>chain_pair_pae_min</code> 차이 ≤ 0.05 Å, pLDDT 차이 ≤ 0.10임을 확인했다. "
+        "<b>시드 배분은 불균형</b>이다(5작업 기준 A0A0E0RS31×shufRNA만 2 seed, 나머지 1 seed; v1.2.0과 합치면 2/3/2/1 seed).", "body"))
+
+    st.extend(h2("S1.2 작업별 요약 — 25모델 (기술 통계만)"))
+    t_s1 = [["작업(seed)", "ipTM", "PAE 최소 Å(full; med)", "summary PAE 중앙", "RNA pLDDT", "Cα pLDDT", "&lt;3.5 Å", "2.0–3.5 Å", "&lt;2.0 Å", "최소거리 Å", "ranking", "fd"]]
+    for k in S13["design"]["order"]:
+        js = JS13[k]
+        def _rm(key, fmt):
+            r = js["ranges"][key]
+            return f"{fmt.format(r[0])}–{fmt.format(r[1])} (med {fmt.format(js['medians'][key])})"
+        t_s1.append([f"{k} ({S13['design']['jobs'][k]['seed']})", _rm("iptm", "{:.2f}"), _rm("pae_min_A_to_B", "{:.1f}"),
+                     f"{QA13['pae_min_summary_medians_by_job'][k]:.2f}", _rm("plddt_rna_all", "{:.1f}"), _rm("plddt_protein_CA", "{:.2f}"),
+                     _rm("contacts_lt3_5", "{:.0f}"), _rm("contacts_2_0_3_5", "{:.0f}"),
+                     f"{js['ranges']['contacts_lt2_0'][0]:.0f}–{js['ranges']['contacts_lt2_0'][1]:.0f} (Σ{js['sub2_pairs_total']})",
+                     _rm("min_prot_rna_dist", "{:.2f}"), _rm("ranking_score", "{:.2f}"), f"{js['ranges']['fraction_disordered'][0]:.2f}–{js['ranges']['fraction_disordered'][1]:.2f}"])
+    st.extend(table_split("S1", "v1.3.0 5작업 25모델 — 범위(5모델)와 중앙값. PAE 최소는 full-data(0.1 Å), summary PAE는 요약 필드 중앙값",
+                          make_table(t_s1, [58, 42, 48, 32, 40, 38, 40, 38, 36, 36, 42, 28], font_size=5.2, leading=7.1)))
+    c130 = CT13["cell_values"]
+    st.append(P(
+        f"<b>2×2 세포 값(작업/seed 등가중; 2 seed 세포는 작업 중앙값의 평균):</b> "
+        f"A0A0E0RS31×native ipTM <b>{c130['A0A0E0RS31_native']['iptm']:.2f}</b> · PAE 최소 {c130['A0A0E0RS31_native']['pae_min_A_to_B']:.2f} Å · RNA pLDDT {c130['A0A0E0RS31_native']['plddt_rna_all']:.2f} · 2.0–3.5 Å 접촉 {c130['A0A0E0RS31_native']['contacts_2_0_3_5']:.1f} / "
+        f"A0A0E0RS31×shufRNA ipTM <b>{c130['A0A0E0RS31_shuf']['iptm']:.2f}</b> · PAE 최소 {c130['A0A0E0RS31_shuf']['pae_min_A_to_B']:.2f} Å · RNA pLDDT {c130['A0A0E0RS31_shuf']['plddt_rna_all']:.2f} · 접촉 {c130['A0A0E0RS31_shuf']['contacts_2_0_3_5']:.1f} / "
+        f"I1RW29×native ipTM <b>{c130['I1RW29_native']['iptm']:.2f}</b> · PAE 최소 {c130['I1RW29_native']['pae_min_A_to_B']:.2f} Å · RNA pLDDT {c130['I1RW29_native']['plddt_rna_all']:.2f} · 접촉 {c130['I1RW29_native']['contacts_2_0_3_5']:.1f} / "
+        f"I1RW29×shufRNA ipTM <b>{c130['I1RW29_shuf']['iptm']:.2f}</b> · PAE 최소 {c130['I1RW29_shuf']['pae_min_A_to_B']:.2f} Å · RNA pLDDT {c130['I1RW29_shuf']['plddt_rna_all']:.2f} · 접촉 {c130['I1RW29_shuf']['contacts_2_0_3_5']:.1f}.", "body"))
+
+    st.extend(h2("S1.3 5×5 교차쌍 비교 (v1.2.0 + v1.3.0 병합) — 기존 GitHub 원자료 포함"))
+    st.append(P(
+        "같은 단백질·같은 seed의 native 5모델 각각을 shufRNA 5모델 각각과 대조한 25쌍의 방향(ipTM 기준)이다. "
+        "A0A0E0RS31/186001: native 0.230 vs shufRNA 0.460 (<b>+0.230</b>, <b>23/25</b> 쌍에서 shufRNA 우위); "
+        "A0A0E0RS31/186003: 0.240 vs 0.460 (<b>+0.220</b>, <b>24/25</b>); I1RW29/186001: 0.400 vs 0.470 (<b>+0.070</b>, <b>21/25</b>); "
+        "I1RW29/186003: native 0.430 vs shufRNA 미실행.", "body"))
+    t_s2 = [["단백질", "seed", "native 작업 (중앙값; 범위)", "shufRNA 작업 (중앙값; 범위)", "Δ 중앙값", "shufRNA &gt; native (/25)"]]
+    for e in CP13:
+        nv = e["native_values"]
+        if e["shuf_job"] is None:
+            t_s2.append([e["protein"], e["seed"], f"{e['native_job']} — {e['native_median']:.3f} ({min(nv):.2f}–{max(nv):.2f})", "— (미실행)", "—", "—"])
+        else:
+            sv = e["shuf_values"]
+            t_s2.append([e["protein"], e["seed"], f"{e['native_job']} — {e['native_median']:.3f} ({min(nv):.2f}–{max(nv):.2f})",
+                         f"{e['shuf_job']} — {e['shuf_median']:.3f} ({min(sv):.2f}–{max(sv):.2f})",
+                         f"<b>{e['delta_median']:+.3f}</b>",
+                         f"<b>{e['n_shuf_gt_native']}/25</b> (<{e['n_native_gt_shuf']}, ={e['n_equal']})"])
+    st.extend(table_split("S2", "5×5 교차쌍 표 — v1.2.0(native 186001/paralog 186003) + v1.3.0(shufRNA 등) 병합; 방향만 기술(추론통계 없음)",
+                          make_table(t_s2, [46, 26, 124, 124, 38, 64], font_size=5.4, leading=7.3)))
+
+    st.extend(h2("S1.4 seed 186001 상호작용 — Difference-in-Differences (기술 통계)"))
+    st.append(P(
+        f"<b>DiD = (A0A0E0RS31 shuf − A0A0E0RS31 native) − (I1RW29 shuf − I1RW29 native) = "
+        f"({DID13['medians']['a0a_shuf']:.3f} − {DID13['medians']['a0a_native']:.3f}) − ({DID13['medians']['i1_shuf']:.3f} − {DID13['medians']['i1_native']:.3f}) = "
+        f"<b>{DID13['did']:+.3f}</b></b>. 네 조건(seed 186001)에서 1모델씩 제외한 5⁴ = <b>{DID13['leave_one_out']['n_combinations']}조합</b>"
+        f"(남은 4모델 중앙값으로 DiD 재계산)에서 범위 <b>{DID13['leave_one_out']['min']:+.3f} ~ {DID13['leave_one_out']['max']:+.3f}</b>, "
+        f"양성 <b>{DID13['leave_one_out']['n_positive']}/{DID13['leave_one_out']['n_combinations']}</b> (방향 유지). "
+        "원자료에서 직접 재검산했으며, 의사반복이므로 추론적 p-값·순열검정은 쓰지 않는다.", "body"))
+
+    st.extend(h2("S1.5 단일 shufRNA 한계 — 숨어 있는 셔플 편향 후보(말단 3-bp Watson–Crick 역상보)"))
+    st.append(P(
+        f"단일 셔플 <code>{SD13['shuf']}</code>는 native 15-mer와 단일염기 조성이 같지만(A4 U6 C4 G1; GC {SD13['gc_count']}/15 = {SD13['gc_fraction']*100:.1f}%), "
+        f"다이뉴클레오타이드·위치 맥락이 다르다(AU-only 최장 연속 {SD13['longest_AU_only_run_shuf']} nt vs native {SD13['longest_AU_only_run_native']} nt; G 위치 nt {SD13['g_position_1based_shuf']} vs nt {SD13['g_position_1based_native']}; "
+        f"모티프 AUACGUU와 공유하는 k-mer는 2-mer {', '.join(SD13['shared_kmers_with_motif_AUACGUU']['2'])}뿐, 3–7-mer 0). 또한 <code>{TRC13['shuf']}</code>에는 "
+        f"<b>양 말단 3-bp Watson–Crick 역상보성</b>(<b>nt1 C ↔ nt15 G, nt2 A ↔ nt14 U, nt3 U ↔ nt13 A</b>)이 있다(native는 없음). "
+        f"동일 조성의 전체 <b>{TRC13['n_single_nt_composition_permutations']:,}개</b> 서열 중 이 말단 3-bp 역상보를 가진 것은 <b>{TRC13['n_with_terminal_3bp_wc_reverse_complement']:,}개 = {TRC13['percent']:.2f}%</b> — "
+        "<b>사후 서열 특징 빈도이며 유의확률이 아니다</b>. 말단 3-bp 역상보는 3-bp 말단 줄기(헤어핀 유사 자기구조)를 형성할 수 있어, "
+        "<b>shufRNA가 native보다 높은 계면 신뢰도를 보인 이유가 서열 특이성 기각이 아니라 shufRNA 자체 구조 효과일 가능성</b>을 "
+        "정직히 배제할 수 없다(RNA 단독·구조 앙상블 미실행). 추가 독립 셔플·조성 대조 앙상블도 미실행.", "body"))
+
+    st.extend(h2("S1.6 국소 <2.0 Å 중첩 — has_clash = 0.0은 다시 전역 플래그"))
+    st.append(P(
+        f"25/25 요약 모두 <code>has_clash = 0.0</code>이지만, 재계산한 단백질–RNA 중원자 &lt;2.0 Å 쌍은 <b>{CL13['n_models_min_dist_lt2']}/25 모델</b>에 있다 "
+        f"(<b>{CL13['total_sub2_pairs']}쌍</b>; {CL13['total_sub15_pairs']}쌍 &lt;1.5 Å; 전역 최소 <b>{CL13['global_min_dist']:.2f} Å</b> "
+        f"{CL13['global_min_pair']['protein_res']} {CL13['global_min_pair']['protein_aa']} {CL13['global_min_pair']['protein_atom']} – nt{CL13['global_min_pair']['rna_res']} {CL13['global_min_pair']['rna_base']} {CL13['global_min_pair']['rna_atom']}). "
+        "표·그림 4의 2.0–3.5 Å 접촉은 중첩 제거 값이며, 중첩 쌍을 산술적으로 빼는 것이 나머지 좌표의 물리적 타당성을 보장하지는 않는다.", "body"))
+    t_s3 = [["작업", "min&lt;2.0 Å 모델", "쌍 &lt;2.0", "쌍 &lt;1.5", "최소 거리 범위 Å", "모델당 쌍"]]
+    for k in S13["design"]["order"]:
+        b = CL13["by_job"][k]
+        t_s3.append([k, f"{b['n_models_min_dist_lt2']}/5", str(b["sub2_pairs_total"]), str(b["sub15_pairs_total"]),
+                     f"{b['min_prot_rna_dist_range'][0]:.2f}–{b['min_prot_rna_dist_range'][1]:.2f}",
+                     f"{b['sub2_pairs_range'][0]:.0f}–{b['sub2_pairs_range'][1]:.0f}"])
+    t_s3.append(["<b>합계</b>", f"<b>{CL13['n_models_min_dist_lt2']}/25</b>", f"<b>{CL13['total_sub2_pairs']}</b>",
+                 f"<b>{CL13['total_sub15_pairs']}</b>", f"<b>{CL13['global_min_dist']:.2f}</b>", "<b>0–18</b>"])
+    st.extend(table_split("S3", "v1.3.0 25모델의 has_clash 플래그 vs 재계산 &lt;2.0 Å 국소 중첩",
+                          make_table(t_s3, [88, 64, 56, 56, 76, 60], font_size=5.6, leading=7.5)))
+    st.append(P(
+        "겹침 다발 잔기(전체 &lt;2.0 Å 쌍): " + ", ".join(f"res {r}({n}쌍)" for r, n in CL13["sub2_pair_residue_top"]) + ". "
+        "최단 예: " + "; ".join(f"{e['condition']} m{e['model']} {e['pair']} {e['dist']:.2f} Å" for e in CL13["examples"]) + ".", "body"))
+
+    st.extend(h2("S1.7 ranking_score (25모델) — 공식 산식 재현과 한계"))
+    st.append(P(
+        f"25개 전부 공식 산식 <code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash</code>(has_clash = 0)로 재현된다(최대 |잔차| {RK13['max_abs_residual']:.3f}). "
+        f"작업별 중앙값: " + "; ".join(f"{k} {RK13['median_by_job'][k]:.2f}(최고 {RK13['max_by_job'][k]:.2f})" for k in S13["design"]["order"]) +
+        f". 25모델 중 최고 ranking은 <b>{RK13['top_model']['condition']} m{RK13['top_model']['model']} ({RK13['top_model']['ranking_score']:.2f}; ipTM {RK13['top_model']['iptm']:.2f})</b> — shufRNA 복합체다. "
+        f"fraction_disordered는 A0A0E0RS31 0.50–0.54 vs I1RW29 0.19–0.26이며 +0.5·fd 항이 A0A0E0RS31에 ≈+0.13–0.16의 순위 이점을 준다. "
+        "<b>ranking_score는 0.8·ipTM을 포함하므로 계면 신뢰도와 독립이 아니며, 독립 검증으로 쓸 수 없다.</b>", "body"))
+
+    st.extend(h2("S1.8 정직한 해석·권장 문구·한계"))
+    st.append(P(
+        f"<b>권장 문구.</b> “{S13['recommended_wording']['ko']}”<br/>"
+        f"<i>EN: “{S13['recommended_wording']['en']}”</i><br/>"
+        "(i) 시험한 단백질·RNA 조건에서 AUACGUU 선택적 인식을 지지하는 AF3 계면 신뢰도 우위는 관찰되지 않았다: A0A0E0RS31 ipTM 중앙값 0.46 vs 0.24, I1RW29 0.47 vs 0.40; "
+        "PAE 최소 9.15 vs 14.2 Å / 5.1 vs 7.7 Å; 5×5 교차쌍 23/25·24/25·21/25; seed 186001 DiD +0.160(625조합 +0.050~+0.205). "
+        "(ii) v1.2.0의 'paralog 우세(native RNA)' 방향은 seed를 넘어 재현되지만(I1RW29 0.43/0.40 vs A0A0E0RS31 0.23/0.24), 셔플 세포에서는 ipTM 차이가 거의 사라진다(0.47 vs 0.46; PAE 최소는 여전히 I1이 낮음 5.1 vs 9.15 Å) — RNA 의존적 상호작용(기술적). "
+        "(iii) 이는 <b>생물학적 특이 인식 자체를 기각하는 단계가 아니며</b>, 결합·친화도 측정도 아니다. "
+        "(iv) 한계: 작업당 seed 1개(5 확산 표본 = 의사반복), 2×2 seed 배분 불균형, 단일 shufRNA(말단 3-bp WC 역상보 1.60%), 15-nt RNA, "
+        "국소 &lt;2.0 Å 중첩 23/25·154쌍, ranking_score에 0.8·ipTM 포함, 1ntmut·apo 미실행, 추론적 p-값 없음, 로컬 커밋만(push 없음; GitHub main v1.1.0·Release v1.0.0·DOI 유지).", "body"))
+
+    st.extend(h2("S1.9 그림 4"))
+    st.append(figure_block(4, "fig4_v130_2x2_25models.png",
+                           "v1.3.0 보충 25모델 — 5작업(2×2 세포)별 산접+중앙값/범위 4패널: A ipTM · B min PAE A→B · C RNA pLDDT · D 2.0–3.5 Å 접촉(중첩 제거). 각 패널 노트에 v1.2.0 참조 중앙값."))
+
+    # ================= 부록 D =================
+    st.extend(h1("부록 D", "v1.3.0 25모델 전체 표"))
+    t_d = [["작업", "m", "seed", "ipTM", "pTM", "rank", "clash", "fd", "Cα pLDDT", "RNA pLDDT", "PAE min", "PAE med", "&lt;3.5", "2.0–3.5", "&lt;2.0", "min Å", "DUF", "non-DUF", "nt5–11", "nt6–7"]]
+    for r in MS13:
+        t_d.append([r["short"], str(r["model"]), r["seed"], f"{r['iptm']:.2f}", f"{r['ptm']:.2f}", f"{r['ranking_score']:.2f}",
+                    f"{r['has_clash']:.1f}", f"{r['fraction_disordered']:.2f}", f"{r['plddt_protein_CA']:.2f}",
+                    f"{r['plddt_rna_all']:.2f}", f"{r['pae_min_A_to_B']:.1f}", f"{r['pae_median_A_to_B']:.1f}",
+                    f"{r['contacts_lt3_5']:.0f}", f"{r['contacts_2_0_3_5']:.0f}", f"{r['contacts_lt2_0']:.0f}",
+                    f"{r['min_prot_rna_dist']:.2f}", f"{r['plddt_duf_mean']:.2f}", f"{r['plddt_nonduf_mean']:.2f}",
+                    f"{r['rna_pos5_11_contacts']:.0f}", f"{r['scissile_contacts']:.0f}"])
+    st.extend(table_split("D1", "AF3 v1.3.0 25모델 전체 지표 (작업 키 A·N3 = A0A0E0RS31×native 186003 · A·S1 = A0A0E0RS31×shufRNA 186001 · A·S3 = A0A0E0RS31×shufRNA 186003 · I·N1 = I1RW29×native 186001 · I·S1 = I1RW29×shufRNA 186001)",
+                          make_table(t_d, [16, 11, 27, 19, 19, 21, 21, 19, 29, 29, 25, 25, 19, 24, 19, 22, 25, 29, 24, 22], font_size=4.8, leading=6.5)))
+    st.append(Spacer(1, 6))
+
     st.append(Spacer(1, 8))
     st.append(Rule(CONTENT_W, 0.8, RULE, 2, 4, "left"))
     st.append(P(
-        f"<i>업데이트: {UPDATE_TS} · {VERSION} (로컬 교정, push 없음 — GitHub main v1.1.0 유지 · Release v1.0.0 · 기존 DOI 유지) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
-        "AF3 지표는 <code>scripts/01_analyze_15models.py</code>가 <code>results/summary_metrics.json</code>으로 재계산.</i>", "note"))
+        f"<i>업데이트: {UPDATE_TS} · {VERSION} (v1.3.0 로컬 보충, push 없음 — GitHub main v1.1.0 유지 · Release v1.0.0 · 기존 DOI 유지) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
+        "v1.2.0 AF3 지표는 <code>scripts/01_analyze_15models.py</code>, v1.3.0 보충 25모델 지표는 <code>scripts/08_analyze_v130_2x2.py</code>가 <code>results/summary_metrics.json</code>으로 재계산.</i>", "note"))
     return st
 
 

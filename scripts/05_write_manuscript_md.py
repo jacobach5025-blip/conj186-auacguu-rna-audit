@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 22:45 KST
+# 업데이트: 2026-12-29 13:30 KST
 """05_write_manuscript_md.py — write MANUSCRIPT.md for the #186 audit (v1.2.0).
 
 v1.2.0: the script emits the corrected v1.2.0 manuscript and REFUSES to write if
@@ -9,7 +9,7 @@ breakdown 14/2/1, 12/12 subset, DUF-only 2.0-3.5 A sensitivity, CEF74056.1 span,
 ranking top/median/mean summary). This prevents the previous regression where
 running the script overwrote MANUSCRIPT.md with the stale v1.0.0 text.
 
-Usage: CONJ186_UPDATE_TS="2026-12-28 22:45 KST" python3 scripts/05_write_manuscript_md.py
+Usage: CONJ186_UPDATE_TS="2026-12-29 13:30 KST" python3 scripts/05_write_manuscript_md.py
 """
 import json
 import os
@@ -19,11 +19,27 @@ PKG = os.path.dirname(HERE)
 DATA = os.path.join(PKG, "results", "summary_metrics.json")
 OUT = os.path.join(PKG, "MANUSCRIPT.md")
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-28 22:45 KST"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-29 13:30 KST"
 
 D = json.load(open(DATA, encoding="utf-8"))
-assert D["version"] == "1.2.0", D["version"]
+assert D["version"] == "1.3.0", D["version"]
 assert "DOI pending" not in D["status"], D["status"]
+S = D["v13_2x2_supplement"]
+assert S["version"] == "1.3.0" and S["qa_anchors_v130"]["n_jobs"] == 5 and S["qa_anchors_v130"]["n_models"] == 25
+assert S["qa_anchors_v130"]["ma_template_rows_total"] == 0 and S["qa_anchors_v130"]["n_template_dirs"] == 0
+assert S["qa_anchors_v130"]["has_clash_zero_models"] == 25 and S["qa_anchors_v130"]["input_checks_ok"] == 5
+assert S["qa_anchors_v130"]["iptm_medians_by_job"] == {
+    "a0a_native_186003": 0.24, "a0a_shuf_186001": 0.46, "a0a_shuf_186003": 0.46,
+    "i1_native_186001": 0.4, "i1_shuf_186001": 0.47}
+assert S["qa_anchors_v130"]["pae_min_summary_medians_by_job"] == {
+    "a0a_native_186003": 14.15, "a0a_shuf_186001": 9.18, "a0a_shuf_186003": 9.12,
+    "i1_native_186001": 7.72, "i1_shuf_186001": 5.1}
+assert S["qa_anchors_v130"]["ranking_medians_by_job"] == {
+    "a0a_native_186003": 0.55, "a0a_shuf_186001": 0.72, "a0a_shuf_186003": 0.72,
+    "i1_native_186001": 0.55, "i1_shuf_186001": 0.6}
+assert S["shuf_rna_sequence_descriptors"]["shuf_contains_motif"] is False
+assert S["shuf_rna_sequence_descriptors"]["same_single_nt_composition"] is True
+assert len(S["models"]) == 25
 rt = D["ranking_score_inversion"]
 assert rt["fraction_disordered_distribution"]["A0A0E0RS31"] == {"0.53": 9, "0.54": 1}
 assert rt["fraction_disordered_distribution"]["A0A0E0RS31_models_by_value"]["0.54"] == ["shuf_m3"]
@@ -45,19 +61,19 @@ assert ds["models_excluding_any_sub2_pair"] == {"native": 3, "shuf": 2, "paralog
 cef = D["provenance"]["cef74056_1_annotation"]
 assert cef["n_cds_exons"] == 9 and cef["total_cds_nt"] == 1278 and cef["full_span_genomic"] == "6,119,917-6,121,664"
 
-TEMPLATE = r"""# Independent computational audit of Claude Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3 template-free test (native motif RNA vs composition-matched shuffled RNA vs motif-absent paralog I1RW29 exchange)
+TEMPLATE = r"""# Independent computational audit of Claude Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3 template-free test (native motif RNA vs composition-matched shuffled RNA vs motif-absent paralog I1RW29 exchange) — v1.3.0 supplement: AF3 2×2 factorial follow-up (5 jobs, 25 models)
 
-**Updated:** @@UPDATE_TS@@ · **업데이트: @@UPDATE_TS@@** · **Version 1.2.0 — local mathematical/statistical correction (local-only commit, NOT pushed; GitHub main remains v1.1.0; Release v1.0.0 and existing DOI unchanged; no v1.2.0 Release or Zenodo record)** · **Published record: v1.0.0 (Release v1.0.0 · Zenodo record 25713266)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266)** · **Concept DOI: [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)**
+**Updated:** @@UPDATE_TS@@ · **업데이트: @@UPDATE_TS@@** · **Version 1.3.0 — local supplement (local-only commit, NOT pushed; GitHub main remains v1.1.0; Release v1.0.0 and existing DOI unchanged; no v1.3.0 Release or Zenodo record)** · **Published record: v1.0.0 (Release v1.0.0 · Zenodo record 25713266)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266)** · **Concept DOI: [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)**
 
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
 
 **DOI:** [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265); Zenodo record <https://zenodo.org/records/25713266>)
 
-**Status:** public preprint v1.0.0 — GitHub [jacobach5025-blip/conj186-auacguu-rna-audit](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit), Release `v1.0.0` (id 500668240); Zenodo record [25713266](https://zenodo.org/records/25713266) (v1.0.0). **v1.2.0 local revision (@@UPDATE_TS@@; local commit only, NOT pushed — GitHub main remains v1.1.0; Release v1.0.0 and existing DOI 10.5281/zenodo.25713266 unchanged; no v1.2.0 Release or Zenodo record):** figures 2 and 3 regenerated with neutral interface-prediction-confidence and global-clash-threshold wording, and `MANUSCRIPT_KO.pdf` rebuilt with the regenerated figures; original-conjecture limits separated from what this audit can test; 17/29 directional breakdown (paralog higher 14, native higher 2 — DUF-domain pLDDT and <2.0 Å overlap count — nondirectional 1) and the 12/12 shuf-vs-paralog subset highlighted; `fraction_disordered` corrected to 0.53 in 9 models and 0.54 in 1 model (shufRNA m3); ranking reported with top/median/mean side by side (paralog 3rd/2nd/tied); CEF74056.1 corrected to 9 CDS exons, total CDS 1,278 nt, full span 6,119,917–6,121,664; DUF6590-only overlap-removed contact sensitivity added; code/package reproducibility bugs fixed; planned cross-seed follow-up noted as pending (not yet run). v1.0.0 scientific numbers otherwise unchanged; the Korean PDF (`MANUSCRIPT_KO.pdf`) was rebuilt with the v1.2.0 text and regenerated figures (stamp 업데이트: @@UPDATE_TS@@ on every page).
+**Status:** public preprint v1.0.0 — GitHub [jacobach5025-blip/conj186-auacguu-rna-audit](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit), Release `v1.0.0` (id 500668240); Zenodo record [25713266](https://zenodo.org/records/25713266) (v1.0.0). **v1.3.0 local supplement (@@UPDATE_TS@@; local commit only, NOT pushed — GitHub main remains v1.1.0; Release v1.0.0 and existing DOI 10.5281/zenodo.25713266 unchanged; no v1.3.0 Release or Zenodo record):** adds the 2026-12-29 AF3 2×2 factorial follow-up (2 proteins × 2 RNAs; 5 jobs × 5 models = 25 further models, all template-free, `has_clash = 0.0` in 25/25): A0A0E0RS31 × native RNA (seed 186003), A0A0E0RS31 × shufRNA (seeds 186001, 186003), I1RW29 × native RNA (seed 186001) and I1RW29 × shufRNA (seed 186001), completing the fourth cell of the 2×2 design. The v1.2.0 core text, tables and 15-model numbers below are unchanged; the new results are in **Supplement S1** and Appendix D at the end, machine-readable in `results/summary_metrics.json → v13_2x2_supplement` and `results/v130_2x2_summary.json`, with Figure 4 (`figures/fig4_v130_2x2_25models.png`). Judge them as descriptive only (the 5 models per job are diffusion samples from one seed = pseudo-replicates; no inferential statistics are reported), and with the single-shufRNA-sequence limitation (CAUUCUAAUCUCAUG): the results do not support selective recognition of the AUACGUU motif — they are negative/refuting evidence for sequence-specific AUACGUU recognition in this AF3 setup (consistent with non-specific or composition-like binding) but do not reach the stage of refuting biological sequence-specific recognition itself. Single-shufRNA caveats: CAUUCUAAUCUCAUG has a terminal 3-bp Watson–Crick reverse complement (C1–G15, A2–U14, U3–A13; 50,400/3,153,150 = 1.60% of same-composition sequences, a post-hoc feature frequency, not a significance probability) that could form a 3-bp terminal stem (shufRNA self-structure effect). **v1.2.0 local revision (@@UPDATE_TS@@; retained as the core text below; local commit only, NOT pushed — GitHub main remains v1.1.0; Release v1.0.0 and existing DOI 10.5281/zenodo.25713266 unchanged; no v1.2.0 Release or Zenodo record):** figures 2 and 3 regenerated with neutral interface-prediction-confidence and global-clash-threshold wording, and `MANUSCRIPT_KO.pdf` rebuilt with the regenerated figures; original-conjecture limits separated from what this audit can test; 17/29 directional breakdown (paralog higher 14, native higher 2 — DUF-domain pLDDT and <2.0 Å overlap count — nondirectional 1) and the 12/12 shuf-vs-paralog subset highlighted; `fraction_disordered` corrected to 0.53 in 9 models and 0.54 in 1 model (shufRNA m3); ranking reported with top/median/mean side by side (paralog 3rd/2nd/tied); CEF74056.1 corrected to 9 CDS exons, total CDS 1,278 nt, full span 6,119,917–6,121,664; DUF6590-only overlap-removed contact sensitivity added; code/package reproducibility bugs fixed; planned cross-seed follow-up noted as pending (not yet run; now completed in v1.3.0). v1.0.0 scientific numbers otherwise unchanged; the Korean PDF (`MANUSCRIPT_KO.pdf`) was rebuilt with the v1.3.0 text (v1.2.0 core + Supplement S1) and Figure 4 (stamp 업데이트: @@UPDATE_TS@@ on every page).
 
 **Companion methodology preprint:** Gilboda (@gilboda1), Ph.D. — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*, v1.0.0, 2026-12-28, DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162) (Concept DOI [10.5281/zenodo.25705161](https://doi.org/10.5281/zenodo.25705161)).
 
-**Audit notice:** `NOTICE.md` · **Korean PDF:** `MANUSCRIPT_KO.pdf` · **Machine-readable numbers:** `results/summary_metrics.json` · **Figures:** `figures/fig1_design_and_sequence.{png,pdf}`, `figures/fig2_double_reversal_15models.{png,pdf}`, `figures/fig3_clash_and_ranking_trap.{png,pdf}`
+**Audit notice:** `NOTICE.md` · **Korean PDF:** `MANUSCRIPT_KO.pdf` · **Machine-readable numbers:** `results/summary_metrics.json` (+ `results/v130_2x2_summary.json` for the v1.3.0 supplement) · **Figures:** `figures/fig1_design_and_sequence.{png,pdf}`, `figures/fig2_double_reversal_15models.{png,pdf}`, `figures/fig3_clash_and_ranking_trap.{png,pdf}`, `figures/fig4_v130_2x2_25models.{png,pdf}`
 
 > AlphaFold Server Output Terms of Use apply to all AF3-derived numbers and figures (<https://alphafoldserver.com/output-terms>). No AF3 output coordinates (mmCIF), full-data JSON, PAE matrices or MSAs are redistributed.
 
@@ -337,20 +353,344 @@ S = shufRNA; N = native; P = paralog. fd = fraction_disordered. `motif nt 5–11
 - **Terminology** — `binding affinity` is not used for AF3 outputs (reported as **interface prediction confidence**); a low-confidence interface is described as **no confident interaction predicted**, not as negative binding.
 - **pLDDT agreement** — mmCIF `B_iso_or_equiv` vs full-data `atom_plddts` max |diff| 0.10 (rounding); metrics use the mmCIF values.
 
-*Updated: @@UPDATE_TS@@ · 업데이트: @@UPDATE_TS@@ · Version 1.2.0 — local-only revision (not pushed; GitHub main v1.1.0; Release v1.0.0·기존 DOI 유지; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*
+*Updated: @@UPDATE_TS@@ · 업데이트: @@UPDATE_TS@@ · Version 1.3.0 — local supplement (v1.2.0 core 15-model numbers unchanged; local-only commit, not pushed; GitHub main v1.1.0; Release v1.0.0·기존 DOI 유지; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*
 
 """
 
+def RNG(job, key, fmt="{:.2f}"):
+    r = S["job_summaries"][job]["ranges"][key]
+    return f"{fmt.format(r[0])}–{fmt.format(r[1])}"
+
+
+def MED(job, key, fmt="{:.2f}"):
+    return fmt.format(S["job_summaries"][job]["medians"][key])
+
+
+def RNGMED(job, key, fmt="{:.2f}"):
+    return f"{RNG(job, key, fmt)} (med {MED(job, key, fmt)})"
+
+
+def build_supplement():
+    """Supplement S1 (v1.3.0) + Appendix D, generated from summary_metrics.json -> v13_2x2_supplement."""
+    qa = S["qa_anchors_v130"]
+    sd = S["shuf_rna_sequence_descriptors"]
+    cl = S["clash_analysis_v130"]
+    rk = S["ranking_score_v130"]
+    cr = S["cross_seed_replication"]
+    ct = S["factorial_descriptive_contrasts"]
+    c130 = ct["v130_only"]
+    call = ct["all_jobs_40models"]
+    cells = S["cells_2x2"]["cells"]
+    L = []
+    A = L.append
+    A("## Supplement S1 (v1.3.0) — AF3 2×2 factorial follow-up (2026-12-29; 5 jobs × 5 models = 25 models, template-free)")
+    A("")
+    A("### S1.1 Scope, design and verification")
+    A("")
+    A("**Why this supplement exists.** The v1.2.0 core (15 models, 3 conditions, one seed per condition) ended with a planned "
+      "cross-seed follow-up (2 AF3 shots) and left the fourth cell of the 2×2 design (I1RW29 + shufRNA) untested. On "
+      "2026-12-29 (KST) five AlphaFold Server v3 (AF3) jobs were executed — 5 jobs × 5 models = **25 further models** — "
+      "completing the **2 proteins (A0A0E0RS31 425 aa, I1RW29 364 aa) × 2 RNAs (native AUAUAUACGUUCCUC, "
+      "composition-matched shufRNA CAUUCUAAUCUCAUG)** factorial design. All 25 models are template-free "
+      "(`useStructureTemplate: false` in 5/5 job requests, 0 `templates/` directories, 0 `_ma_template` rows in 25/25 mmCIF), "
+      "and `has_clash = 0.0` in 25/25 summaries. Packaged inputs: `inputs/v130/` (5 JSONs, object-identical to the submitted "
+      "`job_request.json`); raw AF3 output root `tmp/af3_today/186_*` (not redistributed).")
+    A("")
+    A("| Job key | Protein (length) + RNA | Seed | Job name | Tokens | Input |")
+    A("| :-: | --- | ---: | --- | ---: | --- |")
+    for k in S["design"]["order"]:
+        d = S["design"]["jobs"][k]
+        A(f"| **{k}** ({d['short']}) | {d['protein']} ({d['protein_len']} aa) + `{d['rna']}` | {d['seed']} | `{d['job_name']}` | {d['tokens']} | `{d['input_json']}` |")
+    A("")
+    A("**Design note (seed balance).** The five new jobs use seeds 186001 and 186003: A0A0E0RS31 × native = seed 186003 only; "
+      "A0A0E0RS31 × shufRNA = seeds 186001 **and** 186003; I1RW29 × native = seed 186001 only; I1RW29 × shufRNA = seed 186001 only. "
+      "Together with the v1.2.0 jobs (A0A0E0RS31 × native seed 186001; A0A0E0RS31 × shufRNA seed 186002; I1RW29 × native seed 186003) "
+      "the 8 jobs (40 models) cover all four cells, with 2, 3, 2 and 1 seeds respectively (unbalanced). Every chain claim was re-verified "
+      "per model from the output mmCIF and full-data JSON: chain A = exact input protein sequence (425 / 364 aa), chain B = exact 15-nt RNA "
+      "(`AUAUAUACGUUCCUC` or `CAUUCUAAUCUCAUG`), token counts A 425/364, B 15 (440 / 379 tokens), heavy atoms A 3,375 / 2,912, B 312; "
+      "`chain_pair_iptm[0][1] = iptm`; full-data PAE minimum agrees with the summary `chain_pair_pae_min` within 0.05 Å; mmCIF pLDDT agrees "
+      "with full-data `atom_plddts` within 0.10. `results/v130_2x2_summary.json` (identical block at `results/summary_metrics.json → v13_2x2_supplement`) "
+      "holds every per-model value; CSVs: `results/v130_models_25.csv`, `v130_clashes_25.csv`, `v130_clashes_summary_25.csv`, "
+      "`v130_contacts_per_nucleotide_25.csv`.")
+    A("")
+    A("### S1.2 Per-job summary — 25 models (descriptive only)")
+    A("")
+    A("**Table S1.** Per-job ranges (5 models) and medians. `min PAE A→B` is from the full-data PAE matrix (0.1 Å); the summary "
+      "`chain_pair_pae_min` median is given in parentheses for comparison. Contacts are protein–RNA heavy-atom atom pairs; "
+      "2.0–3.5 Å excludes pairs < 2.0 Å.")
+    A("")
+    A("| Job (seed) | ipTM | pTM | min PAE A→B Å (full-data) | summary PAE med | RNA pLDDT | Cα pLDDT | <3.5 Å | 2.0–3.5 Å | <2.0 Å | min dist Å | ranking | fd |")
+    A("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for k in S["design"]["order"]:
+        js = S["job_summaries"][k]
+        A(f"| **{k}** (seed {S['design']['jobs'][k]['seed']}) | {RNGMED(k, 'iptm')} | {RNGMED(k, 'ptm')} | {RNGMED(k, 'pae_min_A_to_B', '{:.1f}')} | "
+          f"{qa['pae_min_summary_medians_by_job'][k]:.2f} | {RNGMED(k, 'plddt_rna_all', '{:.1f}')} | {RNGMED(k, 'plddt_protein_CA', '{:.2f}')} | "
+          f"{RNGMED(k, 'contacts_lt3_5', '{:.0f}')} | {RNGMED(k, 'contacts_2_0_3_5', '{:.0f}')} | "
+          f"{RNG(k, 'contacts_lt2_0', '{:.0f}')} (Σ {js['sub2_pairs_total']}) | {RNG(k, 'min_prot_rna_dist', '{:.2f}')} | "
+          f"{RNGMED(k, 'ranking_score')} | {RNG(k, 'fraction_disordered')} |")
+    A("")
+    A("**2×2 cell layout (v1.3.0 five jobs, per-job medians).**")
+    A("")
+    A("| Cell | Job (seed) | ipTM med | PAE min med (summary) | RNA pLDDT med | <3.5 Å med | 2.0–3.5 Å med | ranking med |")
+    A("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for cell in S["cells_2x2"]["order"]:
+        cc = cells[cell]
+        nm = cell.replace("_native", " × native").replace("_shuf", " × shufRNA")
+        for jk in cc["jobs_v130"]:
+            A(f"| {nm} | {jk} (seed {S['design']['jobs'][jk]['seed']}) | {MED(jk, 'iptm')} | {qa['pae_min_summary_medians_by_job'][jk]:.2f} | "
+              f"{MED(jk, 'plddt_rna_all', '{:.1f}')} | {MED(jk, 'contacts_lt3_5', '{:.0f}')} | {MED(jk, 'contacts_2_0_3_5', '{:.0f}')} | {MED(jk, 'ranking_score')} |")
+    A("")
+    cv = c130["cell_values"]
+    A("Cell values (equal weight per job/seed; mean of job medians where a cell has 2 seeds): "
+      f"A0A0E0RS31 × native — ipTM **{cv['A0A0E0RS31_native']['iptm']:.2f}**, min PAE {cv['A0A0E0RS31_native']['pae_min_A_to_B']:.2f} Å, "
+      f"RNA pLDDT {cv['A0A0E0RS31_native']['plddt_rna_all']:.2f}, 2.0–3.5 Å contacts {cv['A0A0E0RS31_native']['contacts_2_0_3_5']:.1f}; "
+      f"A0A0E0RS31 × shufRNA — ipTM **{cv['A0A0E0RS31_shuf']['iptm']:.2f}**, min PAE {cv['A0A0E0RS31_shuf']['pae_min_A_to_B']:.2f} Å, "
+      f"RNA pLDDT {cv['A0A0E0RS31_shuf']['plddt_rna_all']:.2f}, contacts {cv['A0A0E0RS31_shuf']['contacts_2_0_3_5']:.1f}; "
+      f"I1RW29 × native — ipTM **{cv['I1RW29_native']['iptm']:.2f}**, min PAE {cv['I1RW29_native']['pae_min_A_to_B']:.2f} Å, "
+      f"RNA pLDDT {cv['I1RW29_native']['plddt_rna_all']:.2f}, contacts {cv['I1RW29_native']['contacts_2_0_3_5']:.1f}; "
+      f"I1RW29 × shufRNA — ipTM **{cv['I1RW29_shuf']['iptm']:.2f}**, min PAE {cv['I1RW29_shuf']['pae_min_A_to_B']:.2f} Å, "
+      f"RNA pLDDT {cv['I1RW29_shuf']['plddt_rna_all']:.2f}, contacts {cv['I1RW29_shuf']['contacts_2_0_3_5']:.1f}.")
+    A("")
+    A("### S1.3 RNA effect and cross-seed replication (descriptive)")
+    A("")
+    A("**Seed-matched native-vs-shufRNA contrast (same protein, same seed; median of 5 models per job).**")
+    A("")
+    A("| Protein | Seed | native job → ipTM / min PAE Å / RNA pLDDT / 2.0–3.5 Å / rank | shufRNA job → same | ΔipTM (shuf − native) | ΔPAE Å |")
+    A("| --- | ---: | --- | --- | ---: | ---: |")
+    for e in cr["seed_matched_rna_contrast"]:
+        A(f"| {e['protein']} | {e['seed']} | {e['native_job']} ({e['native_source']}) → {e['native_iptm_median']:.2f} / {e['native_pae_min_median']:.1f} / "
+          f"{e['native_rna_plddt_median']:.1f} / {e['native_contacts_2_0_3_5_median']:.0f} / {e['native_ranking_median']:.2f} | "
+          f"{e['shuf_job']} ({e['shuf_source']}) → {e['shuf_iptm_median']:.2f} / {e['shuf_pae_min_median']:.1f} / "
+          f"{e['shuf_rna_plddt_median']:.1f} / {e['shuf_contacts_2_0_3_5_median']:.0f} / {e['shuf_ranking_median']:.2f} | "
+          f"**{e['diff_iptm']:+.2f}** | {e['diff_pae_min']:+.2f} |")
+    A("")
+    A("In every seed-matched comparison available, shufRNA has the higher median ipTM and the lower (better) minimum PAE: "
+      "A0A0E0RS31 seed 186001 **0.23 → 0.46** (+0.23; PAE 15.5 → 9.2 Å), A0A0E0RS31 seed 186003 **0.24 → 0.46** (+0.22; PAE 14.2 → 9.1 Å), "
+      "I1RW29 seed 186001 **0.40 → 0.47** (+0.07; PAE 7.7 → 5.1 Å). I1RW29 × shufRNA was not run with seed 186003. All ranges overlap — "
+      "these are median shifts, not complete range separations, and no inferential statistics are reported (pseudo-replicates).")
+    A("")
+    c5 = S["cross_pair_5x5"]["comparisons"]
+    A("**Table S2. 5×5 cross-pair comparison (v1.2.0 + v1.3.0 merged).** Every one of the 5 native models versus every one of the 5 shufRNA "
+      "models of the same protein and seed (ipTM; medians, Δ median, and the number of the 25 model pairs in which shufRNA > native).")
+    A("")
+    A("| Protein | Seed | Native job (median; range) | shufRNA job (median; range) | Δ median | shufRNA > native (of 25) |")
+    A("| --- | ---: | --- | --- | ---: | :-: |")
+    for e in c5:
+        nv = e["native_values"]
+        if e["shuf_job"] is None:
+            A(f"| {e['protein']} | {e['seed']} | {e['native_job']} — {e['native_median']:.3f} ({min(nv):.2f}–{max(nv):.2f}) | "
+              f"— (not run) | — | — |")
+        else:
+            sv = e["shuf_values"]
+            A(f"| {e['protein']} | {e['seed']} | {e['native_job']} — {e['native_median']:.3f} ({min(nv):.2f}–{max(nv):.2f}) | "
+              f"{e['shuf_job']} — {e['shuf_median']:.3f} ({min(sv):.2f}–{max(sv):.2f}) | **{e['delta_median']:+.3f}** | "
+              f"**{e['n_shuf_gt_native']}/25** (shuf < native {e['n_native_gt_shuf']}, ties {e['n_equal']}) |")
+    A("")
+    A("The 5×5 cross-pair counts give the same direction as the medians: shufRNA > native in **23/25** (A0A0E0RS31, seed 186001), "
+      "**24/25** (A0A0E0RS31, seed 186003) and **21/25** (I1RW29, seed 186001) model pairs. I1RW29 × shufRNA at seed 186003 was not run.")
+    A("")
+    did = S["seed_186001_interaction_did"]
+    loo = did["leave_one_out"]
+    A(f"**Seed 186001 2×2 interaction (descriptive Difference-in-Differences, ipTM medians).** "
+      f"({did['medians']['a0a_shuf']:.3f} − {did['medians']['a0a_native']:.3f}) − ({did['medians']['i1_shuf']:.3f} − {did['medians']['i1_native']:.3f}) "
+      f"= **{did['did']:+.3f}**. Leave-one-out check — exclude 1 of the 5 models from each of the four seed-186001 conditions "
+      f"(5⁴ = {loo['n_combinations']} combinations) and recompute the DiD from the median of the remaining 4 models per condition: "
+      f"range **{loo['min']:+.3f} to {loo['max']:+.3f}**, positive in **{loo['n_positive']}/{loo['n_combinations']}** combinations "
+      f"(direction maintained; descriptive only, no inferential statistics).")
+    A("")
+    A("**Table S3.** Cross-seed replication of the v1.2.0 cells and the new fourth cell (per-job medians; 5 models/job; descriptive).")
+    A("")
+    A("| Cell | v1.2.0 job (seed) — ipTM / PAE / RNA pLDDT / 2.0–3.5 Å / rank | v1.3.0 job(s) (seed) — same | Reading |")
+    A("| --- | --- | --- | --- |")
+    for cell in S["cells_2x2"]["order"]:
+        c = cr["cells"][cell]
+        v120s = []
+        for e in c["v120"]:
+            m = e["medians"]
+            v120s.append(f"{e['job_id']} ({e['seed']}) — {m['iptm']:.2f} / {m['pae_min_A_to_B']:.1f} / {m['plddt_rna_all']:.1f} / {m['contacts_2_0_3_5']:.0f} / {m['ranking_score']:.2f}")
+        v130s = []
+        for e in c["v130"]:
+            m = e["medians"]
+            v130s.append(f"{e['job_id']} ({e['seed']}) — {m['iptm']:.2f} / {m['pae_min_A_to_B']:.1f} / {m['plddt_rna_all']:.1f} / {m['contacts_2_0_3_5']:.0f} / {m['ranking_score']:.2f}")
+        nm = cell.replace("_native", " × native").replace("_shuf", " × shufRNA")
+        reading = {
+            "A0A0E0RS31_native": "low ipTM in both seeds (0.23 → 0.24)",
+            "A0A0E0RS31_shuf": "high ipTM in all three seeds (0.40 → 0.46, 0.46)",
+            "I1RW29_native": "similar in both seeds (0.43 → 0.40)",
+            "I1RW29_shuf": "new fourth cell (0.47; PAE 5.1 Å)",
+        }[cell]
+        A(f"| {nm} | {'; '.join(v120s) if v120s else '— (not run)'} | {'; '.join(v130s)} | {reading} |")
+    A("")
+    A("**2×2 descriptive contrasts (v1.3.0 five jobs; equal weight per job/seed; no inferential statistics).** RNA effect = shufRNA − native "
+      "(for PAE, negative = shufRNA lower/better); protein effect = I1RW29 − A0A0E0RS31; interaction = difference of the two RNA effects.")
+    A("")
+    A("| Contrast | ipTM | min PAE Å | RNA pLDDT | 2.0–3.5 Å contacts | ranking |")
+    A("| --- | ---: | ---: | ---: | ---: | ---: |")
+    for prot in ("A0A0E0RS31", "I1RW29"):
+        e = c130["rna_effect_within_protein"][prot]
+        A(f"| RNA effect (shuf − native), {prot} | **{e['iptm']:+.2f}** | {e['pae_min_A_to_B']:+.2f} | {e['plddt_rna_all']:+.2f} | {e['contacts_2_0_3_5']:+.1f} | {e['ranking_score']:+.2f} |")
+    for rna in ("native", "shuf"):
+        e = c130["protein_effect_within_rna"][rna]
+        nm = "native" if rna == "native" else "shufRNA"
+        A(f"| Protein effect (I1RW29 − A0A0E0RS31), {nm} | {e['iptm']:+.2f} | {e['pae_min_A_to_B']:+.2f} | {e['plddt_rna_all']:+.2f} | {e['contacts_2_0_3_5']:+.1f} | {e['ranking_score']:+.2f} |")
+    e = c130["interaction_difference_in_differences"]
+    A(f"| Interaction (difference-in-differences) | {e['iptm']:+.2f} | {e['pae_min_A_to_B']:+.2f} | {e['plddt_rna_all']:+.2f} | {e['contacts_2_0_3_5']:+.1f} | {e['ranking_score']:+.2f} |")
+    A("")
+    A("**Reading.** (i) The RNA effect is positive (shufRNA higher) for both proteins: A0A0E0RS31 +0.22 ipTM / −5.05 Å min PAE / "
+      "+8.50 RNA pLDDT; I1RW29 +0.07 ipTM / −2.60 Å min PAE / +5.83 RNA pLDDT. (ii) The protein effect with the native RNA "
+      "(I1RW29 − A0A0E0RS31 +0.16 ipTM, −6.50 Å min PAE, +41.0 contacts at 2.0–3.5 Å) reproduces the v1.2.0 paralog "
+      "direction across seeds, but with shufRNA it nearly vanishes for ipTM (+0.01; 0.47 vs 0.46) while min PAE still differs "
+      "(−4.05 Å) and 2.0–3.5 Å contacts are similar (+15.5). The interaction (difference-in-differences) is +0.15 ipTM for "
+      "A0A0E0RS31 vs I1RW29 — i.e. the shufRNA advantage is larger for A0A0E0RS31. With all 8 jobs (40 models, equal weight "
+      f"per job) the cell ipTM values are A0A0E0RS31 × native {call['cell_values']['A0A0E0RS31_native']['iptm']:.3f}, A0A0E0RS31 × shufRNA "
+      f"{call['cell_values']['A0A0E0RS31_shuf']['iptm']:.3f}, I1RW29 × native {call['cell_values']['I1RW29_native']['iptm']:.3f}, I1RW29 × shufRNA "
+      f"{call['cell_values']['I1RW29_shuf']['iptm']:.3f} — the same direction. These are descriptive quantities only; no inferential "
+      "statistics (no significance tests, no interval estimates; the 5 models per job are 5 diffusion samples from one seed = pseudo-replicates; "
+      "the 2×2 seed allocation is unbalanced).")
+    A("")
+    A("### S1.4 Single shufRNA sequence limitation (CAUUCUAAUCUCAUG)")
+    A("")
+    A(f"**Only one shuffled RNA was tested.** `{sd['shuf']}` is a single composition-matched shuffle, not a composition-matched ensemble. "
+      f"It matches the native 15-mer `{sd['native']}` in single-nucleotide composition (A4 U6 C4 G1; GC {sd['gc_count']}/15 = "
+      f"{sd['gc_fraction']*100:.1f}%) and contains no AUACGUU, but its dinucleotide/positional context differs: longest AU-only run "
+      f"**{sd['longest_AU_only_run_shuf']} nt** (vs {sd['longest_AU_only_run_native']} nt in native, nt 1–7); the single G sits at "
+      f"**nt {sd['g_position_1based_shuf']}** (3′ terminal; vs nt {sd['g_position_1based_native']} in native); with the motif AUACGUU it shares "
+      f"only the 2-mers {', '.join(sd['shared_kmers_with_motif_AUACGUU']['2'])} and **no 3–7-mer**; with the native 15-mer it shares "
+      f"the 3-mers {', '.join(sd['shared_kmers_with_native_15mer']['3'])} and no 4-mer. Therefore the higher interface prediction "
+      "confidence of shufRNA cannot be attributed to 'base composition' in general: sequence-context features of this one shuffled "
+      "sequence (or a non-specific RNA-binding surface) may contribute. Additional independent shuffles / a composition-matched "
+      "ensemble were **not run**.")
+    A("")
+    trc = S["shuf_terminal_reverse_complement"]
+    A(f"**Hidden shuffle-bias candidate — terminal 3-bp Watson–Crick reverse complement.** `{trc['shuf']}` pairs its terminal bases as "
+      f"**{', '.join(p.replace('-nt', ' ↔ nt') for p in trc['shuf_pairs'])}** (nt1↔nt15, nt2↔nt14, nt3↔nt13; 3-bp Watson–Crick reverse complementarity), whereas the "
+      "native 15-mer has **no** such terminal pairing. Among all "
+      f"**{trc['n_single_nt_composition_permutations']:,}** sequences with the same single-nucleotide composition (A4 U6 C4 G1), "
+      f"**{trc['n_with_terminal_3bp_wc_reverse_complement']:,}** (**{trc['percent']:.2f}%**) carry this terminal 3-bp reverse complement — "
+      "a **post-hoc sequence-feature frequency, not a significance probability**. Terminal 3-bp reverse complementarity permits a "
+      "3-bp terminal stem (hairpin-like self-structure); if such a stem forms, the higher shufRNA interface confidence could be a "
+      "**shufRNA self-structure effect** rather than a rejection of sequence-specific AUACGUU recognition. This was not tested "
+      "(no RNA-only or structure ensemble run).")
+    A("")
+    A("### S1.5 Local <2.0 Å overlaps in the 25 new models (`has_clash = 0.0` again)")
+    A("")
+    A(f"All **{cl['n_models_has_clash_0']}/25** new summaries report `has_clash = 0.0` (the global-threshold flag defined in the v1.2.0 core), "
+      f"yet recomputed protein–RNA heavy-atom pairs < 2.0 Å occur in **{cl['n_models_min_dist_lt2']}/25 models** "
+      f"(**{cl['total_sub2_pairs']} pairs**; {cl['total_sub15_pairs']} < 1.5 Å; global minimum **{cl['global_min_dist']:.2f} Å** at "
+      f"{cl['global_min_pair']['protein_res']} {cl['global_min_pair']['protein_aa']} {cl['global_min_pair']['protein_atom']} – "
+      f"nt{cl['global_min_pair']['rna_res']} {cl['global_min_pair']['rna_base']} {cl['global_min_pair']['rna_atom']}) — local overlaps below "
+      "the global clash thresholds. The 2.0–3.5 Å contact columns above and in Figure 4 are overlap-removed counts "
+      "(`contacts_lt3_5 − contacts_lt2_0`); excluding overlapping pairs arithmetically does not establish physical validity of the remaining coordinates.")
+    A("")
+    A("| Job | models with min dist < 2.0 Å | pairs < 2.0 Å | pairs < 1.5 Å | min dist range (Å) | pairs/model |")
+    A("| --- | :-: | ---: | ---: | --- | :-: |")
+    for k in S["design"]["order"]:
+        b = cl["by_job"][k]
+        A(f"| {k} | {b['n_models_min_dist_lt2']}/5 | {b['sub2_pairs_total']} | {b['sub15_pairs_total']} | "
+          f"{b['min_prot_rna_dist_range'][0]:.2f}–{b['min_prot_rna_dist_range'][1]:.2f} | {b['sub2_pairs_range'][0]:.0f}–{b['sub2_pairs_range'][1]:.0f} |")
+    A(f"| **Total** | **{cl['n_models_min_dist_lt2']}/25** | **{cl['total_sub2_pairs']}** | **{cl['total_sub15_pairs']}** | **{cl['global_min_dist']:.2f}** | **0–18** |")
+    A("")
+    A("Top overlap residues (all < 2.0 Å pairs): " + ", ".join(f"res {r} ({n} pairs)" for r, n in cl["sub2_pair_residue_top"]) + ". "
+      "Shortest examples: " + "; ".join(f"{e['condition']} m{e['model']} {e['pair']} {e['dist']:.2f} Å" for e in cl["examples"]) + ". "
+      "Complete pair list: `results/v130_clashes_25.csv`.")
+    A("")
+    A("### S1.6 `ranking_score` in the 25 new models")
+    A("")
+    A(f"All 25 ranking scores are reproduced by the official AF3 formula `0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash` "
+      f"(has_clash = 0 here) with max |residual| {rk['max_abs_residual']:.3f}. Job-median ranking scores: "
+      + "; ".join(f"{k} {rk['median_by_job'][k]:.2f} (max {rk['max_by_job'][k]:.2f})" for k in S["design"]["order"]) +
+      f". The highest ranking score among the 25 new models is **{rk['top_model']['condition']} m{rk['top_model']['model']} "
+      f"({rk['top_model']['ranking_score']:.2f}; ipTM {rk['top_model']['iptm']:.2f})**, a shufRNA complex. `fraction_disordered` is "
+      f"{rk['fraction_disordered_A0A0E0RS31']['min']:.2f}–{rk['fraction_disordered_A0A0E0RS31']['max']:.2f} for A0A0E0RS31 (15 models) vs "
+      f"{rk['fraction_disordered_I1RW29']['min']:.2f}–{rk['fraction_disordered_I1RW29']['max']:.2f} for I1RW29 (10 models); the "
+      "+0.5·fraction_disordered term adds ≈+0.13–0.16 to the A0A0E0RS31 ranking scores — the same formula-level discordance with interface "
+      "metrics reported in the v1.2.0 core, not an algorithm defect. Note also that `ranking_score` **contains 0.8·ipTM**, so it is not "
+      "independent of interface confidence and cannot serve as an independent confirmation of interface prediction confidence.")
+    A("")
+    A("### S1.7 Honest interpretation and limitations of the v1.3.0 supplement")
+    A("")
+    A("1. **No motif-selective AF3 interface-confidence advantage; does not refute biological specificity.** Under a sequence-specific "
+      "recognition model the native motif RNA should show higher interface prediction confidence than a composition-matched shuffle for "
+      "the protein whose downstream region carries the motif (A0A0E0RS31). Instead shufRNA is higher for **both** proteins in the 2×2 "
+      "design (A0A0E0RS31 median ipTM 0.46 vs 0.24; I1RW29 0.47 vs 0.40; min PAE 9.15 vs 14.2 Å and 5.1 vs 7.7 Å), and the seed-matched "
+      "5×5 cross-pair comparisons agree (23/25, 24/25, 21/25 model pairs). **Recommended wording:** “In the protein and RNA conditions "
+      "tested, no AF3 interface-confidence advantage supporting selective recognition of the AUACGUU motif was observed, and higher "
+      "confidence was repeatedly observed with the composition-matched shuffle. This does not reach the stage of refuting biological "
+      "sequence-specific recognition itself.” (국문: “시험한 단백질 및 RNA 조건에서 AUACGUU 모티프에 대한 선택적 인식을 지지하는 AF3 계면 "
+      "신뢰도 우위는 관찰되지 않았으며, 조성 보존 셔플에서 오히려 높은 신뢰도가 반복 관찰되었다. 생물학적 특이 인식 자체를 기각하는 단계는 아니다.”) "
+      "The effect is consistent with non-specific / composition-like binding, but could also reflect sequence-context features or a "
+      "terminal 3-bp stem of the single shuffled RNA (S1.4). It is not proof of binding, not an affinity measurement, and not a "
+      "disproof of the conjectured cleavage/circularization.")
+    A("2. **What changed relative to v1.2.0.** The v1.2.0 'paralog higher with native RNA' direction replicates across seeds for the native "
+      "RNA (I1RW29 0.43/0.40 vs A0A0E0RS31 0.23/0.24 ipTM). The previously missing fourth cell (I1RW29 × shufRNA, 0.47) shows that the "
+      "protein difference is RNA-dependent: with shufRNA the two proteins have nearly equal ipTM (0.47 vs 0.46) although I1RW29 still has the "
+      "lower min PAE (5.1 vs 9.15 Å). This is a descriptive interaction, not an inferentially tested effect.")
+    A("3. **No inferential statistics.** The 5 models per job are 5 diffusion samples from one seed (pseudo-replicates); the 2×2 seed "
+      "allocation is unbalanced (A0A0E0RS31 × shufRNA has 2 seeds, the other cells 1 seed in the five v1.3.0 jobs; 2/3/2/1 seeds across all 8 jobs). "
+      "No inferential statistics (no significance tests or interval estimates) are reported.")
+    A("4. **Single shufRNA sequence (terminal 3-bp reverse complement); 15-nt RNA; local overlaps; no binding measurement.** See S1.4 "
+      "(one shuffled sequence, its own dinucleotide/positional context, and the terminal 3-bp Watson–Crick reverse complement C1–G15, "
+      "A2–U14, U3–A13 that could form a 3-bp terminal stem), S1.5 (23/25 new models carry < 2.0 Å local overlaps despite "
+      "`has_clash = 0.0`), and the v1.2.0 core limitations (15-nt RNA, 4-nt flanks; the 1-nt variant C8→G8 (seed 186004) and a "
+      "protein-only apo baseline were NOT executed/run; AF3 interface prediction confidence is not binding or affinity; no wet-lab data; "
+      "not peer reviewed).")
+    A("5. **Status.** v1.3.0 is a local-only supplement (local commit, NOT pushed; GitHub main remains v1.1.0; Release v1.0.0 and existing "
+      "DOI 10.5281/zenodo.25713266 unchanged; no v1.3.0 Release or Zenodo record). The v1.2.0 core 15-model numbers are unchanged.")
+    A("")
+    A("### S1.8 Figure 4")
+    A("")
+    A("- Figure 4 — `figures/fig4_v130_2x2_25models.png` (+ `.pdf`, 300 dpi): 25-model scatter + median/range for (A) ipTM, (B) min PAE A→B, "
+      "(C) RNA all-atom pLDDT and (D) 2.0–3.5 Å contacts, grouped by the five v1.3.0 jobs (2×2 cells), with v1.2.0 reference medians in the panel notes.")
+    A("")
+    A("## Appendix D. v1.3.0 per-model table (25 models)")
+    A("")
+    A("| Job | m | seed | ipTM | pTM | rank | has_clash | fd | Cα pLDDT | RNA pLDDT | min PAE A→B | med PAE A→B | <3.5 Å | 2.0–3.5 Å | <2.0 Å | min dist | DUF pLDDT | non-DUF pLDDT | nt 5–11 <3.5 Å | scissile nt 6–7 |")
+    A("| :-: | :-: | ---: | ---: | ---: | ---: | :-: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for r in S["models"]:
+        A(f"| {r['short']} | {r['model']} | {r['seed']} | {r['iptm']:.2f} | {r['ptm']:.2f} | {r['ranking_score']:.2f} | {r['has_clash']:.1f} | "
+          f"{r['fraction_disordered']:.2f} | {r['plddt_protein_CA']:.2f} | {r['plddt_rna_all']:.2f} | {r['pae_min_A_to_B']:.1f} | "
+          f"{r['pae_median_A_to_B']:.1f} | {r['contacts_lt3_5']:.0f} | {r['contacts_2_0_3_5']:.0f} | {r['contacts_lt2_0']:.0f} | "
+          f"{r['min_prot_rna_dist']:.2f} | {r['plddt_duf_mean']:.2f} | {r['plddt_nonduf_mean']:.2f} | {r['rna_pos5_11_contacts']:.0f} | {r['scissile_contacts']:.0f} |")
+    A("")
+    A("Job keys: N3 = A0A0E0RS31 + native (186003); S1 = A0A0E0RS31 + shufRNA (186001); S3 = A0A0E0RS31 + shufRNA (186003); "
+      "I·N1 = I1RW29 + native (186001); I·S1 = I1RW29 + shufRNA (186001). `nt 5–11` and `scissile nt 6–7` are positions in the 15-mer "
+      "(for shufRNA these columns are the same positional window, not a motif). 2.0–3.5 Å = contacts < 3.5 Å minus pairs < 2.0 Å.")
+    A("")
+    return "\n".join(L)
+
+
 md = TEMPLATE.replace("@@UPDATE_TS@@", UPDATE_TS)
+SUPP = build_supplement()
+_ins = md.rfind("\n\n*Updated: " + UPDATE_TS)
+assert _ins > 0
+md = md[:_ins] + "\n\n" + SUPP + md[_ins:]
 BAD = ("Version 1.0.0", "v1.0.0 \u2014 local", "DOI pending", "binds" + " best",
        "binds the native RNA " + "best", "contra" + "diction", "\ubaa8\uc21c",
        "all 10 A0A0E0RS31 models have fraction_disordered 0.53")
 for bad in BAD:
     assert bad not in md, bad
-for required in ("Version 1.2.0", "paralog higher 14", "12/12", "0.53 in 9 of the 10 A0A0E0RS31 models",
+for required in ("Version 1.3.0", "v1.2.0", "paralog higher 14", "12/12", "0.53 in 9 of the 10 A0A0E0RS31 models",
                  "shufRNA m3", "6,119,917\u20136,121,664", "1,278 nt", "DUF6590-only", "median 83",
-                 "0 paralog models", "2026-12-29 09:00 KST", "cannot adjudicate"):
+                 "0 paralog models", "2026-12-29 09:00 KST", "cannot adjudicate",
+                 "## Supplement S1 (v1.3.0)", "2×2 factorial", "25 further models", "CAUUCUAAUCUCAUG",
+                 "negative/refuting", "non-specific", "composition-like", "single composition-matched shuffle",
+                 "A0A0E0RS31 × native", "I1RW29 × shufRNA", "0.18\u20130.32 (med 0.24)",
+                 "4.3\u201312.0 (med 5.1)", "0.46", "0.47", "no inferential",
+                 "## Appendix D. v1.3.0 per-model table (25 models)", "fig4_v130_2x2_25models.png",
+                 "results/v130_2x2_summary.json", "Table S2. 5×5 cross-pair comparison",
+                 "23/25", "24/25", "21/25", "+0.160", "625", "+0.050 to +0.205", "625/625",
+                 "terminal 3-bp Watson–Crick reverse complement", "50,400", "3,153,150", "1.60%",
+                 "post-hoc sequence-feature frequency, not a significance probability",
+                 "shufRNA self-structure effect", "Recommended wording",
+                 "does not reach the stage of refuting biological sequence-specific recognition itself",
+                 "생물학적 특이 인식 자체를 기각하는 단계는 아니다",
+                 "ranking_score` **contains 0.8·ipTM**"):
     assert required in md, required
+
+# the v1.3.0 supplement must not report any inferential statistic
+_supp_only = md[_ins:]
+for _bad_supp in ("p-value", "p =", "1/252", "permutation p", "p <", "p >", "confidence interval ("):
+    assert _bad_supp not in _supp_only, _bad_supp
 
 with open(OUT, "w", encoding="utf-8") as f:
     f.write(md)

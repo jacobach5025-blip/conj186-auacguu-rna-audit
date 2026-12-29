@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 22:45 KST
+# 업데이트: 2026-12-29 13:30 KST
 """03_make_fig2_double_reversal.py — Figure 2 for the #186 audit.
 
 15 AF3 models (3 conditions x 5 models): the double reversal of the native-motif hypothesis.

@@ -1,6 +1,6 @@
 # #186 A0A0E0RS31 DUF6590 × AU|ACGUU RNA — AlphaFold Server v3 입력 4종 (실행 3종 · 미실행 1종)
 
-> **업데이트: 2026-12-28 22:45 KST**
+> **업데이트: 2026-12-29 13:30 KST**
 > 작성: Gilboda (@gilboda1), Ph.D. · 로컬 preprint 패키지(`publish/conj186-auacguu-rna-audit/`) · **실행 3종(각 5모델, 15모델) · 미실행 1종(NOT EXECUTED)**
 
 ## 무엇이 들어 있나
@@ -38,3 +38,23 @@
 - **출력 체인 순서(실행 3작업):** 제출 순서 그대로 **A = 단백질(425 aa / 364 aa), B = 15-nt RNA**; AF3 체인 재배치 없음(모델별 mmCIF 서열·토큰 수로 검증).
 - **AlphaFold Server 출력(mmCIF, full-data JSON, PAE 행렬, MSA)은 약관상 재배포하지 않는다**(`../terms_of_use.md`). 파생 수치는 `../results/summary_metrics.json`에 있다.
 - 미실행 1종은 이 감사의 모델 수(15)에 포함되지 않는다.
+
+
+---
+
+## v1.3.0 보충 입력 5종 (`inputs/v130/` — 2026-12-29 실행, 5작업 × 5모델 = 25모델)
+
+**업데이트: 2026-12-29 13:30 KST** · v1.3.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+
+| # | 파일 (`inputs/v130/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_today/`) |
+| :-: | --- | ---: | --- | --- | --- | --- |
+| A·N3 | `CONJ186_A0A0E0RS31_nativeRNA_seed186003.json` | 186003 | `CONJ186_A0A0E0RS31_nativeRNA_seed186003` | 425 + 15 → **440** | A0A0E0RS31 + native RNA `AUAUAUACGUUCCUC` | `186_A0A_nat_186003/` |
+| A·S1 | `CONJ186_A0A0E0RS31_shufRNA_seed186001.json` | 186001 | `CONJ186_A0A0E0RS31_shufRNA_seed186001` | 425 + 15 → **440** | A0A0E0RS31 + shufRNA `CAUUCUAAUCUCAUG` | `186_A0A_shuf_186001/` |
+| A·S3 | `CONJ186_A0A0E0RS31_shufRNA_seed186003.json` | 186003 | `CONJ186_A0A0E0RS31_shufRNA_seed186003` | 425 + 15 → **440** | A0A0E0RS31 + shufRNA `CAUUCUAAUCUCAUG` | `186_A0A_shuf_186003/` |
+| I·N1 | `CONJ186_I1RW29_nativeRNA_seed186001.json` | 186001 | `CONJ186_I1RW29_nativeRNA_seed186001` | 364 + 15 → **379** | I1RW29 + native RNA `AUAUAUACGUUCCUC` | `186_I1RW29_nat_186001/` |
+| I·S1 | `CONJ186_I1RW29_shufRNA_seed186001.json` | 186001 | `CONJ186_I1RW29_shufRNA_seed186001` | 364 + 15 → **379** | I1RW29 + shufRNA `CAUUCUAAUCUCAUG` | `186_I1RW29_shuf_186001/` |
+
+- 2×2 요인설계의 미실행 4번째 칸(I1RW29 + shufRNA)과 교차 seed를 완성한다(전체 8작업 40모델 → 4세포; seed 배분 2/3/2/1 불균형).
+- 검증: 25/25 mmCIF `_ma_template` 0행, `templates/` 디렉터리 0, 25/25 요약 `has_clash = 0.0`; 체인 A/B 서열·토큰·원자 수는 v1.2.0과 동일 절차로 모델별 assert.
+- 메타: `inputs/v130/inputs_metadata_v130.json` (5작업 SHA-256·설계·원시 폴더 매핑). 결과: `results/v130_2x2_summary.json`, `results/v130_models_25.csv`, `results/v130_clashes_25.csv`, `results/v130_clashes_summary_25.csv`, `results/v130_contacts_per_nucleotide_25.csv`.
+- 해석 주의: 단일 shufRNA 서열(`CAUUCUAAUCUCAUG`) 한계 — 말단 3-bp Watson–Crick 역상보(C1–G15, A2–U14, U3–A13; 동일 조성 3,153,150개 중 50,400개 = 1.60%, 사후 특징 빈도)로 3-bp 말단 줄기 가능; 추론적 p-값 없음(의사반복); AF3 계면 예측 신뢰도는 결합·친화도가 아니다.

@@ -1,0 +1,81 @@
+{
+ "conjecture": "186",
+ "version": "1.3.0",
+ "updated": "2026-12-29 13:30 KST",
+ "description": "v1.3.0 supplement — AF3 2x2 factorial follow-up (2 proteins x 2 RNAs; 5 jobs x 5 models = 25 models; all template-free; has_clash = 0.0 in 25/25)",
+ "raw_af3_root": "tmp/af3_today (not redistributed; AlphaFold Server Output Terms of Use)",
+ "results_files": [
+  "results/v130_2x2_summary.json",
+  "results/v130_models_25.csv",
+  "results/v130_clashes_25.csv",
+  "results/v130_clashes_summary_25.csv",
+  "results/v130_contacts_per_nucleotide_25.csv"
+ ],
+ "jobs": [
+  {
+   "dir_key": "a0a_native_186003",
+   "file": "v130/CONJ186_A0A0E0RS31_nativeRNA_seed186003.json",
+   "name": "CONJ186_A0A0E0RS31_nativeRNA_seed186003",
+   "seed": "186003",
+   "tokens": 440,
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "AUAUAUACGUUCCUC",
+   "design": "A0A0E0RS31 425 aa + native RNA AUAUAUACGUUCCUC",
+   "raw_dir": "tmp/af3_today/186_A0A_nat_186003/",
+   "n_models": 5,
+   "sha256": "772b1d255a0368e5ac42d9afcd70d71d63aa42c59762e69e7d651d829634f329"
+  },
+  {
+   "dir_key": "a0a_shuf_186001",
+   "file": "v130/CONJ186_A0A0E0RS31_shufRNA_seed186001.json",
+   "name": "CONJ186_A0A0E0RS31_shufRNA_seed186001",
+   "seed": "186001",
+   "tokens": 440,
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "CAUUCUAAUCUCAUG",
+   "design": "A0A0E0RS31 425 aa + composition-matched shuffled RNA CAUUCUAAUCUCAUG",
+   "raw_dir": "tmp/af3_today/186_A0A_shuf_186001/",
+   "n_models": 5,
+   "sha256": "0adda508ef51f7867340022fd446b65d136b883868a887cfa299089c7d9b56b9"
+  },
+  {
+   "dir_key": "a0a_shuf_186003",
+   "file": "v130/CONJ186_A0A0E0RS31_shufRNA_seed186003.json",
+   "name": "CONJ186_A0A0E0RS31_shufRNA_seed186003",
+   "seed": "186003",
+   "tokens": 440,
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "CAUUCUAAUCUCAUG",
+   "design": "A0A0E0RS31 425 aa + composition-matched shuffled RNA CAUUCUAAUCUCAUG",
+   "raw_dir": "tmp/af3_today/186_A0A_shuf_186003/",
+   "n_models": 5,
+   "sha256": "b1d18d583ad1fe0038a7693582627e9c96ccec0f4365f059477ff2cf74bc390d"
+  },
+  {
+   "dir_key": "i1_native_186001",
+   "file": "v130/CONJ186_I1RW29_nativeRNA_seed186001.json",
+   "name": "CONJ186_I1RW29_nativeRNA_seed186001",
+   "seed": "186001",
+   "tokens": 379,
+   "protein": "I1RW29 (364 aa)",
+   "rna": "AUAUAUACGUUCCUC",
+   "design": "I1RW29 364 aa (motif-absent paralog) + native RNA AUAUAUACGUUCCUC",
+   "raw_dir": "tmp/af3_today/186_I1RW29_nat_186001/",
+   "n_models": 5,
+   "sha256": "f6895f6903be3467951e4dd5f0600f01960c903e9c4251e18bfd1c11313b542d"
+  },
+  {
+   "dir_key": "i1_shuf_186001",
+   "file": "v130/CONJ186_I1RW29_shufRNA_seed186001.json",
+   "name": "CONJ186_I1RW29_shufRNA_seed186001",
+   "seed": "186001",
+   "tokens": 379,
+   "protein": "I1RW29 (364 aa)",
+   "rna": "CAUUCUAAUCUCAUG",
+   "design": "I1RW29 364 aa (motif-absent paralog) + composition-matched shuffled RNA CAUUCUAAUCUCAUG",
+   "raw_dir": "tmp/af3_today/186_I1RW29_shuf_186001/",
+   "n_models": 5,
+   "sha256": "34e20d94736dc06c56f8cdfe491dcd5f043c79c8cfa6e114754a493cdf87e8af"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 22:45 KST
+# 업데이트: 2026-12-29 13:30 KST
 """01_analyze_15models.py — Claude Conjecture #186 (A0A0E0RS31 DUF6590 x AU|ACGUU RNA)
 
 Independently recomputes every AF3 metric for the three completed AlphaFold Server v3 jobs
@@ -45,9 +45,9 @@ PKG = os.path.dirname(HERE)
 RESULTS = os.path.join(PKG, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-28 22:45 KST")
-VERSION = "1.2.0"
-DATE = "2026-12-28"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-29 13:30 KST")
+VERSION = "1.3.0"
+DATE = "2026-12-29"
 
 AA3 = {"ALA": "A", "ARG": "R", "ASN": "N", "ASP": "D", "CYS": "C", "GLN": "Q", "GLU": "E", "GLY": "G",
        "HIS": "H", "ILE": "I", "LEU": "L", "LYS": "K", "MET": "M", "PHE": "F", "PRO": "P", "SER": "S",
@@ -925,10 +925,10 @@ def main():
     # ------------------------------------------------------------------ assemble output JSON
     out = dict(
         package="publish/conj186-auacguu-rna-audit",
-        title="Claude Conjecture #186 independent computational audit — A0A0E0RS31 (DUF6590) x AU|ACGUU 7-nt RNA, AF3 3 conditions x 5 models = 15 models (template-free)",
+        title="Claude Conjecture #186 independent computational audit — A0A0E0RS31 (DUF6590) x AU|ACGUU 7-nt RNA, AF3 3 conditions x 5 models = 15 models (v1.2.0 core) + v1.3.0 2x2 factorial supplement (5 jobs x 5 models = 25 models), all template-free",
         author="Gilboda (@gilboda1), Ph.D.", orcid="0009-0007-7658-6561",
         version=VERSION, date=DATE, update=UPDATE_TS,
-        status="v1.2.0 local revision — local-only commit, not pushed; GitHub main remains v1.1.0; published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265); v1.2.0 has no GitHub Release or Zenodo record",
+        status="v1.3.0 local supplement — local-only commit, not pushed; GitHub main remains v1.1.0; published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265); neither v1.2.0 nor v1.3.0 has a GitHub Release or Zenodo record; the v1.2.0 core 15-model numbers are unchanged and the v1.3.0 supplement adds the 2026-12-29 AF3 2x2 factorial 25-model results (see v13_2x2_supplement)",
         conjecture=dict(
             id=186, version=1, released_at="2026-12-17T16:20:51Z", status="conjecture/Open",
             title="Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments",
@@ -990,10 +990,14 @@ def main():
         audit_scope_statement="This audit cannot adjudicate (a) actual DUF6590 nuclease activity, (b) AUACGUU sequence specificity, "
                                "(c) self-transcript preference, (d) circRNA biogenesis mechanism, or (e) I1RW29 binding affinity superiority. "
                                "It only reports AF3 prediction confidence differences across three single-seed inputs.",
-        planned_follow_up=dict(status="PENDING — NOT YET RUN",
-                               description="Cross-seed replication for the existing Native and Paralog inputs "
-                                           "(2 AF3 shots planned for 2026-12-29 09:00 KST) to disentangle seed variance "
-                                           "from intrinsic protein differences before attempting 1-nt swaps or length trims."),
+        planned_follow_up=dict(status="COMPLETED — executed 2026-12-29 as the v1.3.0 supplement "
+                                      "(5 AF3 jobs x 5 models = 25 models; see v13_2x2_supplement)",
+                               description="v1.2.0 planned cross-seed replication for the existing Native and Paralog "
+                                           "inputs (2 AF3 shots planned for 2026-12-29 09:00 KST) to disentangle seed "
+                                           "variance from intrinsic protein differences. Executed as 5 jobs on 2026-12-29: "
+                                           "A0A0E0RS31 x native (seed 186003), A0A0E0RS31 x shufRNA (seeds 186001, 186003), "
+                                           "I1RW29 x native (seed 186001) and I1RW29 x shufRNA (seed 186001), completing "
+                                           "the 2x2 factorial design with the previously missing fourth cell (I1RW29 x shufRNA)."),
         counts=dict(
             native=dict(n_models=5, iptm_ge_0_40=summaries["native"]["n_iptm_ge_0_40"],
                         pae_min_le_10=summaries["native"]["n_pae_min_le_10"],

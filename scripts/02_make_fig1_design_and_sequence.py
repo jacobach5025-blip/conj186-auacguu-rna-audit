@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 22:45 KST
+# 업데이트: 2026-12-29 13:30 KST
 """02_make_fig1_design_and_sequence.py — Figure 1 for the #186 audit.
 
 (A) Genomic origin of the 15-nt RNA: HG970332.2 complement strand (gene direction), A0A0E0RS31 stop

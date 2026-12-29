@@ -1,6 +1,6 @@
 {
  "conjecture": "186",
- "updated": "2026-12-28 22:45 KST",
+ "updated": "2026-12-29 13:30 KST",
  "representative_protein": {
   "accession": "A0A0E0RS31",
   "gene": "FGRAMPH1_01T04499",
@@ -96,6 +96,75 @@
   "af3_186_A0A0E0RS31_nativeRNA_json": "bd41a824fbe32b8a7c4bc3db9b3f226b5abd9d3bf3731fe9e1f0ab439842afbc",
   "af3_186_A0A0E0RS31_shufRNA_json": "5e0734ad220d0e22ee1ef900e98de0682b58fa47fab56cfd0af73b109560dc1e",
   "af3_186_I1RW29_nativeRNA_json": "587db66481cb6d0fafda15b4cf540ec380ee2e1e05edb3864db0f5023a9b093c",
-  "af3_186_A0A0E0RS31_1ntmutRNA_json": "25f017a58fe364505c1b6c9a7e92f3e4e6f356924649c81f980437f981d7699d"
- }
+  "af3_186_A0A0E0RS31_1ntmutRNA_json": "25f017a58fe364505c1b6c9a7e92f3e4e6f356924649c81f980437f981d7699d",
+  "CONJ186_A0A0E0RS31_nativeRNA_seed186003.json": "772b1d255a0368e5ac42d9afcd70d71d63aa42c59762e69e7d651d829634f329",
+  "CONJ186_A0A0E0RS31_shufRNA_seed186001.json": "0adda508ef51f7867340022fd446b65d136b883868a887cfa299089c7d9b56b9",
+  "CONJ186_A0A0E0RS31_shufRNA_seed186003.json": "b1d18d583ad1fe0038a7693582627e9c96ccec0f4365f059477ff2cf74bc390d",
+  "CONJ186_I1RW29_nativeRNA_seed186001.json": "f6895f6903be3467951e4dd5f0600f01960c903e9c4251e18bfd1c11313b542d",
+  "CONJ186_I1RW29_shufRNA_seed186001.json": "34e20d94736dc06c56f8cdfe491dcd5f043c79c8cfa6e114754a493cdf87e8af"
+ },
+ "version": "1.3.0",
+ "v130_jobs": [
+  {
+   "file": "v130/CONJ186_A0A0E0RS31_nativeRNA_seed186003.json",
+   "name": "CONJ186_A0A0E0RS31_nativeRNA_seed186003",
+   "seed": "186003",
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "AUAUAUACGUUCCUC",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today/186_A0A_nat_186003/",
+   "n_models": 5,
+   "dir_key": "a0a_native_186003"
+  },
+  {
+   "file": "v130/CONJ186_A0A0E0RS31_shufRNA_seed186001.json",
+   "name": "CONJ186_A0A0E0RS31_shufRNA_seed186001",
+   "seed": "186001",
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "CAUUCUAAUCUCAUG",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today/186_A0A_shuf_186001/",
+   "n_models": 5,
+   "dir_key": "a0a_shuf_186001"
+  },
+  {
+   "file": "v130/CONJ186_A0A0E0RS31_shufRNA_seed186003.json",
+   "name": "CONJ186_A0A0E0RS31_shufRNA_seed186003",
+   "seed": "186003",
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "CAUUCUAAUCUCAUG",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today/186_A0A_shuf_186003/",
+   "n_models": 5,
+   "dir_key": "a0a_shuf_186003"
+  },
+  {
+   "file": "v130/CONJ186_I1RW29_nativeRNA_seed186001.json",
+   "name": "CONJ186_I1RW29_nativeRNA_seed186001",
+   "seed": "186001",
+   "protein": "I1RW29 (364 aa)",
+   "rna": "AUAUAUACGUUCCUC",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today/186_I1RW29_nat_186001/",
+   "n_models": 5,
+   "dir_key": "i1_native_186001"
+  },
+  {
+   "file": "v130/CONJ186_I1RW29_shufRNA_seed186001.json",
+   "name": "CONJ186_I1RW29_shufRNA_seed186001",
+   "seed": "186001",
+   "protein": "I1RW29 (364 aa)",
+   "rna": "CAUUCUAAUCUCAUG",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today/186_I1RW29_shuf_186001/",
+   "n_models": 5,
+   "dir_key": "i1_shuf_186001"
+  }
+ ],
+ "v130_note": "v1.3.0 supplement: 5 AF3 jobs (25 models) run 2026-12-29; object-identical to submitted job_request.json; see inputs/v130/inputs_metadata_v130.json"
 }

@@ -1,6 +1,6 @@
 {
  "conjecture": "186",
- "updated": "2026-12-28 22:45 KST",
+ "updated": "2026-12-29 13:30 KST",
  "executed": [
   {
    "file": "af3_186_A0A0E0RS31_nativeRNA.json",
@@ -42,5 +42,63 @@
    "design": "A0A0E0RS31 + 1-nt variant RNA AUAUAUAGGUUCCUC (C8->G8)",
    "status": "NOT EXECUTED"
   }
- ]
+ ],
+ "v130_executed": [
+  {
+   "file": "v130/CONJ186_A0A0E0RS31_nativeRNA_seed186003.json",
+   "name": "CONJ186_A0A0E0RS31_nativeRNA_seed186003",
+   "seed": "186003",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today/186_A0A_nat_186003/",
+   "n_models": 5,
+   "design": "A0A0E0RS31 425 aa + native RNA AUAUAUACGUUCCUC",
+   "dir_key": "a0a_native_186003"
+  },
+  {
+   "file": "v130/CONJ186_A0A0E0RS31_shufRNA_seed186001.json",
+   "name": "CONJ186_A0A0E0RS31_shufRNA_seed186001",
+   "seed": "186001",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today/186_A0A_shuf_186001/",
+   "n_models": 5,
+   "design": "A0A0E0RS31 425 aa + composition-matched shuffled RNA CAUUCUAAUCUCAUG",
+   "dir_key": "a0a_shuf_186001"
+  },
+  {
+   "file": "v130/CONJ186_A0A0E0RS31_shufRNA_seed186003.json",
+   "name": "CONJ186_A0A0E0RS31_shufRNA_seed186003",
+   "seed": "186003",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today/186_A0A_shuf_186003/",
+   "n_models": 5,
+   "design": "A0A0E0RS31 425 aa + composition-matched shuffled RNA CAUUCUAAUCUCAUG",
+   "dir_key": "a0a_shuf_186003"
+  },
+  {
+   "file": "v130/CONJ186_I1RW29_nativeRNA_seed186001.json",
+   "name": "CONJ186_I1RW29_nativeRNA_seed186001",
+   "seed": "186001",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today/186_I1RW29_nat_186001/",
+   "n_models": 5,
+   "design": "I1RW29 364 aa (motif-absent paralog) + native RNA AUAUAUACGUUCCUC",
+   "dir_key": "i1_native_186001"
+  },
+  {
+   "file": "v130/CONJ186_I1RW29_shufRNA_seed186001.json",
+   "name": "CONJ186_I1RW29_shufRNA_seed186001",
+   "seed": "186001",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today/186_I1RW29_shuf_186001/",
+   "n_models": 5,
+   "design": "I1RW29 364 aa (motif-absent paralog) + composition-matched shuffled RNA CAUUCUAAUCUCAUG",
+   "dir_key": "i1_shuf_186001"
+  }
+ ],
+ "v130_note": "2026-12-29 AF3 2x2 factorial supplement: 5 jobs x 5 models = 25 models, all template-free, all has_clash = 0.0; completes the fourth cell (I1RW29 + shufRNA) and cross-seed replicates; packaged under inputs/v130/."
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 22:45 KST
+# 업데이트: 2026-12-29 13:30 KST
 """07_verify_package.py — verify the #186 local preprint package (v1.2.0).
 
 Checks (no network, read-only except optional --out report / --write-manifest):
@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-28 22:45 KST"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-29 13:30 KST"
 STAMP = f"업데이트: {UPDATE_TS}"
 
 # built from code points/concatenation so that the literal strings never occur in this package
@@ -66,21 +66,37 @@ REQUIRED = [
     "figures/fig1_design_and_sequence.png", "figures/fig1_design_and_sequence.pdf",
     "figures/fig2_double_reversal_15models.png", "figures/fig2_double_reversal_15models.pdf",
     "figures/fig3_clash_and_ranking_trap.png", "figures/fig3_clash_and_ranking_trap.pdf",
+    "figures/fig4_v130_2x2_25models.png", "figures/fig4_v130_2x2_25models.pdf",
+    "CHANGELOG.md", "docs/v130_2x2_supplement_2026-12-29.md",
+    "inputs/v130/CONJ186_A0A0E0RS31_nativeRNA_seed186003.json",
+    "inputs/v130/CONJ186_A0A0E0RS31_shufRNA_seed186001.json",
+    "inputs/v130/CONJ186_A0A0E0RS31_shufRNA_seed186003.json",
+    "inputs/v130/CONJ186_I1RW29_nativeRNA_seed186001.json",
+    "inputs/v130/CONJ186_I1RW29_shufRNA_seed186001.json",
+    "inputs/v130/inputs_metadata_v130.json",
+    "results/v130_2x2_summary.json", "results/v130_models_25.csv",
+    "results/v130_clashes_25.csv", "results/v130_clashes_summary_25.csv",
+    "results/v130_contacts_per_nucleotide_25.csv",
+    "scripts/08_analyze_v130_2x2.py", "scripts/09_make_fig4_v130_2x2.py",
 ]
 
 TEXT_FILES = [
     "MANUSCRIPT.md", "README.md", "NOTICE.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
-    "terms_of_use.md", "inputs/README_inputs.md", "scripts/README.md", "scripts/07_verify_package.py",
+    "CHANGELOG.md", "terms_of_use.md", "inputs/README_inputs.md", "scripts/README.md", "scripts/07_verify_package.py",
     "scripts/01_analyze_15models.py", "scripts/02_make_fig1_design_and_sequence.py",
     "scripts/03_make_fig2_double_reversal.py", "scripts/04_make_fig3_clash_and_ranking_trap.py",
-    "scripts/05_write_manuscript_md.py", "scripts/06_build_ko_pdf.py", "requirements.txt", ".gitignore",
+    "scripts/05_write_manuscript_md.py", "scripts/06_build_ko_pdf.py",
+    "scripts/08_analyze_v130_2x2.py", "scripts/09_make_fig4_v130_2x2.py", "requirements.txt", ".gitignore",
     "docs/sequence_provenance_2026-12-28.md", "docs/prior_audit_scope_2026-12-28.md",
+    "docs/v130_2x2_supplement_2026-12-29.md",
     "inputs/CONJ186_inputs_metadata.json", "inputs/EXECUTION_STATUS.json",
+    "inputs/v130/inputs_metadata_v130.json",
 ]
 STAMP_REQUIRED = {
     "MANUSCRIPT.md", "README.md", "NOTICE.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
-    "inputs/README_inputs.md", "scripts/README.md",
+    "CHANGELOG.md", "inputs/README_inputs.md", "scripts/README.md",
     "docs/sequence_provenance_2026-12-28.md", "docs/prior_audit_scope_2026-12-28.md",
+    "docs/v130_2x2_supplement_2026-12-29.md",
 }
 
 SECRET_PATTERNS = {
@@ -192,7 +208,8 @@ def main():
     figs = {}
     try:
         from PIL import Image
-        for name in ["fig1_design_and_sequence", "fig2_double_reversal_15models", "fig3_clash_and_ranking_trap"]:
+        for name in ["fig1_design_and_sequence", "fig2_double_reversal_15models", "fig3_clash_and_ranking_trap",
+                     "fig4_v130_2x2_25models"]:
             p = os.path.join(PKG, "figures", name + ".png")
             im = Image.open(p)
             dpi = im.info.get("dpi", (0, 0))
@@ -298,7 +315,7 @@ def main():
         and duf_sens.get("native_vs_paralog_separation_holds") is True
         and duf_sens.get("shuf_vs_paralog_median_flip", {}).get("flipped_vs_total_contacts") is True
         and duf_sens.get("models_excluding_any_sub2_pair") == {"native": 3, "shuf": 2, "paralog": 0}
-        and D.get("version") == "1.2.0"
+        and D.get("version") == "1.3.0"
         and "DOI pending" not in D.get("status", "")
         and D["provenance"].get("cef74056_1_annotation", {}).get("n_cds_exons") == 9
         and D["provenance"].get("cef74056_1_annotation", {}).get("total_cds_nt") == 1278
@@ -356,6 +373,102 @@ def main():
     if not json_ok:
         report["ok"] = False
 
+    # ---------- v1.3.0 supplement (25 models) consistency
+    S = D.get("v13_2x2_supplement", {})
+    qa13 = S.get("qa_anchors_v130", {})
+    m13 = S.get("models", [])
+    js13 = S.get("job_summaries", {})
+    exp_jobs13 = ["a0a_native_186003", "a0a_shuf_186001", "a0a_shuf_186003", "i1_native_186001", "i1_shuf_186001"]
+    by_job_iptm = {k: sorted(round(r["iptm"], 2) for r in m13 if r["condition"] == k) for k in exp_jobs13}
+    by_job_pae = {k: sorted(round(r["pair_pae_min_AB_summary"], 2) for r in m13 if r["condition"] == k) for k in exp_jobs13}
+    by_job_rank = {k: sorted(round(r["ranking_score"], 2) for r in m13 if r["condition"] == k) for k in exp_jobs13}
+    exp_iptm13 = {"a0a_native_186003": [0.18, 0.22, 0.24, 0.24, 0.32],
+                  "a0a_shuf_186001": [0.28, 0.40, 0.46, 0.48, 0.52],
+                  "a0a_shuf_186003": [0.31, 0.34, 0.46, 0.53, 0.59],
+                  "i1_native_186001": [0.30, 0.31, 0.40, 0.40, 0.44],
+                  "i1_shuf_186001": [0.33, 0.42, 0.47, 0.53, 0.58]}
+    exp_pae13 = {"a0a_native_186003": [11.26, 14.08, 14.15, 15.50, 19.24],
+                 "a0a_shuf_186001": [7.79, 8.35, 9.18, 10.44, 11.08],
+                 "a0a_shuf_186003": [7.00, 7.49, 9.12, 12.25, 12.69],
+                 "i1_native_186001": [6.66, 7.02, 7.72, 9.25, 10.76],
+                 "i1_shuf_186001": [4.28, 5.05, 5.10, 7.46, 12.00]}
+    exp_rank13 = {"a0a_native_186003": [0.50, 0.53, 0.55, 0.55, 0.61],
+                  "a0a_shuf_186001": [0.59, 0.66, 0.72, 0.74, 0.77],
+                  "a0a_shuf_186003": [0.60, 0.61, 0.72, 0.77, 0.83],
+                  "i1_native_186001": [0.46, 0.46, 0.55, 0.56, 0.58],
+                  "i1_shuf_186001": [0.48, 0.55, 0.60, 0.65, 0.68]}
+    med13 = {k: js13.get(k, {}).get("medians", {}) for k in exp_jobs13}
+    v13_ok = (
+        S.get("version") == "1.3.0" and qa13.get("n_jobs") == 5 and qa13.get("n_models") == 25
+        and len(m13) == 25 and len(js13) == 5
+        and S.get("design", {}).get("n_jobs") == 5 and S.get("design", {}).get("n_models") == 25
+        and S.get("design", {}).get("order") == exp_jobs13
+        and S.get("template_free", {}).get("all_useStructureTemplate_false") is True
+        and S.get("template_free", {}).get("n_template_dirs") == 0
+        and S.get("template_free", {}).get("ma_template_rows_total") == 0
+        and S.get("chain_verification", {}).get("n_models_verified") == 25
+        and S.get("chain_verification", {}).get("all_verified") is True
+        and len(S.get("input_checks", {})) == 5
+        and all(v.get("packaged_input_identical") and v.get("useStructureTemplate") is False
+                and v.get("protein_equals_expected") and v.get("rna_equals_expected")
+                and not v.get("template_dir_present") for v in S.get("input_checks", {}).values())
+        and all(m["has_clash"] == 0.0 and m["ma_template_rows"] == 0 and m["n_tokens"] in (440, 379) for m in m13)
+        and by_job_iptm == exp_iptm13 and by_job_pae == exp_pae13 and by_job_rank == exp_rank13
+        and [round(med13[k]["iptm"], 2) for k in exp_jobs13] == [0.24, 0.46, 0.46, 0.40, 0.47]
+        and [round(med13[k]["pae_min_A_to_B"], 1) for k in exp_jobs13] == [14.2, 9.2, 9.1, 7.7, 5.1]
+        and [round(med13[k]["ranking_score"], 2) for k in exp_jobs13] == [0.55, 0.72, 0.72, 0.55, 0.60]
+        and [round(qa13.get("pae_min_summary_medians_by_job", {}).get(k, 0), 2) for k in exp_jobs13] == [14.15, 9.18, 9.12, 7.72, 5.10]
+        and S["clash_analysis_v130"]["n_models_has_clash_0"] == 25
+        and S["clash_analysis_v130"]["n_models_min_dist_lt2"] == 23
+        and S["clash_analysis_v130"]["total_sub2_pairs"] == 154
+        and S["clash_analysis_v130"]["total_sub15_pairs"] == 49
+        and abs(S["clash_analysis_v130"]["global_min_dist"] - 0.30) < 1e-9
+        and S["clash_analysis_v130"]["by_job"]["i1_shuf_186001"]["sub2_pairs_total"] == 42
+        and S["ranking_score_v130"]["max_abs_residual"] <= 0.01
+        and S["ranking_score_v130"]["top_model"]["condition"] == "a0a_shuf_186003"
+        and S["ranking_score_v130"]["top_model"]["model"] == 0
+        and abs(S["ranking_score_v130"]["top_model"]["ranking_score"] - 0.83) < 1e-9
+        and len(S["cross_pair_5x5"]["comparisons"]) == 4
+        and [S["cross_pair_5x5"]["comparisons"][i]["n_shuf_gt_native"] for i in (0, 1, 2)] == [23, 24, 21]
+        and [S["cross_pair_5x5"]["comparisons"][i]["delta_median"] for i in (0, 1, 2)] == [0.23, 0.22, 0.07]
+        and S["cross_pair_5x5"]["comparisons"][3]["shuf_job"] is None
+        and abs(S["seed_186001_interaction_did"]["did"] - 0.16) < 1e-9
+        and S["seed_186001_interaction_did"]["leave_one_out"]["n_combinations"] == 625
+        and abs(S["seed_186001_interaction_did"]["leave_one_out"]["min"] - 0.05) < 1e-9
+        and abs(S["seed_186001_interaction_did"]["leave_one_out"]["max"] - 0.205) < 1e-9
+        and S["seed_186001_interaction_did"]["leave_one_out"]["n_positive"] == 625
+        and S["shuf_terminal_reverse_complement"]["shuf_has_terminal_3bp_wc_reverse_complement"] is True
+        and S["shuf_terminal_reverse_complement"]["native_has_terminal_3bp_wc_reverse_complement"] is False
+        and S["shuf_terminal_reverse_complement"]["n_with_terminal_3bp_wc_reverse_complement"] == 50400
+        and S["shuf_terminal_reverse_complement"]["n_single_nt_composition_permutations"] == 3153150
+        and abs(S["shuf_terminal_reverse_complement"]["percent"] - 1.6) < 1e-9
+        and S["shuf_rna_sequence_descriptors"]["same_single_nt_composition"] is True
+        and S["shuf_rna_sequence_descriptors"]["shuf_contains_motif"] is False
+        and S["shuf_rna_sequence_descriptors"]["longest_AU_only_run_shuf"] == 4
+        and S["shuf_rna_sequence_descriptors"]["longest_AU_only_run_native"] == 7
+        and "시험한 단백질 및 RNA 조건에서" in S.get("recommended_wording", {}).get("ko", "")
+        and "생물학적 특이 인식 자체를 기각하는 단계는 아니다" in S.get("recommended_wording", {}).get("ko", "")
+    )
+    report["checks"]["verification_json_v130"] = {
+        "n_jobs": qa13.get("n_jobs"), "n_models": len(m13),
+        "iptm_medians_by_job": qa13.get("iptm_medians_by_job"),
+        "pae_min_summary_medians_by_job": qa13.get("pae_min_summary_medians_by_job"),
+        "ranking_medians_by_job": qa13.get("ranking_medians_by_job"),
+        "clash": {k: S.get("clash_analysis_v130", {}).get(k) for k in
+                  ("n_models_has_clash_0", "n_models_min_dist_lt2", "total_sub2_pairs", "total_sub15_pairs", "global_min_dist")},
+        "cross_pair_5x5": [{"protein": c["protein"], "seed": c["seed"], "delta": c["delta_median"],
+                            "shuf_gt_native": c["n_shuf_gt_native"]}
+                           for c in S.get("cross_pair_5x5", {}).get("comparisons", [])],
+        "seed_186001_did": S.get("seed_186001_interaction_did", {}).get("did"),
+        "did_loo_range": [S.get("seed_186001_interaction_did", {}).get("leave_one_out", {}).get("min"),
+                          S.get("seed_186001_interaction_did", {}).get("leave_one_out", {}).get("max")],
+        "did_loo_positive": S.get("seed_186001_interaction_did", {}).get("leave_one_out", {}).get("n_positive"),
+        "shuf_terminal_rc_percent": S.get("shuf_terminal_reverse_complement", {}).get("percent"),
+        "ranking_max_abs_residual": S.get("ranking_score_v130", {}).get("max_abs_residual"),
+        "ok": bool(v13_ok)}
+    if not v13_ok:
+        report["ok"] = False
+
     # ---------- PDF
     import pymupdf
     pdf_path = os.path.join(PKG, "MANUSCRIPT_KO.pdf")
@@ -393,7 +506,11 @@ def main():
     forbidden_hits = {s: pdf_text.count(s) for s in FORBIDDEN}
     korean_ok = ("초록" in pdf_text and "논의" in pdf_text and "부록" in pdf_text)
     required_phrases = ["12/12", "paralog 우세 14", "shufRNA m3", "6,121,664", "1,278", "2026-12-29 09:00",
-                        "0.002", "paralog 3위", "paralog 2위", "31–59", "66–116", "감사 범위 한계", "DUF6590 한정"]
+                        "0.002", "paralog 3위", "paralog 2위", "31–59", "66–116", "감사 범위 한계", "DUF6590 한정",
+                        "v1.3.0", "보충 S1", "2×2", "25모델", "+0.160", "625", "+0.050", "+0.205",
+                        "23/25", "24/25", "21/25", "C1–G15", "A2–U14", "U3–A13", "50,400", "3,153,150",
+                        "1.60%", "0.30 Å", "154쌍", "시험한 단백질 및 RNA 조건에서",
+                        "생물학적 특이 인식 자체를 기각하는 단계는 아니다", "0.8·ipTM"]
     phrase_hits = {s: pdf_text.count(s) for s in required_phrases}
     phrases_ok = all(v > 0 for v in phrase_hits.values())
     # embedded figure images must be byte-identical to the CURRENT regenerated PNGs
@@ -404,12 +521,13 @@ def main():
             pix = pymupdf.Pixmap(doc, img[0])
             embedded.append((pix.width, pix.height, bytes(pix.samples)))
     fig_embed = {}
-    for name in ["fig1_design_and_sequence", "fig2_double_reversal_15models", "fig3_clash_and_ranking_trap"]:
+    for name in ["fig1_design_and_sequence", "fig2_double_reversal_15models", "fig3_clash_and_ranking_trap",
+                 "fig4_v130_2x2_25models"]:
         im = PILImage.open(os.path.join(PKG, "figures", name + ".png")).convert("RGB")
         target = im.tobytes()
         fig_embed[name] = any(w == im.width and h == im.height and b == target for w, h, b in embedded)
     embed_ok = all(fig_embed.values())
-    pdf_ok = (10 <= pages <= 18 and stamp_pages == pages and not margin_bad and not glyph_missing
+    pdf_ok = (16 <= pages <= 26 and stamp_pages == pages and not margin_bad and not glyph_missing
               and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text and korean_ok
               and phrases_ok and embed_ok)
     report["checks"]["pdf"] = {
@@ -432,6 +550,9 @@ def main():
             ("fig2_double_reversal_15models", ["higher interface prediction confidence for paralog input"]),
             ("fig3_clash_and_ranking_trap", ["local overlaps below the global clash threshold", "0.53 (9/10)",
                                              "paralog 3rd", "paralog 2nd", "0.002"]),
+            ("fig4_v130_2x2_25models", ["v1.3.0 supplement", "2×2 factorial", "25 models",
+                                        "shufRNA > native in both proteins", "longest AU-only run 4 nt vs 7 nt native",
+                                        "CAUUCUAAUCUCAUG", "local <2.0 Å overlaps present"]),
         ]:
             fd = pymupdf.open(os.path.join(PKG, "figures", name + ".pdf"))
             txt = "\n".join(pg.get_text() for pg in fd)
@@ -445,6 +566,18 @@ def main():
         figtext["error"] = repr(e)
     report["checks"]["figures_text"] = {"figures": figtext, "ok": bool(figtext_ok)}
     if not figtext_ok:
+        report["ok"] = False
+
+    # ---------- supplement text must contain no inferential statistic
+    md_txt = open(os.path.join(PKG, "MANUSCRIPT.md"), encoding="utf-8").read()
+    _supp_idx = md_txt.find("## Supplement S1 (v1.3.0)")
+    _supp_only = md_txt[_supp_idx:] if _supp_idx >= 0 else ""
+    _bad_supp_terms = ["p-value", "p =", "1/252", "permutation p", "p <", "p >", "confidence interval ("]
+    supp_infer = {s: _supp_only.count(s) for s in _bad_supp_terms}
+    supp_text_ok = _supp_idx >= 0 and all(v == 0 for v in supp_infer.values())
+    report["checks"]["supplement_no_inferential"] = {"section_found": _supp_idx >= 0,
+                                                     "hits": supp_infer, "ok": bool(supp_text_ok)}
+    if not supp_text_ok:
         report["ok"] = False
 
     # ---------- text files: stamp, forbidden, secrets
