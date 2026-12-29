@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:30 KST
+# 업데이트: 2026-12-29 21:47 KST
 """07_verify_package.py — verify the #186 local preprint package (v1.4.0).
 
 Checks (no network, read-only except optional --out report / --write-manifest):
@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-29 21:30 KST"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-29 21:47 KST"
 STAMP = f"업데이트: {UPDATE_TS}"
 
 # built from code points/concatenation so that the literal strings never occur in this package

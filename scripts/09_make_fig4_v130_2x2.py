@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:30 KST
+# 업데이트: 2026-12-29 21:47 KST
 """09_make_fig4_v130_2x2.py — Figure 4 for the #186 v1.3.0 supplement (AF3 2x2 factorial, 25 models).
 
 Five AF3 jobs x 5 models = 25 models (template-free; all has_clash = 0.0):

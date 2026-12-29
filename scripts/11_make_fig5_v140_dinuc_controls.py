@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:30 KST
+# 업데이트: 2026-12-29 21:47 KST
 """11_make_fig5_v140_dinuc_controls.py — Figure 5 for the #186 v1.4.0 supplement.
 
 Dinucleotide-matched S2/S3 control RNAs and the I1RW29 x shufRNA seed-186003 replicate
@@ -194,8 +194,8 @@ fig.suptitle("Figure 5 — #186 v1.4.0 supplement: dinucleotide-matched S2/S3 co
              "seed-186003 replicate (AF3 5 jobs × 5 models = 25 models, template-free; all has_clash = 0.0)",
              x=0.065, y=0.975, ha="left", fontsize=10.2, fontweight="bold", color="#1B2A41", linespacing=1.18)
 fig.text(0.065, 0.915,
-         "v1.4.0 local supplement (local-only commit, NOT pushed; GitHub main v1.3.0; Release v1.0.0 and DOI unchanged) · "
-         "Updated: 2026-12-29 21:30 KST · data: results/summary_metrics.json → v14_dinuc_controls_supplement\n"
+         "v1.4.0 supplement (GitHub main commit 0e701e5; Release v1.0.0 and DOI unchanged) · "
+         "Updated: 2026-12-29 21:47 KST · data: results/summary_metrics.json → v14_dinuc_controls_supplement\n"
          "(+ v1.2.0 core, v13_2x2_supplement) · descriptive only — no inferential statistics",
          ha="left", fontsize=6.4, color="#54657A", linespacing=1.2)
 

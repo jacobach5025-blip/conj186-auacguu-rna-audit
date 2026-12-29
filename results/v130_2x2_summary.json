@@ -3,7 +3,7 @@
  "date": "2026-12-29",
  "update": "2026-12-29 13:30 KST",
  "title": "v1.3.0 supplement — AF3 2x2 factorial follow-up (2 proteins x 2 RNAs; 5 jobs x 5 models = 25 models; template-free)",
- "status": "v1.3.0 local supplement — local-only commit, NOT pushed; GitHub main remains v1.1.0; published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265); no v1.3.0 Release or Zenodo record. The v1.2.0 core 15-model numbers are unchanged.",
+ "status": "v1.3.0 supplement — GitHub main v1.4.0 (v1.3.0 commit e99a281; v1.4.0 commit 0e701e5); published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265); no v1.3.0 Release or Zenodo record. The v1.2.0 core 15-model numbers are unchanged.",
  "design": {
   "factorial": "2 proteins (A0A0E0RS31 425 aa, I1RW29 364 aa) x 2 RNAs (native AUAUAUACGUUCCUC, composition-matched shufRNA CAUUCUAAUCUCAUG)",
   "n_jobs": 5,
@@ -11207,7 +11207,7 @@
   "15-nt RNA (4-nt flanks); the original motif is 7 nt (AU|ACGUU); longer RNA / structured context may change the outcome.",
   "has_clash = 0.0 is a global-threshold flag: local protein-RNA heavy-atom overlaps < 2.0 A occur in the new models (23/25 models; 154 pairs; 49 < 1.5 A; min 0.30 A) and are reported in clash_analysis_v130.",
   "AF3 interface prediction confidence is not binding or affinity; no wet-lab data; not peer reviewed; the 1-nt variant (C8->G8) and a protein-only apo baseline were NOT executed/run.",
-  "v1.3.0 is a local-only commit (NOT pushed; GitHub main remains v1.1.0; Release v1.0.0 and existing DOI unchanged)."
+  "v1.3.0 is on GitHub main as commit e99a281 (Release v1.0.0 and existing DOI unchanged)."
  ],
  "qa_anchors_v130": {
   "n_jobs": 5,

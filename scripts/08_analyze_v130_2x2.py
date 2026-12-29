@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:30 KST
+# 업데이트: 2026-12-29 21:47 KST
 """08_analyze_v130_2x2.py — v1.3.0 supplement for #186: AF3 2x2 factorial follow-up.
 
 Analyzes the five AlphaFold Server v3 jobs run on 2026-12-29 (5 jobs x 5 models = 25 models;
@@ -54,7 +54,7 @@ PKG = os.path.dirname(HERE)
 RESULTS = os.path.join(PKG, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-29 21:30 KST")
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-29 21:47 KST")
 VERSION = "1.3.0"
 DATE = "2026-12-29"
 
@@ -695,7 +695,7 @@ def main():
     supp = dict(
         version=VERSION, date=DATE, update=UPDATE_TS,
         title="v1.3.0 supplement — AF3 2x2 factorial follow-up (2 proteins x 2 RNAs; 5 jobs x 5 models = 25 models; template-free)",
-        status="v1.3.0 local supplement — local-only commit, NOT pushed; GitHub main remains v1.1.0; "
+        status="v1.3.0 supplement — GitHub main v1.4.0 (v1.3.0 commit e99a281; v1.4.0 commit 0e701e5); "
                "published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI "
                "10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265); no v1.3.0 Release or Zenodo record. "
                "The v1.2.0 core 15-model numbers are unchanged.",
@@ -798,7 +798,7 @@ def main():
             "15-nt RNA (4-nt flanks); the original motif is 7 nt (AU|ACGUU); longer RNA / structured context may change the outcome.",
             "has_clash = 0.0 is a global-threshold flag: local protein-RNA heavy-atom overlaps < 2.0 A occur in the new models (23/25 models; 154 pairs; 49 < 1.5 A; min 0.30 A) and are reported in clash_analysis_v130.",
             "AF3 interface prediction confidence is not binding or affinity; no wet-lab data; not peer reviewed; the 1-nt variant (C8->G8) and a protein-only apo baseline were NOT executed/run.",
-            "v1.3.0 is a local-only commit (NOT pushed; GitHub main remains v1.1.0; Release v1.0.0 and existing DOI unchanged)."],
+            "v1.3.0 is on GitHub main as commit e99a281 (Release v1.0.0 and existing DOI unchanged)."],
         qa_anchors_v130=dict(
             n_jobs=5, n_models=25, cells=CELL_ORDER,
             ma_template_rows_total=int(sum(ma_rows.values())), n_template_dirs=len(template_dirs),

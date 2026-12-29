@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:30 KST
+# 업데이트: 2026-12-29 21:47 KST
 """06_build_ko_pdf.py — Claude Conjecture #186 (A0A0E0RS31 DUF6590 x AU|ACGUU RNA) 국문 PDF 빌더.
 
 ReportLab으로 publish/conj186-auacguu-rna-audit/MANUSCRIPT_KO.pdf를 만든다.
@@ -25,7 +25,7 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 CondPageBreak, Table, TableStyle, Image, KeepTogether, Flowable,
                                 NextPageTemplate)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-29 21:30 KST"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-29 21:47 KST"
 VERSION = "v1.4.0"
 DATADATE = "2026-12-29"
 
@@ -408,7 +408,7 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, H - 70, "RESEARCH PAPER · PREPRINT", charSpace=2.0)
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR", 6.5)
-    c.drawRightString(W - LM, H - 70, f"기준일 {DATADATE} (KST) · {VERSION} · 로컬 보충(push 없음) · GitHub main v1.3.0 · Release v1.0.0·DOI 유지")
+    c.drawRightString(W - LM, H - 70, f"기준일 {DATADATE} (KST) · {VERSION} · GitHub main 반영 0e701e5 · Release v1.0.0·DOI 유지")
     c.setStrokeColor(RULE)
     c.setLineWidth(0.7)
     c.line(LM + 4, H - 84, W - LM, H - 84)
@@ -546,11 +546,11 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, 106, "문서 성격 · 자원 유형")
     c.setFillColor(NAVY)
     c.setFont("NotoSansKR-Medium", 6.5)
-    c.drawString(LM + 4, 89, "프리프린트(Preprint) — 컴퓨테이션 · 동료심사 전 · 습식 없음 · v1.4.0 로컬 보충(push 없음; GitHub main v1.3.0; Release v1.0.0·DOI 유지) · Gilboda (@gilboda1), Ph.D.")
+    c.drawString(LM + 4, 89, "프리프린트(Preprint) — 컴퓨테이션 · 동료심사 전 · 습식 없음 · v1.4.0 GitHub main 공개(0e701e5; Release v1.0.0·DOI 유지) · Gilboda (@gilboda1), Ph.D.")
     c.setFillColor(GOLD_DARK)
     c.setFont("NotoSansKR-Bold", 5.9)
     c.drawString(LM + 4, 72,
-                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색 인덱스)  ·  로컬 보충(push 없음; GitHub main v1.3.0; Release v1.0.0·DOI 유지)")
+                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색 인덱스)  ·  GitHub main 반영 0e701e5 (Release v1.0.0·DOI 유지)")
     c.setStrokeColor(RULE_LIGHT)
     c.line(LM + 4, 56, W - LM, 56)
     c.setFillColor(LIGHT)
@@ -576,7 +576,7 @@ def _header_footer(c, doc):
     c.setFillColor(LIGHT)
     c.setFont("NotoSansKR", 5.9)
     c.drawString(LM, 33,
-                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  로컬 보충(push 없음) · GitHub main v1.3.0 · Release v1.0.0 (기존 DOI 유지)  ·  AF3 Terms 적용  ·  의료 조언 아님")
+                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  GitHub main 반영 0e701e5 · Release v1.0.0 (기존 DOI 유지)  ·  AF3 Terms 적용  ·  의료 조언 아님")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR-Bold", 7.7)
     c.drawRightString(W - RM, 32.5, f"{doc.page:02d}")
@@ -718,8 +718,8 @@ def build_story():
         ["항목", "값"],
         ["제목", "Claude Conjecture #186 독립 컴퓨테이션 감사 — DUF6590(A0A0E0RS31) × AU|ACGUU RNA의 AF3 3조건 15모델: native · 조성 동일 셔플 RNA · 모티프 부재 paralog I1RW29 교환 (template-free) · v1.3.0 보충: AF3 2×2 요인설계 5작업 × 5모델 = 25모델 · v1.4.0 보충: 이염기 보존 S2/S3 대조 + I1RW29 shuf 186003 5작업 × 5모델 = 25모델"],
         ["저자 · ORCID", "Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561"],
-        ["버전 · 자원 유형", f"{VERSION} (v1.4.0 로컬 보충, push 없음 — GitHub main v1.3.0 (e99a281) 유지; 공개 기록 v1.0.0) · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <code>publish/conj186-auacguu-rna-audit/</code>"],
-        ["상태 · DOI", "v1.4.0 로컬 보충(2026-12-29 KST; <b>로컬 커밋만, push 없음 — GitHub main은 v1.3.0 (e99a281) 유지; Release v1.0.0·기존 DOI 무변경, v1.4.0 Release·Zenodo 없음</b>) — v1.2.0 코어 15모델·v1.3.0 25모델 수치 무변경. v1.3.0은 이후 GitHub main에 fast-forward 반영됨(2026-12-29 13:15 KST; e99a281). v1.2.0 로컬 수학·통계 교정(2026-12-28 KST; 로컬 커밋만, push 없음). 공개 기록 v1.0.0: GitHub Release v1.0.0(id 500668240) · Zenodo record 25713266(Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (Concept 10.5281/zenodo.25705161; 참조 [2])"],
+        ["버전 · 자원 유형", f"{VERSION} (v1.4.0 GitHub main 공개(0e701e5); 공개 기록 v1.0.0) · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <code>publish/conj186-auacguu-rna-audit/</code>"],
+        ["상태 · DOI", "v1.4.0 보충(2026-12-29 KST; <b>GitHub main 반영 0e701e5; Release v1.0.0·기존 DOI 무변경, v1.4.0 Release·Zenodo 없음</b>) — v1.2.0 코어 15모델·v1.3.0 25모델 수치 무변경. v1.3.0은 이후 GitHub main에 fast-forward 반영됨(2026-12-29 13:15 KST; e99a281). v1.2.0 수학·통계 교정(2026-12-28 KST; GitHub main 반영 2011dc47). 공개 기록 v1.0.0: GitHub Release v1.0.0(id 500668240) · Zenodo record 25713266(Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (Concept 10.5281/zenodo.25705161; 참조 [2])"],
         ["<b>업데이트</b>", f"<b>업데이트: {UPDATE_TS}</b>"],
         ["데이터 기준일", "2026-12-29 (KST): Phase 1 서열·기록 스냅샷 + v1.2.0 AF3 3작업(2026-12-28) + v1.3.0 AF3 5작업(2026-12-29 낮) + v1.4.0 AF3 5작업(2026-12-29 저녁)"],
         ["v1.4.0 보충 (S2/S3·I1 shuf3)", f"2026-12-29 저녁 AF3 5작업 × 5모델 = <b>25모델</b>, 전부 <code>useStructureTemplate: false</code>·<code>has_clash = 0.0</code> 25/25: 이염기 보존 대조 S2 <code>AUAUAUCGUUACCUC</code>·S3 <code>AUAUUAUCGUACCUC</code>(× A0A0E0RS31·I1RW29, seed 186001) + I1RW29×shufRNA seed 186003. 중앙값 ipTM: A·S2 0.43 · A·S3 0.55 · I·S2 0.54 · I·S3 0.44 · I·Sh3 0.42. A0A0E0RS31 ΔipTM +0.200(S2)·+0.320(S3); <b>정정 ①</b> I1RW29 native 186003 0.430 vs shufRNA 186003 0.420 = ΔipTM <b>−0.010</b>(평균 +0.004; −0.040~+0.030) — 부분 재현. 공통 편향: UCGU·UACC 생성, CGU 보존(12/12), S3 내부 3-bp(U2–A11·A3–U10·U4–G9). ViennaRNA 2.8.0 자유 RNA: MFE 0.00·비결합 99.01/98.14/96.61/97.30%·줄기 0.6455%/1.2189%. 국소 &lt;2.0 Å 중첩 22/25·137쌍(41쌍 &lt;1.5 Å, 최소 0.46 Å). 입력 <code>inputs/v140/</code>, 데이터 <code>results/v140_*</code>, 그림 5, 보충 S2·부록 E."],
@@ -742,19 +742,19 @@ def build_story():
     verhist = [
         ["버전", "작성일 · 업데이트", "내용"],
         ["<b>v1.4.0</b>", f"2026-12-29 저녁<br/><b>업데이트: {UPDATE_TS}</b>",
-         "<b>로컬 보충(로컬 커밋만, push 없음 — GitHub main은 v1.3.0(e99a281) 유지; Release v1.0.0·기존 DOI 무변경; v1.4.0 Release·Zenodo 없음).</b> "
+         "<b>GitHub main 반영(0e701e5; Release v1.0.0·기존 DOI 무변경; v1.4.0 Release·Zenodo 없음).</b> "
          "저녁 AF3 5작업 × 5모델 = <b>25모델</b>(전부 template-free·has_clash 0.0): 이염기 보존 대조 RNA S2 <code>AUAUAUCGUUACCUC</code>·S3 <code>AUAUUAUCGUACCUC</code> × A0A0E0RS31·I1RW29(seed 186001) + I1RW29×shufRNA seed 186003. "
          "A0A0E0RS31: 모든 대조 우세(shuf 186001 +0.230·186003 +0.220·S2 +0.200·S3 +0.320; S3 25/25, 삭제 민감도 +0.305~+0.360). "
          "I1RW29: shuf 186001 +0.070(21/25)이나 seed 186003 ΔipTM −0.010(native 0.430 vs shufRNA 0.420; 평균 +0.004; −0.040~+0.030) — 부분 재현(정정 ①). "
          "DiD +0.160/+0.230/+0.060/+0.280. S2/S3는 UCGU·UACC 생성·CGU 보존(12/12)·S3 내부 3-bp(U2–A11·A3–U10·U4–G9) 한계 명시; ViennaRNA 2.8.0 자유 RNA MFE 0.00·비결합 96.61–99.01%·줄기 ≤1.22%; 국소 <2.0 Å 중첩 22/25·137쌍; 독립 95모델 감사 판정 반영(GO). "
          "v1.2.0·v1.3.0 수치 무변경; 보충 S2·부록 E·그림 5 추가."],
         ["<b>v1.3.0</b>", f"2026-12-29<br/><b>업데이트: {UPDATE_TS}</b>",
-         "<b>로컬 보충(로컬 커밋만, push 없음 — 이후 GitHub main에 fast-forward 반영(e99a281); Release v1.0.0·기존 DOI 무변경; v1.3.0 Release·Zenodo 없음).</b> "
+         "<b>GitHub main에 fast-forward 반영(e99a281; Release v1.0.0·기존 DOI 무변경; v1.3.0 Release·Zenodo 없음).</b> "
          "AF3 2×2 요인설계 5작업 × 5모델 = <b>25모델</b>(2026-12-29, 전부 template-free·has_clash 0.0): A0A0E0RS31×native 186003 / A0A0E0RS31×shufRNA 186001·186003 / I1RW29×native 186001 / I1RW29×shufRNA 186001 — 4번째 칸 완성. "
          "shufRNA가 두 단백질 모두에서 native보다 높은 계면 예측 신뢰도(중앙값 ipTM A0A 0.46 vs 0.24; I1 0.47 vs 0.40; min PAE 9.15 vs 14.2 Å / 5.1 vs 7.7 Å), 5×5 교차쌍 23/25·24/25·21/25, seed 186001 DiD +0.160(625조합 +0.050~+0.205, 625/625 양성) — AUACGUU 선택적 인식 지지 안 함, 생물학적 특이 인식 자체를 기각하는 단계 아님. "
          "단일 shufRNA 한계(말단 3-bp WC 역상보 C1–G15·A2–U14·U3–A13; 50,400/3,153,150 = 1.60%, 사후 빈도), 국소 <2.0 Å 중첩 23/25·154쌍(49쌍 <1.5 Å, 최소 0.30 Å), ranking_score에 0.8·ipTM 포함 한계 명시; 추론적 p-값 없음. v1.2.0 코어 15모델 수치 무변경; 그림 4·부록 D 추가."],
         ["<b>v1.2.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
-         "<b>로컬 수학·통계 교정(로컬 커밋만, push 없음 — GitHub main은 v1.1.0 유지; Release v1.0.0·기존 DOI 무변경; v1.2.0 Release·Zenodo 없음).</b> "
+         "<b>수학·통계 교정(GitHub main 반영 2011dc47; Release v1.0.0·기존 DOI 무변경; v1.2.0 Release·Zenodo 없음).</b> "
          "fig2·fig3를 중립적 계면 예측 신뢰도·전역 충돌 임계치 용어로 재생성하고 <code>MANUSCRIPT_KO.pdf</code>를 새 그림으로 재빌드; "
          "원 난제의 한계와 감사가 시험할 수 있는 범위 분리; 17/29 방향성 분해(paralog 14·native 2[DUF pLDDT, &lt;2.0 Å 겹침 수]·무방향 1)와 12/12 부분집합 강조; "
          "<code>fraction_disordered</code> 0.53 9모델·0.54 1모델(shufRNA m3) 정정; ranking top/median/mean 병기(paralog 3위/2위/동률); "
@@ -1116,7 +1116,7 @@ def build_story():
         "4. <b>원문 RNA-seq 통계 미재계산</b> — junction 수(1,181/406/278/246), 5′-end 농축(87/204), ortholog 보존(248 vs 52.8), genus 수(31/54)는 배경 인용만 했다.<br/>"
         "5. <b>선행 감사 검색은 범위 한정</b> — 5차 스카우팅 인덱스만; GitHub code search 미인증 401(미확인); 우선권 주장 아님.<br/>"
         "6. <b>paralog 정의</b> — I1RW29는 같은 게놈의 두 번째 DUF6590/PF20233 복사본이지만 먼 친척(전장 identity 16.2%; 최고 국소 블록 55 aa 23.6%)이며 gene-swap 대조이지 가까운 상동체가 아니다.<br/>"
-        "7. <b>AF3는 친화도·촉매를 측정하지 않는다</b> — 음성 구조 판독이 난제를 반증하지 않고, 양성 판독도 결합을 증명하지 않는다; AF3 신뢰도 지표는 계면 예측 신뢰도일 뿐 측정된 결합·친화도가 아니다. 습식 실험 없음, 동료심사 전, v1.2.0 로컬 교정(로컬 커밋만, push 없음 — GitHub main v1.1.0 유지; Release v1.0.0·기존 DOI 유지).<br/>"
+        "7. <b>AF3는 친화도·촉매를 측정하지 않는다</b> — 음성 구조 판독이 난제를 반증하지 않고, 양성 판독도 결합을 증명하지 않는다; AF3 신뢰도 지표는 계면 예측 신뢰도일 뿐 측정된 결합·친화도가 아니다. 습식 실험 없음, 동료심사 전, v1.2.0 교정(GitHub main 반영 2011dc47; Release v1.0.0·기존 DOI 유지).<br/>"
         "8. <b>구조 예측만</b> — MazF-like 활성부위 기하·RNA 절단은 시험하지 않았다; ‘MazF-like fold’ 진술은 원문의 예측이다.", "body"))
 
     # ================= Ⅵ. 재현 =================
@@ -1321,7 +1321,7 @@ def build_story():
         "(ii) v1.2.0의 'paralog 우세(native RNA)' 방향은 seed를 넘어 재현되지만(I1RW29 0.43/0.40 vs A0A0E0RS31 0.23/0.24), 셔플 세포에서는 ipTM 차이가 거의 사라진다(0.47 vs 0.46; PAE 최소는 여전히 I1이 낮음 5.1 vs 9.15 Å) — RNA 의존적 상호작용(기술적). "
         "(iii) 이는 <b>생물학적 특이 인식 자체를 기각하는 단계가 아니며</b>, 결합·친화도 측정도 아니다. "
         "(iv) 한계: 작업당 seed 1개(5 확산 표본 = 의사반복), 2×2 seed 배분 불균형, 단일 shufRNA(말단 3-bp WC 역상보 1.60%), 15-nt RNA, "
-        "국소 &lt;2.0 Å 중첩 23/25·154쌍, ranking_score에 0.8·ipTM 포함, 1ntmut·apo 미실행, 추론적 p-값 없음, 로컬 커밋만(push 없음; GitHub main v1.1.0·Release v1.0.0·DOI 유지).", "body"))
+        "국소 &lt;2.0 Å 중첩 23/25·154쌍, ranking_score에 0.8·ipTM 포함, 1ntmut·apo 미실행, 추론적 p-값 없음, GitHub main 반영 2011dc47 (Release v1.0.0·DOI 유지).", "body"))
 
     st.extend(h2("S1.9 그림 4"))
     st.append(figure_block(4, "fig4_v130_2x2_25models.png",
@@ -1498,7 +1498,7 @@ def build_story():
         "(v) <b>독립 감사 판정(ChatGPT 95모델 감사, 2026-12-29 20:33 KST):</b> #186 S2/S3 대조 설계 통과(잔여 편향 존재) · A0A0E0RS31 역전 견고한 기술적 결과 · "
         "I1RW29 역전 부분 재현 · #186 v1.4.0 보충 <b>GO</b>. "
         "(vi) 작업당 seed 1개(5 확산 표본 = 의사반복; AF3 m0–m4는 순위 모델) — 모든 교차쌍·삭제 민감도·DiD는 기술 통계이며 추론적 p-값·유의검정은 없다. "
-        "(vii) 상태: v1.4.0 로컬 보충(로컬 커밋만, push 없음 — GitHub main은 v1.3.0(e99a281) 유지; Release v1.0.0·기존 DOI 유지; v1.4.0 Release·Zenodo 없음). "
+        "(vii) 상태: v1.4.0 GitHub main 공개(0e701e5; Release v1.0.0·기존 DOI 유지; v1.4.0 Release·Zenodo 없음). "
         "v1.2.0 코어 15모델·v1.3.0 25모델 수치는 무변경.", "body"))
 
     st.extend(h2("S2.9 그림 5"))
@@ -1523,7 +1523,7 @@ def build_story():
     st.append(Spacer(1, 8))
     st.append(Rule(CONTENT_W, 0.8, RULE, 2, 4, "left"))
     st.append(P(
-        f"<i>업데이트: {UPDATE_TS} · {VERSION} (v1.4.0 로컬 보충, push 없음 — GitHub main v1.3.0 유지 · Release v1.0.0 · 기존 DOI 유지) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
+        f"<i>업데이트: {UPDATE_TS} · {VERSION} (v1.4.0 GitHub main 공개 0e701e5 · Release v1.0.0 · 기존 DOI 유지) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
         "v1.2.0 AF3 지표는 <code>scripts/01_analyze_15models.py</code>, v1.3.0 보충 25모델 지표는 <code>scripts/08_analyze_v130_2x2.py</code>, "
         "v1.4.0 보충 25모델 지표는 <code>scripts/10_analyze_v140_controls.py</code>가 <code>results/summary_metrics.json</code>으로 재계산.</i>", "note"))
     return st

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:30 KST
+# 업데이트: 2026-12-29 21:47 KST
 """01_analyze_15models.py — Claude Conjecture #186 (A0A0E0RS31 DUF6590 x AU|ACGUU RNA)
 
 Independently recomputes every AF3 metric for the three completed AlphaFold Server v3 jobs
@@ -45,7 +45,7 @@ PKG = os.path.dirname(HERE)
 RESULTS = os.path.join(PKG, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-29 21:30 KST")
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-29 21:47 KST")
 VERSION = "1.3.0"
 DATE = "2026-12-29"
 
@@ -928,7 +928,7 @@ def main():
         title="Claude Conjecture #186 independent computational audit — A0A0E0RS31 (DUF6590) x AU|ACGUU 7-nt RNA, AF3 3 conditions x 5 models = 15 models (v1.2.0 core) + v1.3.0 2x2 factorial supplement (5 jobs x 5 models = 25 models), all template-free",
         author="Gilboda (@gilboda1), Ph.D.", orcid="0009-0007-7658-6561",
         version=VERSION, date=DATE, update=UPDATE_TS,
-        status="v1.3.0 local supplement — local-only commit, not pushed; GitHub main remains v1.1.0; published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265); neither v1.2.0 nor v1.3.0 has a GitHub Release or Zenodo record; the v1.2.0 core 15-model numbers are unchanged and the v1.3.0 supplement adds the 2026-12-29 AF3 2x2 factorial 25-model results (see v13_2x2_supplement)",
+        status="v1.3.0 supplement — GitHub main v1.4.0 (v1.3.0 commit e99a281; v1.4.0 commit 0e701e5); published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265); neither v1.2.0 nor v1.3.0 has a GitHub Release or Zenodo record; the v1.2.0 core 15-model numbers are unchanged and the v1.3.0 supplement adds the 2026-12-29 AF3 2x2 factorial 25-model results (see v13_2x2_supplement)",
         conjecture=dict(
             id=186, version=1, released_at="2026-12-17T16:20:51Z", status="conjecture/Open",
             title="Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments",

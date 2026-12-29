@@ -1,6 +1,6 @@
 # #186 — Prior-work scope note (scoped public-index check, 2026-12-28)
 
-**업데이트: 2026-12-29 21:30 KST** · Version 1.2.0 (local revision; not pushed — GitHub main v1.3.0 (e99a281); published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-29 21:47 KST** · Version 1.2.0 (GitHub main 2011dc47; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
 
 This note records the **scope and timestamp** of the prior-independent-audit check for Claude Conjecture #186, so that
 the manuscript's "0 teams (scoped)" statement is read with its limits.

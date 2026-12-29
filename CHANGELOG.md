@@ -1,13 +1,13 @@
 # CHANGELOG — #186 independent computational audit (`conj186-auacguu-rna-audit`)
 
-**업데이트: 2026-12-29 21:30 KST** · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-29 21:47 KST** · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
 
-All versions after v1.0.0 were **local-only commits** when built; v1.2.0 and v1.3.0 were later
-fast-forwarded to GitHub main (v1.3.0 = e99a281). v1.4.0 is local-only (NOT pushed; GitHub main remains
-v1.3.0) and the published record (Release v1.0.0, Zenodo record 25713266, Version DOI
-10.5281/zenodo.25713266, Concept DOI 10.5281/zenodo.25713265) is unchanged.
+All versions after v1.0.0 were built locally and then fast-forwarded to GitHub main: v1.2.0 (2011dc47),
+v1.3.0 (e99a281) and v1.4.0 (0e701e5). GitHub main is v1.4.0; the published record (Release v1.0.0,
+Zenodo record 25713266, Version DOI 10.5281/zenodo.25713266, Concept DOI 10.5281/zenodo.25713265) is
+unchanged.
 
-## v1.4.0 — local supplement (2026-12-29 21:30 KST) — dinucleotide-matched S2/S3 control RNAs and the I1RW29 × shufRNA seed-186003 replicate, 5 jobs × 5 models = 25 models
+## v1.4.0 — supplement (2026-12-29 21:47 KST) — dinucleotide-matched S2/S3 control RNAs and the I1RW29 × shufRNA seed-186003 replicate, 5 jobs × 5 models = 25 models
 
 - Reflects the 95-model independent statistical audit (ChatGPT, 2026-12-29 20:33 KST): correction ①
   (I1RW29 native seed 186003 = 0.430) and the dinucleotide-matched control RNAs S2 `AUAUAUCGUUACCUC`
@@ -42,7 +42,7 @@ v1.3.0) and the published record (Release v1.0.0, Zenodo record 25713266, Versio
   `LICENSE-DATA`, `docs/v140_controls_supplement_2026-12-29.md`, `inputs/`, `scripts/README.md`,
   `scripts/07_verify_package.py`, `results/sha256_manifest.txt`. v1.2.0 core and v1.3.0 numbers unchanged.
 
-## v1.3.0 — local supplement (2026-12-29 13:30 KST) — AF3 2×2 factorial follow-up, 5 jobs × 5 models = 25 models
+## v1.3.0 — supplement (2026-12-29 13:30 KST) — AF3 2×2 factorial follow-up, 5 jobs × 5 models = 25 models
 
 - Added the 2026-12-29 AF3 2×2 factorial follow-up (2 proteins × 2 RNAs; 5 jobs × 5 models = 25 models,
   all template-free, `has_clash = 0.0` in 25/25): `a0a_native_186003`, `a0a_shuf_186001`, `a0a_shuf_186003`,
@@ -69,7 +69,7 @@ v1.3.0) and the published record (Release v1.0.0, Zenodo record 25713266, Versio
   `LICENSE-DATA`, `docs/v130_2x2_supplement_2026-12-29.md`, `inputs/`, `scripts/README.md`,
   `scripts/07_verify_package.py`, `results/sha256_manifest.txt`. v1.2.0 core 15-model numbers unchanged.
 
-## v1.2.0 — local mathematical/statistical correction (2026-12-28 22:45 KST)
+## v1.2.0 — mathematical/statistical correction (2026-12-28 22:45 KST)
 
 - fig2/fig3 regenerated with neutral interface-prediction-confidence and global-clash-threshold wording;
   `MANUSCRIPT_KO.pdf` rebuilt (14 pages).

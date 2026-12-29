@@ -1,7 +1,7 @@
 {
  "conjecture": "186",
  "version": "1.4.0",
- "updated": "2026-12-29 21:30 KST",
+ "updated": "2026-12-29 21:47 KST",
  "description": "v1.4.0 supplement — dinucleotide-matched S2/S3 control RNAs and the I1RW29 x shufRNA seed-186003 replicate (5 jobs x 5 models = 25 models; all template-free; has_clash = 0.0 in 25/25)",
  "raw_af3_root": "tmp/af3_today_pm (not redistributed; AlphaFold Server Output Terms of Use)",
  "results_files": [

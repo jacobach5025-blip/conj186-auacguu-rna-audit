@@ -1,6 +1,6 @@
 # #186 A0A0E0RS31 DUF6590 × AU|ACGUU RNA — AlphaFold Server v3 입력 4종 (실행 3종 · 미실행 1종)
 
-> **업데이트: 2026-12-29 21:30 KST**
+> **업데이트: 2026-12-29 21:47 KST**
 > 작성: Gilboda (@gilboda1), Ph.D. · 로컬 preprint 패키지(`publish/conj186-auacguu-rna-audit/`) · **실행 3종(각 5모델, 15모델) · 미실행 1종(NOT EXECUTED)**
 
 ## 무엇이 들어 있나
@@ -44,7 +44,7 @@
 
 ## v1.3.0 보충 입력 5종 (`inputs/v130/` — 2026-12-29 실행, 5작업 × 5모델 = 25모델)
 
-**업데이트: 2026-12-29 21:30 KST** · v1.3.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+**업데이트: 2026-12-29 21:47 KST** · v1.3.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
 
 | # | 파일 (`inputs/v130/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_today/`) |
 | :-: | --- | ---: | --- | --- | --- | --- |
@@ -64,7 +64,7 @@
 
 ## v1.4.0 보충 입력 5종 (`inputs/v140/` — 2026-12-29 저녁 실행, 5작업 × 5모델 = 25모델)
 
-**업데이트: 2026-12-29 21:30 KST** · v1.4.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+**업데이트: 2026-12-29 21:47 KST** · v1.4.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
 
 | 키 | 파일 (`inputs/v140/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_today_pm/`) |
 | :-: | --- | ---: | --- | --- | --- | --- |

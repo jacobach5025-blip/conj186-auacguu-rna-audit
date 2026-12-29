@@ -1,6 +1,6 @@
 # #186 — v1.4.0 supplement note: dinucleotide-matched S2/S3 control RNAs and the I1RW29 × shufRNA seed-186003 replicate (2026-12-29 evening)
 
-**업데이트: 2026-12-29 21:30 KST** · Version 1.4.0 (local supplement; not pushed — GitHub main v1.3.0 (e99a281); published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-29 21:47 KST** · Version 1.4.0 (GitHub main 0e701e5; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
 
 This note records the five AlphaFold Server v3 (AF3) jobs executed on the evening of 2026-12-29
 (KST) that form the v1.4.0 supplement to the #186 audit. It complements (does not replace) the
@@ -115,5 +115,4 @@ pass with residual bias (통과, 잔여 편향 존재); A0A0E0RS31 reversal — 
 
 No inferential p-values are used (5 models per job are 5 diffusion samples from one seed =
 pseudo-replicates; AF3 m0–m4 are ranked models). AF3 interface prediction confidence is not binding or
-affinity; no wet-lab data; not peer reviewed; v1.4.0 is a local-only supplement (not pushed; GitHub main
-v1.3.0 (e99a281); Release v1.0.0 and existing DOI unchanged).
+affinity; no wet-lab data; not peer reviewed; v1.4.0 is published on GitHub main (commit 0e701e5; Release v1.0.0 and existing DOI unchanged).
