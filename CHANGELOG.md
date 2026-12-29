@@ -1,10 +1,46 @@
 # CHANGELOG — #186 independent computational audit (`conj186-auacguu-rna-audit`)
 
-**업데이트: 2026-12-29 13:30 KST** · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-29 21:30 KST** · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
 
-All versions after v1.0.0 are **local-only commits (NOT pushed)**; GitHub main remains v1.1.0 and the
-published record (Release v1.0.0, Zenodo record 25713266, Version DOI 10.5281/zenodo.25713266, Concept DOI
-10.5281/zenodo.25713265) is unchanged.
+All versions after v1.0.0 were **local-only commits** when built; v1.2.0 and v1.3.0 were later
+fast-forwarded to GitHub main (v1.3.0 = e99a281). v1.4.0 is local-only (NOT pushed; GitHub main remains
+v1.3.0) and the published record (Release v1.0.0, Zenodo record 25713266, Version DOI
+10.5281/zenodo.25713266, Concept DOI 10.5281/zenodo.25713265) is unchanged.
+
+## v1.4.0 — local supplement (2026-12-29 21:30 KST) — dinucleotide-matched S2/S3 control RNAs and the I1RW29 × shufRNA seed-186003 replicate, 5 jobs × 5 models = 25 models
+
+- Reflects the 95-model independent statistical audit (ChatGPT, 2026-12-29 20:33 KST): correction ①
+  (I1RW29 native seed 186003 = 0.430) and the dinucleotide-matched control RNAs S2 `AUAUAUCGUUACCUC`
+  and S3 `AUAUUAUCGUACCUC`. Five further AF3 jobs (25 models, all template-free, `has_clash = 0.0`
+  25/25), raw output root `tmp/af3_today_pm/186_*`, inputs packaged in `inputs/v140/`:
+  `a0a_s2_186001`, `a0a_s3_186001`, `i1_s2_186001`, `i1_s3_186001`, `i1_shuf_186003`.
+- New scripts: `10_analyze_v140_controls.py` (writes `results/v140_controls_summary.json`,
+  `v140_models_25.csv`, `v140_clashes_25.csv`, `v140_clashes_summary_25.csv`,
+  `v140_contacts_per_nucleotide_25.csv`; merges `v14_dinuc_controls_supplement` into
+  `results/summary_metrics.json`), `11_make_fig5_v140_dinuc_controls.py` (Figure 5, 300 dpi PNG + PDF).
+- Key results (descriptive only, no inferential statistics): median ipTM a0a_s2 0.43, a0a_s3 0.55,
+  i1_s2 0.54, i1_s3 0.44, i1_shuf_186003 0.42. Seed-matched ΔipTM (job medians): A0A0E0RS31 shufRNA
+  186001 +0.230 (23/25), 186003 +0.220 (24/25), S2 +0.200 (23/25), S3 +0.320 (25/25; LOO +0.305 to
+  +0.360); I1RW29 shufRNA 186001 +0.070 (21/25), shufRNA 186003 **−0.010** (14/25; native 0.430 vs
+  shufRNA 0.420, mean +0.004, LOO −0.040 to +0.030) — effectively a tie (partial replication), S2
+  +0.140 (22/25), S3 +0.040 (22/25). DiD +0.160 / +0.230 / +0.060 (535/625) / +0.280.
+- Sequence verification: S2/S3 match native in single-nucleotide composition and dinucleotide counts,
+  preserve both 4-nt ends, remove AUACGUU (min 3 mismatches), differ at 4 positions, no terminal 3-bp
+  reverse complement; exhaustive enumeration 660 → 12 → 3 → 2 = exactly S2 and S3. Hidden bias: both
+  create UCGU and UACC and conserve CGU (12/12 of the constraint space; 660/660 dinucleotide space);
+  S2 conserves CGUU; S3 has an internal 3-bp stem candidate (U2–A11, A3–U10, U4–G9 wobble) — controls
+  for the necessity of the full AUACGUU motif only.
+- Free-RNA secondary structure (ViennaRNA 2.8.0, 37 °C, local): MFE 0.00 kcal/mol for all four RNAs;
+  P(fully unpaired) native 99.01%, shuf 98.14%, S2 96.61%, S3 97.30%; 3-pair stem probabilities
+  shuf terminal 0.6455% and S3 internal 1.2189% (external audit 0.646% / 1.219%).
+- Local <2.0 Å overlaps: 22/25 models, 137 pairs, 41 pairs <1.5 Å, min 0.46 Å despite has_clash = 0.0.
+  ranking_score residual ≤0.01 (top a0a_s3 m0 0.89); ranking_score contains 0.8·ipTM.
+- Independent audit verdict recorded: S2/S3 design pass with residual bias; A0A0E0RS31 reversal robust;
+  I1RW29 partial replication; v1.4.0 supplement GO.
+- Updated `MANUSCRIPT.md` (Supplement S2 + Appendix E), `MANUSCRIPT_KO.pdf` (25 pages, Korean Supplement S2
+  + Appendix E + Figure 5; stamp on every page), `README.md`, `NOTICE.md`, `CITATION.cff`, `LICENSE`,
+  `LICENSE-DATA`, `docs/v140_controls_supplement_2026-12-29.md`, `inputs/`, `scripts/README.md`,
+  `scripts/07_verify_package.py`, `results/sha256_manifest.txt`. v1.2.0 core and v1.3.0 numbers unchanged.
 
 ## v1.3.0 — local supplement (2026-12-29 13:30 KST) — AF3 2×2 factorial follow-up, 5 jobs × 5 models = 25 models
 

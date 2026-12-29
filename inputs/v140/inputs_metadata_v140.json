@@ -1,0 +1,81 @@
+{
+ "conjecture": "186",
+ "version": "1.4.0",
+ "updated": "2026-12-29 21:30 KST",
+ "description": "v1.4.0 supplement — dinucleotide-matched S2/S3 control RNAs and the I1RW29 x shufRNA seed-186003 replicate (5 jobs x 5 models = 25 models; all template-free; has_clash = 0.0 in 25/25)",
+ "raw_af3_root": "tmp/af3_today_pm (not redistributed; AlphaFold Server Output Terms of Use)",
+ "results_files": [
+  "results/v140_controls_summary.json",
+  "results/v140_models_25.csv",
+  "results/v140_clashes_25.csv",
+  "results/v140_clashes_summary_25.csv",
+  "results/v140_contacts_per_nucleotide_25.csv"
+ ],
+ "jobs": [
+  {
+   "dir_key": "a0a_s2_186001",
+   "file": "v140/CONJ186_A0A0E0RS31_S2_seed186001.json",
+   "name": "CONJ186_A0A0E0RS31_S2_seed186001",
+   "seed": "186001",
+   "tokens": 440,
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "AUAUAUCGUUACCUC",
+   "design": "A0A0E0RS31 425 aa + dinucleotide-matched control S2 RNA AUAUAUCGUUACCUC",
+   "raw_dir": "tmp/af3_today_pm/186_A0A_S2_186001/",
+   "n_models": 5,
+   "sha256": "b7fa6dadfcde572cd30477b76b5b96dcf3e0f9370cc354a37982ef385c03b82e"
+  },
+  {
+   "dir_key": "a0a_s3_186001",
+   "file": "v140/CONJ186_A0A0E0RS31_S3_seed186001.json",
+   "name": "CONJ186_A0A0E0RS31_S3_seed186001",
+   "seed": "186001",
+   "tokens": 440,
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "AUAUUAUCGUACCUC",
+   "design": "A0A0E0RS31 425 aa + dinucleotide-matched control S3 RNA AUAUUAUCGUACCUC",
+   "raw_dir": "tmp/af3_today_pm/186_A0A_S3_186001/",
+   "n_models": 5,
+   "sha256": "14060aa8575be3224cf08a26803bb2072a185b294fa3f72f4c96b3f8f49be0a6"
+  },
+  {
+   "dir_key": "i1_s2_186001",
+   "file": "v140/CONJ186_I1RW29_S2_seed186001.json",
+   "name": "CONJ186_I1RW29_S2_seed186001",
+   "seed": "186001",
+   "tokens": 379,
+   "protein": "I1RW29 (364 aa)",
+   "rna": "AUAUAUCGUUACCUC",
+   "design": "I1RW29 364 aa (motif-absent paralog) + dinucleotide-matched control S2 RNA AUAUAUCGUUACCUC",
+   "raw_dir": "tmp/af3_today_pm/186_I1RW29_S2_186001/",
+   "n_models": 5,
+   "sha256": "0226cfbc717209648bc6aeea6f00dc7ac41d91229c5c150c90f429e40239355d"
+  },
+  {
+   "dir_key": "i1_s3_186001",
+   "file": "v140/CONJ186_I1RW29_S3_seed186001.json",
+   "name": "CONJ186_I1RW29_S3_seed186001",
+   "seed": "186001",
+   "tokens": 379,
+   "protein": "I1RW29 (364 aa)",
+   "rna": "AUAUUAUCGUACCUC",
+   "design": "I1RW29 364 aa (motif-absent paralog) + dinucleotide-matched control S3 RNA AUAUUAUCGUACCUC",
+   "raw_dir": "tmp/af3_today_pm/186_I1RW29_S3_186001/",
+   "n_models": 5,
+   "sha256": "1f9cfb57119fca62862e80caa9987ee9333ba557a28e8a183f1abc28ef3e93a5"
+  },
+  {
+   "dir_key": "i1_shuf_186003",
+   "file": "v140/CONJ186_I1RW29_shufRNA_seed186003.json",
+   "name": "CONJ186_I1RW29_shufRNA_seed186003",
+   "seed": "186003",
+   "tokens": 379,
+   "protein": "I1RW29 (364 aa)",
+   "rna": "CAUUCUAAUCUCAUG",
+   "design": "I1RW29 364 aa (motif-absent paralog) + composition-matched shuffled RNA CAUUCUAAUCUCAUG (seed 186003)",
+   "raw_dir": "tmp/af3_today_pm/186_I1RW29_shuf_186003/",
+   "n_models": 5,
+   "sha256": "af66377b3c87dd74bf9deed33246db3459ac751b907acccac699e237b1971cfe"
+  }
+ ]
+}

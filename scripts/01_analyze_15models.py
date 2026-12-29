@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 13:30 KST
+# 업데이트: 2026-12-29 21:30 KST
 """01_analyze_15models.py — Claude Conjecture #186 (A0A0E0RS31 DUF6590 x AU|ACGUU RNA)
 
 Independently recomputes every AF3 metric for the three completed AlphaFold Server v3 jobs
@@ -45,7 +45,7 @@ PKG = os.path.dirname(HERE)
 RESULTS = os.path.join(PKG, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-29 13:30 KST")
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-29 21:30 KST")
 VERSION = "1.3.0"
 DATE = "2026-12-29"
 

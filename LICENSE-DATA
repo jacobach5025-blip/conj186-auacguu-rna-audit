@@ -6,8 +6,8 @@ results/contacts_per_nucleotide_15.csv, data/), the figures (figures/), the
 AF3 input JSON files (inputs/) and the manuscript (MANUSCRIPT.md,
 MANUSCRIPT_KO.pdf) to the extent they are authored works of the author.
 
-Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (published record), 2026-12-28; v1.2.0 local correction 2026-12-28; v1.3.0 local supplement 2026-12-29 (local-only commit, not pushed; GitHub main v1.1.0; Release v1.0.0 and existing DOI unchanged).
-업데이트: 2026-12-29 13:30 KST
+Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (published record), 2026-12-28; v1.2.0 local correction 2026-12-28; v1.3.0 local supplement 2026-12-29 (later fast-forwarded to GitHub main, e99a281); v1.4.0 local supplement 2026-12-29 (local-only commit, not pushed; GitHub main v1.3.0; Release v1.0.0 and existing DOI unchanged).
+업데이트: 2026-12-29 21:30 KST
 
 You are free to:
   • Share — copy and redistribute the material in any medium or format
@@ -34,7 +34,10 @@ CONJ186_I1RW29_nativeRNA, seed 186003; 5 models each, 15 models in total)
 and the five v1.3.0 supplement jobs (CONJ186_A0A0E0RS31_nativeRNA_seed186003;
 CONJ186_A0A0E0RS31_shufRNA_seed186001; CONJ186_A0A0E0RS31_shufRNA_seed186003;
 CONJ186_I1RW29_nativeRNA_seed186001; CONJ186_I1RW29_shufRNA_seed186001;
-5 models each, 25 models in total) is
+5 models each, 25 models in total) and the five v1.4.0 supplement jobs
+(CONJ186_A0A0E0RS31_S2_seed186001; CONJ186_A0A0E0RS31_S3_seed186001;
+CONJ186_I1RW29_S2_seed186001; CONJ186_I1RW29_S3_seed186001;
+CONJ186_I1RW29_shufRNA_seed186003; 5 models each, 25 models in total) is
 NOT relicensed under CC BY 4.0: it remains subject to the AlphaFold Server
 Output Terms of Use (terms_of_use.md; https://alphafoldserver.com/output-terms).
 No AF3 output coordinates (mmCIF), full-data JSON, PAE matrices or MSAs are

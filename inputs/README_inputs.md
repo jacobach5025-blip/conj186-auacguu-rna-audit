@@ -1,6 +1,6 @@
 # #186 A0A0E0RS31 DUF6590 × AU|ACGUU RNA — AlphaFold Server v3 입력 4종 (실행 3종 · 미실행 1종)
 
-> **업데이트: 2026-12-29 13:30 KST**
+> **업데이트: 2026-12-29 21:30 KST**
 > 작성: Gilboda (@gilboda1), Ph.D. · 로컬 preprint 패키지(`publish/conj186-auacguu-rna-audit/`) · **실행 3종(각 5모델, 15모델) · 미실행 1종(NOT EXECUTED)**
 
 ## 무엇이 들어 있나
@@ -44,7 +44,7 @@
 
 ## v1.3.0 보충 입력 5종 (`inputs/v130/` — 2026-12-29 실행, 5작업 × 5모델 = 25모델)
 
-**업데이트: 2026-12-29 13:30 KST** · v1.3.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+**업데이트: 2026-12-29 21:30 KST** · v1.3.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
 
 | # | 파일 (`inputs/v130/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_today/`) |
 | :-: | --- | ---: | --- | --- | --- | --- |
@@ -58,3 +58,23 @@
 - 검증: 25/25 mmCIF `_ma_template` 0행, `templates/` 디렉터리 0, 25/25 요약 `has_clash = 0.0`; 체인 A/B 서열·토큰·원자 수는 v1.2.0과 동일 절차로 모델별 assert.
 - 메타: `inputs/v130/inputs_metadata_v130.json` (5작업 SHA-256·설계·원시 폴더 매핑). 결과: `results/v130_2x2_summary.json`, `results/v130_models_25.csv`, `results/v130_clashes_25.csv`, `results/v130_clashes_summary_25.csv`, `results/v130_contacts_per_nucleotide_25.csv`.
 - 해석 주의: 단일 shufRNA 서열(`CAUUCUAAUCUCAUG`) 한계 — 말단 3-bp Watson–Crick 역상보(C1–G15, A2–U14, U3–A13; 동일 조성 3,153,150개 중 50,400개 = 1.60%, 사후 특징 빈도)로 3-bp 말단 줄기 가능; 추론적 p-값 없음(의사반복); AF3 계면 예측 신뢰도는 결합·친화도가 아니다.
+
+
+---
+
+## v1.4.0 보충 입력 5종 (`inputs/v140/` — 2026-12-29 저녁 실행, 5작업 × 5모델 = 25모델)
+
+**업데이트: 2026-12-29 21:30 KST** · v1.4.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+
+| 키 | 파일 (`inputs/v140/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_today_pm/`) |
+| :-: | --- | ---: | --- | --- | --- | --- |
+| A·D2 | `CONJ186_A0A0E0RS31_S2_seed186001.json` | 186001 | `CONJ186_A0A0E0RS31_S2_seed186001` | 425 + 15 → **440** | A0A0E0RS31 + 이염기 보존 대조 S2 `AUAUAUCGUUACCUC` | `186_A0A_S2_186001/` |
+| A·D3 | `CONJ186_A0A0E0RS31_S3_seed186001.json` | 186001 | `CONJ186_A0A0E0RS31_S3_seed186001` | 425 + 15 → **440** | A0A0E0RS31 + 이염기 보존 대조 S3 `AUAUUAUCGUACCUC` | `186_A0A_S3_186001/` |
+| I·D2 | `CONJ186_I1RW29_S2_seed186001.json` | 186001 | `CONJ186_I1RW29_S2_seed186001` | 364 + 15 → **379** | I1RW29 + S2 `AUAUAUCGUUACCUC` | `186_I1RW29_S2_186001/` |
+| I·D3 | `CONJ186_I1RW29_S3_seed186001.json` | 186001 | `CONJ186_I1RW29_S3_seed186001` | 364 + 15 → **379** | I1RW29 + S3 `AUAUUAUCGUACCUC` | `186_I1RW29_S3_186001/` |
+| I·Sh3 | `CONJ186_I1RW29_shufRNA_seed186003.json` | 186003 | `CONJ186_I1RW29_shufRNA_seed186003` | 364 + 15 → **379** | I1RW29 + shufRNA `CAUUCUAAUCUCAUG` | `186_I1RW29_shuf_186003/` |
+
+- S2/S3는 native와 단일염기 조성·**이염기 빈도**가 같고 양쪽 4-nt 말단을 보존하며 AUACGUU를 제거한 대조(제약 공간 전수 열거 660→12→3→2 = 정확히 S2·S3). 단 S2·S3 모두 UCGU·UACC를 새로 만들고 CGU를 보존(12/12)하며 S3에는 내부 3-bp 줄기(U2–A11·A3–U10·U4–G9)가 있다 — **AUACGUU 전체 모티프 필요성 대조군**에 한정.
+- I1RW29×shufRNA seed 186003은 v1.2.0 코어 `paralog`(I1RW29×native seed 186003, 중앙값 0.430)과 짝을 이뤄 정정 ①을 반영한다(신규 0.420 → ΔipTM −0.010).
+- 검증: 25/25 mmCIF `_ma_template` 0행, `templates/` 0, 25/25 `has_clash = 0.0`; 체인 A/B 서열·토큰·원자 수 모델별 assert.
+- 메타: `inputs/v140/inputs_metadata_v140.json`. 결과: `results/v140_controls_summary.json`(+ `v140_models_25.csv`, `v140_clashes_25.csv`, `v140_clashes_summary_25.csv`, `v140_contacts_per_nucleotide_25.csv`). 그림 5 `figures/fig5_v140_dinuc_controls.png`. 자유 RNA ViennaRNA 2.8.0 보충 계산 포함. 추론적 p-값 없음.

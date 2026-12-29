@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 13:30 KST
+# 업데이트: 2026-12-29 21:30 KST
 """08_analyze_v130_2x2.py — v1.3.0 supplement for #186: AF3 2x2 factorial follow-up.
 
 Analyzes the five AlphaFold Server v3 jobs run on 2026-12-29 (5 jobs x 5 models = 25 models;
@@ -54,7 +54,7 @@ PKG = os.path.dirname(HERE)
 RESULTS = os.path.join(PKG, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-29 13:30 KST")
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-29 21:30 KST")
 VERSION = "1.3.0"
 DATE = "2026-12-29"
 

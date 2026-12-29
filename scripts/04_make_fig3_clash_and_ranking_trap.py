@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 13:30 KST
+# 업데이트: 2026-12-29 21:30 KST
 """04_make_fig3_clash_and_ranking_trap.py — Figure 3 for the #186 audit.
 
 (A) has_clash = 0.0 (15/15 models) vs recomputed protein-RNA heavy-atom pairs <2.0 A

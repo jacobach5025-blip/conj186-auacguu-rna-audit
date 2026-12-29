@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 13:30 KST
-"""07_verify_package.py — verify the #186 local preprint package (v1.2.0).
+# 업데이트: 2026-12-29 21:30 KST
+"""07_verify_package.py — verify the #186 local preprint package (v1.4.0).
 
 Checks (no network, read-only except optional --out report / --write-manifest):
   * required files exist; 3 figures (PNG 300 dpi + PDF); 3 executed + 1 NOT EXECUTED input JSON
@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-29 13:30 KST"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-29 21:30 KST"
 STAMP = f"업데이트: {UPDATE_TS}"
 
 # built from code points/concatenation so that the literal strings never occur in this package
@@ -78,6 +78,18 @@ REQUIRED = [
     "results/v130_clashes_25.csv", "results/v130_clashes_summary_25.csv",
     "results/v130_contacts_per_nucleotide_25.csv",
     "scripts/08_analyze_v130_2x2.py", "scripts/09_make_fig4_v130_2x2.py",
+    "figures/fig5_v140_dinuc_controls.png", "figures/fig5_v140_dinuc_controls.pdf",
+    "docs/v140_controls_supplement_2026-12-29.md",
+    "inputs/v140/CONJ186_A0A0E0RS31_S2_seed186001.json",
+    "inputs/v140/CONJ186_A0A0E0RS31_S3_seed186001.json",
+    "inputs/v140/CONJ186_I1RW29_S2_seed186001.json",
+    "inputs/v140/CONJ186_I1RW29_S3_seed186001.json",
+    "inputs/v140/CONJ186_I1RW29_shufRNA_seed186003.json",
+    "inputs/v140/inputs_metadata_v140.json",
+    "results/v140_controls_summary.json", "results/v140_models_25.csv",
+    "results/v140_clashes_25.csv", "results/v140_clashes_summary_25.csv",
+    "results/v140_contacts_per_nucleotide_25.csv",
+    "scripts/10_analyze_v140_controls.py", "scripts/11_make_fig5_v140_dinuc_controls.py",
 ]
 
 TEXT_FILES = [
@@ -87,6 +99,8 @@ TEXT_FILES = [
     "scripts/03_make_fig2_double_reversal.py", "scripts/04_make_fig3_clash_and_ranking_trap.py",
     "scripts/05_write_manuscript_md.py", "scripts/06_build_ko_pdf.py",
     "scripts/08_analyze_v130_2x2.py", "scripts/09_make_fig4_v130_2x2.py", "requirements.txt", ".gitignore",
+    "scripts/10_analyze_v140_controls.py", "scripts/11_make_fig5_v140_dinuc_controls.py",
+    "docs/v140_controls_supplement_2026-12-29.md", "inputs/v140/inputs_metadata_v140.json",
     "docs/sequence_provenance_2026-12-28.md", "docs/prior_audit_scope_2026-12-28.md",
     "docs/v130_2x2_supplement_2026-12-29.md",
     "inputs/CONJ186_inputs_metadata.json", "inputs/EXECUTION_STATUS.json",
@@ -97,6 +111,7 @@ STAMP_REQUIRED = {
     "CHANGELOG.md", "inputs/README_inputs.md", "scripts/README.md",
     "docs/sequence_provenance_2026-12-28.md", "docs/prior_audit_scope_2026-12-28.md",
     "docs/v130_2x2_supplement_2026-12-29.md",
+    "docs/v140_controls_supplement_2026-12-29.md",
 }
 
 SECRET_PATTERNS = {
@@ -209,7 +224,7 @@ def main():
     try:
         from PIL import Image
         for name in ["fig1_design_and_sequence", "fig2_double_reversal_15models", "fig3_clash_and_ranking_trap",
-                     "fig4_v130_2x2_25models"]:
+                     "fig4_v130_2x2_25models", "fig5_v140_dinuc_controls"]:
             p = os.path.join(PKG, "figures", name + ".png")
             im = Image.open(p)
             dpi = im.info.get("dpi", (0, 0))
@@ -315,7 +330,7 @@ def main():
         and duf_sens.get("native_vs_paralog_separation_holds") is True
         and duf_sens.get("shuf_vs_paralog_median_flip", {}).get("flipped_vs_total_contacts") is True
         and duf_sens.get("models_excluding_any_sub2_pair") == {"native": 3, "shuf": 2, "paralog": 0}
-        and D.get("version") == "1.3.0"
+        and D.get("version") == "1.4.0"
         and "DOI pending" not in D.get("status", "")
         and D["provenance"].get("cef74056_1_annotation", {}).get("n_cds_exons") == 9
         and D["provenance"].get("cef74056_1_annotation", {}).get("total_cds_nt") == 1278
@@ -469,6 +484,146 @@ def main():
     if not v13_ok:
         report["ok"] = False
 
+    # ---------- v1.4.0 supplement (25 models: S2/S3 controls + I1RW29 shufRNA 186003)
+    S14 = D.get("v14_dinuc_controls_supplement", {})
+    qa14 = S14.get("qa_anchors_v140", {})
+    m14 = S14.get("models", [])
+    js14 = S14.get("job_summaries", {})
+    exp_jobs14 = ["a0a_s2_186001", "a0a_s3_186001", "i1_s2_186001", "i1_s3_186001", "i1_shuf_186003"]
+    by_job_iptm14 = {k: sorted(round(r["iptm"], 2) for r in m14 if r["condition"] == k) for k in exp_jobs14}
+    by_job_pae14 = {k: sorted(round(r["pair_pae_min_AB_summary"], 2) for r in m14 if r["condition"] == k) for k in exp_jobs14}
+    by_job_rank14 = {k: sorted(round(r["ranking_score"], 2) for r in m14 if r["condition"] == k) for k in exp_jobs14}
+    exp_iptm14 = {"a0a_s2_186001": [0.30, 0.39, 0.43, 0.44, 0.47],
+                  "a0a_s3_186001": [0.50, 0.53, 0.55, 0.61, 0.67],
+                  "i1_s2_186001": [0.40, 0.47, 0.54, 0.56, 0.57],
+                  "i1_s3_186001": [0.43, 0.44, 0.44, 0.48, 0.49],
+                  "i1_shuf_186003": [0.38, 0.39, 0.42, 0.44, 0.49]}
+    exp_pae14 = {"a0a_s2_186001": [6.29, 6.51, 7.19, 7.43, 7.99],
+                 "a0a_s3_186001": [3.50, 4.52, 5.15, 5.27, 5.36],
+                 "i1_s2_186001": [4.80, 5.54, 5.68, 5.90, 7.02],
+                 "i1_s3_186001": [5.27, 5.37, 6.09, 6.75, 6.92],
+                 "i1_shuf_186003": [5.06, 5.75, 6.20, 6.64, 8.47]}
+    exp_rank14 = {"a0a_s2_186001": [0.59, 0.67, 0.70, 0.71, 0.73],
+                  "a0a_s3_186001": [0.75, 0.78, 0.79, 0.85, 0.89],
+                  "i1_s2_186001": [0.54, 0.59, 0.66, 0.67, 0.68],
+                  "i1_s3_186001": [0.55, 0.56, 0.57, 0.60, 0.63],
+                  "i1_shuf_186003": [0.52, 0.53, 0.56, 0.57, 0.63]}
+    med14 = {k: js14.get(k, {}).get("medians", {}) for k in exp_jobs14}
+    es14 = S14.get("effect_sizes", {})
+    comp14 = {f"{c['protein']}/{c['control']}/{c['seed']}": c for c in es14.get("comparisons", [])}
+    did14 = es14.get("difference_in_differences", {})
+    corr14 = S14.get("correction_i1rw29_native_seed186003", {})
+    sv14 = S14.get("sequence_verification", {})
+    enum14 = sv14.get("enumeration", {})
+    rss14 = S14.get("rna_secondary_structure", {})
+    cl14 = S14.get("clash_analysis_v140", {})
+    rk14 = S14.get("ranking_score_v140", {})
+    v14_ok = (
+        S14.get("version") == "1.4.0" and qa14.get("n_jobs") == 5 and qa14.get("n_models") == 25
+        and len(m14) == 25 and len(js14) == 5
+        and S14.get("design", {}).get("n_jobs") == 5 and S14.get("design", {}).get("n_models") == 25
+        and S14.get("design", {}).get("order") == exp_jobs14
+        and S14.get("template_free", {}).get("all_useStructureTemplate_false") is True
+        and S14.get("template_free", {}).get("n_template_dirs") == 0
+        and S14.get("template_free", {}).get("ma_template_rows_total") == 0
+        and S14.get("chain_verification", {}).get("n_models_verified") == 25
+        and S14.get("chain_verification", {}).get("all_verified") is True
+        and len(S14.get("input_checks", {})) == 5
+        and all(v.get("packaged_input_identical") and v.get("useStructureTemplate") is False
+                and v.get("protein_equals_expected") and v.get("rna_equals_expected")
+                and not v.get("template_dir_present") for v in S14.get("input_checks", {}).values())
+        and all(m["has_clash"] == 0.0 and m["ma_template_rows"] == 0 and m["n_tokens"] in (440, 379) for m in m14)
+        and by_job_iptm14 == exp_iptm14 and by_job_pae14 == exp_pae14 and by_job_rank14 == exp_rank14
+        and [round(med14[k]["iptm"], 2) for k in exp_jobs14] == [0.43, 0.55, 0.54, 0.44, 0.42]
+        and [round(med14[k]["pae_min_A_to_B"], 1) for k in exp_jobs14] == [7.2, 5.2, 5.7, 6.1, 6.2]
+        and [round(med14[k]["ranking_score"], 2) for k in exp_jobs14] == [0.70, 0.79, 0.66, 0.57, 0.56]
+        and [round(qa14.get("pae_min_summary_medians_by_job", {}).get(k, 0), 2) for k in exp_jobs14] == [7.19, 5.15, 5.68, 6.09, 6.20]
+        and cl14.get("n_models_has_clash_0") == 25 and cl14.get("n_models_min_dist_lt2") == 22
+        and cl14.get("total_sub2_pairs") == 137 and cl14.get("total_sub15_pairs") == 41
+        and abs(cl14.get("global_min_dist", 0) - 0.46) < 1e-9
+        and cl14.get("by_job", {}).get("i1_shuf_186003", {}).get("sub2_pairs_total") == 45
+        and rk14.get("max_abs_residual", 1) <= 0.01
+        and rk14.get("top_model", {}).get("condition") == "a0a_s3_186001"
+        and rk14.get("top_model", {}).get("model") == 0
+        and abs(rk14.get("top_model", {}).get("ranking_score", 0) - 0.89) < 1e-9
+        and len(comp14) == 8
+        and comp14["A0A0E0RS31/shufRNA/186001"]["delta_iptm_median"] == 0.23
+        and comp14["A0A0E0RS31/shufRNA/186003"]["delta_iptm_median"] == 0.22
+        and comp14["A0A0E0RS31/S2/186001"]["delta_iptm_median"] == 0.20
+        and comp14["A0A0E0RS31/S3/186001"]["delta_iptm_median"] == 0.32
+        and comp14["I1RW29/shufRNA/186001"]["delta_iptm_median"] == 0.07
+        and comp14["I1RW29/shufRNA/186003"]["delta_iptm_median"] == -0.01
+        and comp14["I1RW29/S2/186001"]["delta_iptm_median"] == 0.14
+        and comp14["I1RW29/S3/186001"]["delta_iptm_median"] == 0.04
+        and [comp14[k]["n_control_gt_native"] for k in
+             ("A0A0E0RS31/shufRNA/186001", "A0A0E0RS31/shufRNA/186003", "A0A0E0RS31/S2/186001", "A0A0E0RS31/S3/186001",
+              "I1RW29/shufRNA/186001", "I1RW29/shufRNA/186003", "I1RW29/S2/186001", "I1RW29/S3/186001")] == [23, 24, 23, 25, 21, 14, 22, 22]
+        and comp14["A0A0E0RS31/S3/186001"]["leave_one_out_one_each"]["min"] == 0.305
+        and comp14["A0A0E0RS31/S3/186001"]["leave_one_out_one_each"]["max"] == 0.36
+        and comp14["I1RW29/shufRNA/186003"]["leave_one_out_one_each"]["min"] == -0.04
+        and comp14["I1RW29/shufRNA/186003"]["leave_one_out_one_each"]["max"] == 0.03
+        and [comp14[k]["delta_pae_min_summary"] for k in
+             ("A0A0E0RS31/shufRNA/186001", "A0A0E0RS31/shufRNA/186003", "A0A0E0RS31/S2/186001", "A0A0E0RS31/S3/186001",
+              "I1RW29/shufRNA/186001", "I1RW29/shufRNA/186003", "I1RW29/S2/186001", "I1RW29/S3/186001")] == [-6.33, -5.03, -8.32, -10.36, -2.62, -1.02, -2.04, -1.63]
+        and did14["shuf_186001"]["did"] == 0.16 and did14["shuf_186003"]["did"] == 0.23
+        and did14["S2_186001"]["did"] == 0.06 and did14["S3_186001"]["did"] == 0.28
+        and did14["shuf_186001"]["leave_one_out"]["min"] == 0.05 and did14["shuf_186001"]["leave_one_out"]["max"] == 0.205
+        and did14["shuf_186001"]["leave_one_out"]["n_positive"] == 625
+        and did14["shuf_186003"]["leave_one_out"]["n_positive"] == 625
+        and did14["S2_186001"]["leave_one_out"]["n_positive"] == 535
+        and did14["S3_186001"]["leave_one_out"]["n_positive"] == 625
+        and corr14.get("native_iptm_median") == 0.43 and corr14.get("new_shuf_186003_iptm_median") == 0.42
+        and corr14.get("delta_iptm_median") == -0.01 and corr14.get("delta_iptm_mean") == 0.004
+        and corr14.get("native_iptm_values") == [0.48, 0.46, 0.43, 0.37, 0.36]
+        and enum14.get("n_dinuc_first_base_fixed") == 660 and enum14.get("n_both_4nt_ends_fixed") == 12
+        and enum14.get("n_both_ends_and_AUACGUU_min_mismatch_ge_3") == 3
+        and enum14.get("n_both_ends_motif_mismatch_ge_3_and_exact_4_differences") == 2
+        and enum14.get("selected_equals_S2_S3") is True and enum14.get("all_12_preserve_CGU") is True
+        and enum14.get("all_660_preserve_CGU") is True
+        and sv14.get("S2") == "AUAUAUCGUUACCUC" and sv14.get("S3") == "AUAUUAUCGUACCUC"
+        and sv14["per_rna"]["S2"]["same_dinucleotide_counts_as_native"] is True
+        and sv14["per_rna"]["S3"]["same_dinucleotide_counts_as_native"] is True
+        and sv14["per_rna"]["S2"]["both_4nt_ends_preserved_as_native"] is True
+        and sv14["per_rna"]["S3"]["both_4nt_ends_preserved_as_native"] is True
+        and sv14["per_rna"]["S2"]["contains_AUACGUU"] is False and sv14["per_rna"]["S3"]["contains_AUACGUU"] is False
+        and sv14["per_rna"]["S2"]["n_positions_differing_from_native"] == 4
+        and sv14["per_rna"]["S3"]["n_positions_differing_from_native"] == 4
+        and sv14["per_rna"]["S2"]["terminal_3bp_wc_reverse_complement_present"] is False
+        and sv14["per_rna"]["S3"]["terminal_3bp_wc_reverse_complement_present"] is False
+        and sv14["per_rna"]["S2"]["creates_UCGU"] and sv14["per_rna"]["S2"]["creates_UACC"]
+        and sv14["per_rna"]["S3"]["creates_UCGU"] and sv14["per_rna"]["S3"]["creates_UACC"]
+        and sv14["per_rna"]["S2"]["preserves_CGU"] and sv14["per_rna"]["S3"]["preserves_CGU"]
+        and sv14["per_rna"]["S2"]["preserves_CGUU"] and not sv14["per_rna"]["S3"]["preserves_CGUU"]
+        and len(sv14["s3_internal_3bp_stem"]["pairs"]) == 3
+        and rss14["per_rna"]["native"]["mfe_kcal_mol"] == 0.0 and rss14["per_rna"]["shuf"]["mfe_kcal_mol"] == 0.0
+        and rss14["per_rna"]["S2"]["mfe_kcal_mol"] == 0.0 and rss14["per_rna"]["S3"]["mfe_kcal_mol"] == 0.0
+        and [rss14["per_rna"][c]["p_fully_unpaired_percent"] for c in ("native", "shuf", "S2", "S3")] == [99.01, 98.14, 96.61, 97.3]
+        and abs(rss14["stem_shuf_terminal_3bp"]["probability_all_pairs_formed_percent"] - 0.6455) < 1e-9
+        and abs(rss14["stem_s3_internal_3bp"]["probability_all_pairs_formed_percent"] - 1.2189) < 1e-9
+        and rss14["local_vs_external_agreement"]["mfe_equal"] is True
+        and rss14["local_vs_external_agreement"]["p_unpaired_max_abs_diff_pp"] < 0.005
+        and "AUACGUU 전체" not in "" and "A0A0E0RS31에서 AUACGUU 함유 native RNA" in S14.get("recommended_wording", {}).get("ko", "")
+        and "사실상 동률" in S14.get("recommended_wording", {}).get("ko", "")
+    )
+    report["checks"]["verification_json_v140"] = {
+        "n_jobs": qa14.get("n_jobs"), "n_models": len(m14),
+        "iptm_medians_by_job": qa14.get("iptm_medians_by_job"),
+        "pae_min_summary_medians_by_job": qa14.get("pae_min_summary_medians_by_job"),
+        "ranking_medians_by_job": qa14.get("ranking_medians_by_job"),
+        "clash": {k: cl14.get(k) for k in ("n_models_has_clash_0", "n_models_min_dist_lt2", "total_sub2_pairs", "total_sub15_pairs", "global_min_dist")},
+        "delta_iptm": qa14.get("delta_iptm_by_comparison"), "cross_pairs": qa14.get("cross_pairs_control_gt_native"),
+        "did": qa14.get("did_by_control"), "did_loo_positive": qa14.get("did_loo_positive"),
+        "correction_i1_native_186003": corr14.get("native_iptm_median"),
+        "correction_i1_shuf_186003_delta": corr14.get("delta_iptm_median"),
+        "vienna_p_unpaired": qa14.get("vienna_p_unpaired"),
+        "vienna_stem_shuf": qa14.get("vienna_stem_shuf"), "vienna_stem_s3": qa14.get("vienna_stem_s3"),
+        "enumeration": [enum14.get("n_dinuc_first_base_fixed"), enum14.get("n_both_4nt_ends_fixed"),
+                        enum14.get("n_both_ends_and_AUACGUU_min_mismatch_ge_3"),
+                        enum14.get("n_both_ends_motif_mismatch_ge_3_and_exact_4_differences")],
+        "ok": bool(v14_ok)}
+    if not v14_ok:
+        report["ok"] = False
+
     # ---------- PDF
     import pymupdf
     pdf_path = os.path.join(PKG, "MANUSCRIPT_KO.pdf")
@@ -510,7 +665,10 @@ def main():
                         "v1.3.0", "보충 S1", "2×2", "25모델", "+0.160", "625", "+0.050", "+0.205",
                         "23/25", "24/25", "21/25", "C1–G15", "A2–U14", "U3–A13", "50,400", "3,153,150",
                         "1.60%", "0.30 Å", "154쌍", "시험한 단백질 및 RNA 조건에서",
-                        "생물학적 특이 인식 자체를 기각하는 단계는 아니다", "0.8·ipTM"]
+                        "생물학적 특이 인식 자체를 기각하는 단계는 아니다", "0.8·ipTM",
+                        "보충 S2", "부록 E", "v1.4.0", "0.430", "−0.010", "AUAUAUCGUUACCUC", "AUAUUAUCGUACCUC",
+                        "이염기 보존", "22/25", "137쌍", "99.01", "0.6455", "1.2189", "U2–A11", "부분 재현",
+                        "0.6455%", "1.2189%", "GO", "잔여 편향", "A·D2", "I·Sh3", "E1", "S10"]
     phrase_hits = {s: pdf_text.count(s) for s in required_phrases}
     phrases_ok = all(v > 0 for v in phrase_hits.values())
     # embedded figure images must be byte-identical to the CURRENT regenerated PNGs
@@ -522,12 +680,12 @@ def main():
             embedded.append((pix.width, pix.height, bytes(pix.samples)))
     fig_embed = {}
     for name in ["fig1_design_and_sequence", "fig2_double_reversal_15models", "fig3_clash_and_ranking_trap",
-                 "fig4_v130_2x2_25models"]:
+                 "fig4_v130_2x2_25models", "fig5_v140_dinuc_controls"]:
         im = PILImage.open(os.path.join(PKG, "figures", name + ".png")).convert("RGB")
         target = im.tobytes()
         fig_embed[name] = any(w == im.width and h == im.height and b == target for w, h, b in embedded)
     embed_ok = all(fig_embed.values())
-    pdf_ok = (16 <= pages <= 26 and stamp_pages == pages and not margin_bad and not glyph_missing
+    pdf_ok = (16 <= pages <= 34 and stamp_pages == pages and not margin_bad and not glyph_missing
               and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text and korean_ok
               and phrases_ok and embed_ok)
     report["checks"]["pdf"] = {
@@ -553,6 +711,9 @@ def main():
             ("fig4_v130_2x2_25models", ["v1.3.0 supplement", "2×2 factorial", "25 models",
                                         "shufRNA > native in both proteins", "longest AU-only run 4 nt vs 7 nt native",
                                         "CAUUCUAAUCUCAUG", "local <2.0 Å overlaps present"]),
+            ("fig5_v140_dinuc_controls", ["Figure 5", "v1.4.0 supplement", "dinucleotide-matched", "S2/S3",
+                                          "ViennaRNA 2.8.0", "ΔipTM", "0.65%", "1.22%", "MFE = 0.00",
+                                          "I1·Sh3 (shufRNA 186003) 0.42 → Δ −0.010 (tie)"]),
         ]:
             fd = pymupdf.open(os.path.join(PKG, "figures", name + ".pdf"))
             txt = "\n".join(pg.get_text() for pg in fd)

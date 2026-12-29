@@ -1,6 +1,6 @@
 {
  "conjecture": "186",
- "updated": "2026-12-29 13:30 KST",
+ "updated": "2026-12-29 21:30 KST",
  "executed": [
   {
    "file": "af3_186_A0A0E0RS31_nativeRNA.json",
@@ -100,5 +100,63 @@
    "dir_key": "i1_shuf_186001"
   }
  ],
- "v130_note": "2026-12-29 AF3 2x2 factorial supplement: 5 jobs x 5 models = 25 models, all template-free, all has_clash = 0.0; completes the fourth cell (I1RW29 + shufRNA) and cross-seed replicates; packaged under inputs/v130/."
+ "v130_note": "2026-12-29 AF3 2x2 factorial supplement: 5 jobs x 5 models = 25 models, all template-free, all has_clash = 0.0; completes the fourth cell (I1RW29 + shufRNA) and cross-seed replicates; packaged under inputs/v130/.",
+ "v140_executed": [
+  {
+   "file": "v140/CONJ186_A0A0E0RS31_S2_seed186001.json",
+   "name": "CONJ186_A0A0E0RS31_S2_seed186001",
+   "seed": "186001",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today_pm/186_A0A_S2_186001/",
+   "n_models": 5,
+   "design": "A0A0E0RS31 425 aa + dinucleotide-matched control S2 RNA AUAUAUCGUUACCUC",
+   "dir_key": "a0a_s2_186001"
+  },
+  {
+   "file": "v140/CONJ186_A0A0E0RS31_S3_seed186001.json",
+   "name": "CONJ186_A0A0E0RS31_S3_seed186001",
+   "seed": "186001",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today_pm/186_A0A_S3_186001/",
+   "n_models": 5,
+   "design": "A0A0E0RS31 425 aa + dinucleotide-matched control S3 RNA AUAUUAUCGUACCUC",
+   "dir_key": "a0a_s3_186001"
+  },
+  {
+   "file": "v140/CONJ186_I1RW29_S2_seed186001.json",
+   "name": "CONJ186_I1RW29_S2_seed186001",
+   "seed": "186001",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today_pm/186_I1RW29_S2_186001/",
+   "n_models": 5,
+   "design": "I1RW29 364 aa (motif-absent paralog) + dinucleotide-matched control S2 RNA AUAUAUCGUUACCUC",
+   "dir_key": "i1_s2_186001"
+  },
+  {
+   "file": "v140/CONJ186_I1RW29_S3_seed186001.json",
+   "name": "CONJ186_I1RW29_S3_seed186001",
+   "seed": "186001",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today_pm/186_I1RW29_S3_186001/",
+   "n_models": 5,
+   "design": "I1RW29 364 aa (motif-absent paralog) + dinucleotide-matched control S3 RNA AUAUUAUCGUACCUC",
+   "dir_key": "i1_s3_186001"
+  },
+  {
+   "file": "v140/CONJ186_I1RW29_shufRNA_seed186003.json",
+   "name": "CONJ186_I1RW29_shufRNA_seed186003",
+   "seed": "186003",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_today_pm/186_I1RW29_shuf_186003/",
+   "n_models": 5,
+   "design": "I1RW29 364 aa (motif-absent paralog) + composition-matched shuffled RNA CAUUCUAAUCUCAUG (seed 186003)",
+   "dir_key": "i1_shuf_186003"
+  }
+ ],
+ "v140_note": "2026-12-29 evening AF3 supplement: 5 jobs x 5 models = 25 models, all template-free, all has_clash = 0.0; dinucleotide-matched control RNAs S2/S3 (A0A0E0RS31, I1RW29, seed 186001) + I1RW29 x shufRNA seed 186003; packaged under inputs/v140/."
 }
