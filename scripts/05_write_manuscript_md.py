@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-29 21:47 KST
-"""05_write_manuscript_md.py — write MANUSCRIPT.md for the #186 audit (v1.4.0).
+# 업데이트: 2026-12-30 01:30 KST
+"""05_write_manuscript_md.py — write MANUSCRIPT.md for the #186 audit (v1.5.0).
 
-v1.4.0 adds Supplement S2 + Appendix E (dinucleotide-matched S2/S3 control RNAs and the
-I1RW29 x shufRNA seed-186003 replicate; 5 jobs x 5 models = 25 models) on top of the v1.2.0
-core and the v1.3.0 Supplement S1. The script refuses to write if results/summary_metrics.json
-regresses or lacks the v1.2.0 / v1.3.0 / v1.4.0 anchors.
+v1.5.0 adds Supplement S3 + Appendix F (2×2×2 seed-186003 completion: S2/S3 control RNAs x
+A0A0E0RS31/I1RW29 x seed 186003; 4 jobs x 5 models = 20 new models; 65 + 20 = 85 unique
+models) on top of the v1.2.0 core, the v1.3.0 Supplement S1 and the v1.4.0 Supplement S2.
+The script refuses to write if results/summary_metrics.json regresses or lacks the
+v1.2.0 / v1.3.0 / v1.4.0 / v1.5.0 anchors.
 
-Usage: CONJ186_UPDATE_TS="2026-12-29 21:47 KST" python3 scripts/05_write_manuscript_md.py
+Usage: CONJ186_UPDATE_TS="2026-12-30 01:30 KST" python3 scripts/05_write_manuscript_md.py
 """
 import json
 import os
@@ -17,11 +18,28 @@ PKG = os.path.dirname(HERE)
 DATA = os.path.join(PKG, "results", "summary_metrics.json")
 OUT = os.path.join(PKG, "MANUSCRIPT.md")
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-29 21:47 KST"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-30 01:30 KST"
 
 D = json.load(open(DATA, encoding="utf-8"))
-assert D["version"] == "1.4.0", D["version"]
+assert D["version"] == "1.5.0", D["version"]
 assert "DOI pending" not in D["status"], D["status"]
+S15 = D["v15_2x2x2_supplement"]
+assert S15["version"] == "1.5.0" and S15["qa_anchors_v150"]["n_jobs"] == 4 and S15["qa_anchors_v150"]["n_models"] == 20
+assert S15["qa_anchors_v150"]["total_unique_models"] == 85 and S15["qa_anchors_v150"]["core_2x2x2_models"] == 40
+assert S15["qa_anchors_v150"]["ma_template_rows_total"] == 0 and S15["qa_anchors_v150"]["n_template_dirs"] == 0
+assert S15["qa_anchors_v150"]["has_clash_zero_models"] == 20 and S15["qa_anchors_v150"]["input_checks_ok"] == 4
+assert S15["qa_anchors_v150"]["iptm_medians_by_job"] == {
+    "a0a_s2_186003": 0.42, "a0a_s3_186003": 0.64, "i1_s2_186003": 0.52, "i1_s3_186003": 0.47}
+assert S15["qa_anchors_v150"]["s3_minus_s2_by_protein_seed"] == {
+    "A0A0E0RS31/186001": 0.12, "A0A0E0RS31/186003": 0.22, "I1RW29/186001": -0.1, "I1RW29/186003": -0.05}
+assert S15["qa_anchors_v150"]["did_s3s2_iptm"] == {"186001": 0.22, "186003": 0.27}
+assert S15["qa_anchors_v150"]["seed_strengthening"]["min"] == -0.03 and S15["qa_anchors_v150"]["seed_strengthening"]["max"] == 0.2
+assert S15["qa_anchors_v150"]["seed_strengthening"]["n_positive"] == 379985
+assert S15["qa_anchors_v150"]["seed_strengthening"]["n_tie"] == 2560
+assert S15["qa_anchors_v150"]["seed_strengthening"]["n_negative"] == 8080
+assert S15["qa_anchors_v150"]["enumeration"]["n_660"] == 660 and S15["qa_anchors_v150"]["enumeration"]["n_12"] == 12
+assert S15["qa_anchors_v150"]["enumeration"]["n_3"] == 3 and S15["qa_anchors_v150"]["enumeration"]["n_2"] == 2
+assert S15["qa_anchors_v150"]["enumeration"]["selected_equals_S2_S3"] is True
 S14 = D["v14_dinuc_controls_supplement"]
 assert S14["version"] == "1.4.0" and S14["qa_anchors_v140"]["n_jobs"] == 5 and S14["qa_anchors_v140"]["n_models"] == 25
 assert S14["qa_anchors_v140"]["ma_template_rows_total"] == 0 and S14["qa_anchors_v140"]["n_template_dirs"] == 0
@@ -71,19 +89,19 @@ assert ds["models_excluding_any_sub2_pair"] == {"native": 3, "shuf": 2, "paralog
 cef = D["provenance"]["cef74056_1_annotation"]
 assert cef["n_cds_exons"] == 9 and cef["total_cds_nt"] == 1278 and cef["full_span_genomic"] == "6,119,917-6,121,664"
 
-TEMPLATE = r"""# Independent computational audit of Claude Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3 template-free test (native motif RNA vs composition-matched shuffled RNA vs motif-absent paralog I1RW29 exchange) — v1.3.0 supplement: AF3 2×2 factorial follow-up (5 jobs, 25 models) — v1.4.0 supplement: dinucleotide-matched S2/S3 control RNAs and I1RW29 × shufRNA seed-186003 replicate (5 jobs, 25 models)
+TEMPLATE = r"""# Independent computational audit of Claude Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3 template-free test (native motif RNA vs composition-matched shuffled RNA vs motif-absent paralog I1RW29 exchange) — v1.3.0 supplement: AF3 2×2 factorial follow-up (5 jobs, 25 models) — v1.4.0 supplement: dinucleotide-matched S2/S3 control RNAs and I1RW29 × shufRNA seed-186003 replicate (5 jobs, 25 models) — v1.5.0 supplement: 2×2×2 seed-186003 completion (4 jobs, 20 new models; 85 unique models)
 
-**Updated:** @@UPDATE_TS@@ · **업데이트: @@UPDATE_TS@@** · **Version 1.4.0 — supplement (GitHub main v1.4.0 (commit 0e701e5); Release v1.0.0 and existing DOI unchanged; no v1.4.0 Release or Zenodo record)** · **Published record: v1.0.0 (Release v1.0.0 · Zenodo record 25713266)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266)** · **Concept DOI: [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)**
+**Updated:** @@UPDATE_TS@@ · **업데이트: @@UPDATE_TS@@** · **Version 1.5.0 — LOCAL COMMIT (NOT pushed; GitHub main v1.4.1 (commit 727f4879); Release v1.0.0 and existing DOI unchanged; no v1.5.0 Release or Zenodo record)** · **Published record: v1.0.0 (Release v1.0.0 · Zenodo record 25713266)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266)** · **Concept DOI: [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265)**
 
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
 
 **DOI:** [10.5281/zenodo.25713266](https://doi.org/10.5281/zenodo.25713266) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25713265](https://doi.org/10.5281/zenodo.25713265); Zenodo record <https://zenodo.org/records/25713266>)
 
-**Status:** public preprint v1.0.0 — GitHub [jacobach5025-blip/conj186-auacguu-rna-audit](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit), Release `v1.0.0` (id 500668240); Zenodo record [25713266](https://zenodo.org/records/25713266) (v1.0.0). **v1.4.0 supplement (@@UPDATE_TS@@; GitHub main v1.4.0 (commit 0e701e5); Release v1.0.0 and existing DOI 10.5281/zenodo.25713266 unchanged; no v1.4.0 Release or Zenodo record):** adds the evening 2026-12-29 AF3 follow-up (5 jobs × 5 models = 25 further models, all template-free, `has_clash = 0.0` in 25/25): dinucleotide-matched control RNAs S2 (`AUAUAUCGUUACCUC`) and S3 (`AUAUUAUCGUACCUC`) with A0A0E0RS31 and I1RW29 (seed 186001) and the I1RW29 × shufRNA seed-186003 replicate. Every control scores above the seed-matched native RNA for A0A0E0RS31 (ΔipTM +0.200 to +0.320; cross pairs 23/25 for S2, 25/25 for S3); for I1RW29 shufRNA seed 186003 is a tie with the v1.2.0 native-186003 reference (0.430 vs 0.420, ΔipTM −0.010; correction ① of the independent 95-model audit), so the I1RW29 reversal replicates at seed 186001 but not at seed 186003 (partial replication). S2/S3 test the necessity of the full AUACGUU motif only (UCGU and UACC created; CGU conserved in 12/12 constraint-satisfying sequences; S3 carries an internal 3-bp stem U2–A11/A3–U10/U4–G9); free-RNA ViennaRNA 2.8.0 (37 °C) gives MFE 0.00 kcal/mol and ≥96.6% unpaired for all four RNAs. New results are in **Supplement S2** and Appendix E, machine-readable in `results/summary_metrics.json → v14_dinuc_controls_supplement` and `results/v140_controls_summary.json`, with Figure 5 (`figures/fig5_v140_dinuc_controls.png`). **v1.3.0 supplement (@@UPDATE_TS@@; fast-forwarded to GitHub main as v1.3.0 (e99a281); Release v1.0.0 and existing DOI 10.5281/zenodo.25713266 unchanged; no v1.3.0 Release or Zenodo record):** adds the 2026-12-29 AF3 2×2 factorial follow-up (2 proteins × 2 RNAs; 5 jobs × 5 models = 25 further models, all template-free, `has_clash = 0.0` in 25/25): A0A0E0RS31 × native RNA (seed 186003), A0A0E0RS31 × shufRNA (seeds 186001, 186003), I1RW29 × native RNA (seed 186001) and I1RW29 × shufRNA (seed 186001), completing the fourth cell of the 2×2 design. The v1.2.0 core text, tables and 15-model numbers below are unchanged; the new results are in **Supplement S1** and Appendix D at the end, machine-readable in `results/summary_metrics.json → v13_2x2_supplement` and `results/v130_2x2_summary.json`, with Figure 4 (`figures/fig4_v130_2x2_25models.png`). Judge them as descriptive only (the 5 models per job are diffusion samples from one seed = pseudo-replicates; no inferential statistics are reported), and with the single-shufRNA-sequence limitation (CAUUCUAAUCUCAUG): the results do not support selective recognition of the AUACGUU motif — they are negative/refuting evidence for sequence-specific AUACGUU recognition in this AF3 setup (consistent with non-specific or composition-like binding) but do not reach the stage of refuting biological sequence-specific recognition itself. Single-shufRNA caveats: CAUUCUAAUCUCAUG has a terminal 3-bp Watson–Crick reverse complement (C1–G15, A2–U14, U3–A13; 50,400/3,153,150 = 1.60% of same-composition sequences, a post-hoc feature frequency, not a significance probability) that could form a 3-bp terminal stem (shufRNA self-structure effect). **v1.2.0 revision (@@UPDATE_TS@@; retained as the core text below; GitHub main 2011dc47; Release v1.0.0 and existing DOI 10.5281/zenodo.25713266 unchanged; no v1.2.0 Release or Zenodo record):** figures 2 and 3 regenerated with neutral interface-prediction-confidence and global-clash-threshold wording, and `MANUSCRIPT_KO.pdf` rebuilt with the regenerated figures; original-conjecture limits separated from what this audit can test; 17/29 directional breakdown (paralog higher 14, native higher 2 — DUF-domain pLDDT and <2.0 Å overlap count — nondirectional 1) and the 12/12 shuf-vs-paralog subset highlighted; `fraction_disordered` corrected to 0.53 in 9 models and 0.54 in 1 model (shufRNA m3); ranking reported with top/median/mean side by side (paralog 3rd/2nd/tied); CEF74056.1 corrected to 9 CDS exons, total CDS 1,278 nt, full span 6,119,917–6,121,664; DUF6590-only overlap-removed contact sensitivity added; code/package reproducibility bugs fixed; planned cross-seed follow-up noted as pending (not yet run; now completed in v1.3.0). v1.0.0 scientific numbers otherwise unchanged; the Korean PDF (`MANUSCRIPT_KO.pdf`) was rebuilt with the v1.3.0 text (v1.2.0 core + Supplement S1) and Figure 4 (stamp 업데이트: @@UPDATE_TS@@ on every page).
+**Status:** public preprint v1.0.0 — GitHub [jacobach5025-blip/conj186-auacguu-rna-audit](https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit), Release `v1.0.0` (id 500668240); Zenodo record [25713266](https://zenodo.org/records/25713266) (v1.0.0). **v1.5.0 supplement (@@UPDATE_TS@@; LOCAL commit — NOT pushed; GitHub main v1.4.1 (commit 727f4879); Release v1.0.0 and existing DOI 10.5281/zenodo.25713266 unchanged; no v1.5.0 Release or Zenodo record):** adds the 2026-12-30 AF3 2×2×2 seed-186003 completion (4 jobs × 5 models = 20 new models, all template-free, `has_clash = 0.0` in 20/20): S2/S3 × A0A0E0RS31/I1RW29 at seed 186003. Across two AF3 seeds the S3 − S2 ranking reverses between proteins (A0A0E0RS31 +0.120/+0.220; I1RW29 −0.100/−0.050); median pair-ipTM interaction contrasts +0.220 (186001) and +0.270 (186003), positive in 625/625 single-deletion combinations per seed (PAE A→B DiD −2.45 / −3.75 Å, 625/625 negative); the apparent +0.05 seed strengthening is rejected by the 5⁸ = 390,625 single-deletion combination check (min −0.030, max +0.200; 379,985 positive, 2,560 tie, 8,080 negative). S2/S3 conserve CGU in 660/660 (12/12) and create UCGU and UACC (3/3); S3 internal 3-bp stem (ViennaRNA 1.2189%). New results are in **Supplement S3** and Appendix F, machine-readable in `results/summary_metrics.json → v15_2x2x2_supplement` and `results/v150_2x2x2_summary.json`, with Figure 6 (`figures/fig6_v150_2x2x2_reversal.png`). 65 existing + 20 new = 85 unique models; 40 in the balanced 2×2×2 core. **v1.4.0 supplement (@@UPDATE_TS@@; GitHub main v1.4.0 (commit 0e701e5); Release v1.0.0 and existing DOI 10.5281/zenodo.25713266 unchanged; no v1.4.0 Release or Zenodo record):** adds the evening 2026-12-29 AF3 follow-up (5 jobs × 5 models = 25 further models, all template-free, `has_clash = 0.0` in 25/25): dinucleotide-matched control RNAs S2 (`AUAUAUCGUUACCUC`) and S3 (`AUAUUAUCGUACCUC`) with A0A0E0RS31 and I1RW29 (seed 186001) and the I1RW29 × shufRNA seed-186003 replicate. Every control scores above the seed-matched native RNA for A0A0E0RS31 (ΔipTM +0.200 to +0.320; cross pairs 23/25 for S2, 25/25 for S3); for I1RW29 shufRNA seed 186003 is a tie with the v1.2.0 native-186003 reference (0.430 vs 0.420, ΔipTM −0.010; correction ① of the independent 95-model audit), so the I1RW29 reversal replicates at seed 186001 but not at seed 186003 (partial replication). S2/S3 test the necessity of the full AUACGUU motif only (UCGU and UACC created; CGU conserved in 12/12 constraint-satisfying sequences; S3 carries an internal 3-bp stem U2–A11/A3–U10/U4–G9); free-RNA ViennaRNA 2.8.0 (37 °C) gives MFE 0.00 kcal/mol and ≥96.6% unpaired for all four RNAs. New results are in **Supplement S2** and Appendix E, machine-readable in `results/summary_metrics.json → v14_dinuc_controls_supplement` and `results/v140_controls_summary.json`, with Figure 5 (`figures/fig5_v140_dinuc_controls.png`). **v1.3.0 supplement (@@UPDATE_TS@@; fast-forwarded to GitHub main as v1.3.0 (e99a281); Release v1.0.0 and existing DOI 10.5281/zenodo.25713266 unchanged; no v1.3.0 Release or Zenodo record):** adds the 2026-12-29 AF3 2×2 factorial follow-up (2 proteins × 2 RNAs; 5 jobs × 5 models = 25 further models, all template-free, `has_clash = 0.0` in 25/25): A0A0E0RS31 × native RNA (seed 186003), A0A0E0RS31 × shufRNA (seeds 186001, 186003), I1RW29 × native RNA (seed 186001) and I1RW29 × shufRNA (seed 186001), completing the fourth cell of the 2×2 design. The v1.2.0 core text, tables and 15-model numbers below are unchanged; the new results are in **Supplement S1** and Appendix D at the end, machine-readable in `results/summary_metrics.json → v13_2x2_supplement` and `results/v130_2x2_summary.json`, with Figure 4 (`figures/fig4_v130_2x2_25models.png`). Judge them as descriptive only (the 5 models per job are diffusion samples from one seed = pseudo-replicates; no inferential statistics are reported), and with the single-shufRNA-sequence limitation (CAUUCUAAUCUCAUG): the results do not support selective recognition of the AUACGUU motif — they are negative/refuting evidence for sequence-specific AUACGUU recognition in this AF3 setup (consistent with non-specific or composition-like binding) but do not reach the stage of refuting biological sequence-specific recognition itself. Single-shufRNA caveats: CAUUCUAAUCUCAUG has a terminal 3-bp Watson–Crick reverse complement (C1–G15, A2–U14, U3–A13; 50,400/3,153,150 = 1.60% of same-composition sequences, a post-hoc feature frequency, not a significance probability) that could form a 3-bp terminal stem (shufRNA self-structure effect). **v1.2.0 revision (@@UPDATE_TS@@; retained as the core text below; GitHub main 2011dc47; Release v1.0.0 and existing DOI 10.5281/zenodo.25713266 unchanged; no v1.2.0 Release or Zenodo record):** figures 2 and 3 regenerated with neutral interface-prediction-confidence and global-clash-threshold wording, and `MANUSCRIPT_KO.pdf` rebuilt with the regenerated figures; original-conjecture limits separated from what this audit can test; 17/29 directional breakdown (paralog higher 14, native higher 2 — DUF-domain pLDDT and <2.0 Å overlap count — nondirectional 1) and the 12/12 shuf-vs-paralog subset highlighted; `fraction_disordered` corrected to 0.53 in 9 models and 0.54 in 1 model (shufRNA m3); ranking reported with top/median/mean side by side (paralog 3rd/2nd/tied); CEF74056.1 corrected to 9 CDS exons, total CDS 1,278 nt, full span 6,119,917–6,121,664; DUF6590-only overlap-removed contact sensitivity added; code/package reproducibility bugs fixed; planned cross-seed follow-up noted as pending (not yet run; now completed in v1.3.0). v1.0.0 scientific numbers otherwise unchanged; the Korean PDF (`MANUSCRIPT_KO.pdf`) was rebuilt with the v1.3.0 text (v1.2.0 core + Supplement S1) and Figure 4 (stamp 업데이트: @@UPDATE_TS@@ on every page).
 
 **Companion methodology preprint:** Gilboda (@gilboda1), Ph.D. — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*, v1.0.0, 2026-12-28, DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162) (Concept DOI [10.5281/zenodo.25705161](https://doi.org/10.5281/zenodo.25705161)).
 
-**Audit notice:** `NOTICE.md` · **Korean PDF:** `MANUSCRIPT_KO.pdf` · **Machine-readable numbers:** `results/summary_metrics.json` (+ `results/v130_2x2_summary.json` for the v1.3.0 supplement; + `results/v140_controls_summary.json` for the v1.4.0 supplement) · **Figures:** `figures/fig1_design_and_sequence.{png,pdf}`, `figures/fig2_double_reversal_15models.{png,pdf}`, `figures/fig3_clash_and_ranking_trap.{png,pdf}`, `figures/fig4_v130_2x2_25models.{png,pdf}`, `figures/fig5_v140_dinuc_controls.{png,pdf}`
+**Audit notice:** `NOTICE.md` · **Korean PDF:** `MANUSCRIPT_KO.pdf` · **Machine-readable numbers:** `results/summary_metrics.json` (+ `results/v130_2x2_summary.json` for the v1.3.0 supplement; + `results/v140_controls_summary.json` for the v1.4.0 supplement; + `results/v150_2x2x2_summary.json` for the v1.5.0 supplement) · **Figures:** `figures/fig1_design_and_sequence.{png,pdf}`, `figures/fig2_double_reversal_15models.{png,pdf}`, `figures/fig3_clash_and_ranking_trap.{png,pdf}`, `figures/fig4_v130_2x2_25models.{png,pdf}`, `figures/fig5_v140_dinuc_controls.{png,pdf}`, `figures/fig6_v150_2x2x2_reversal.{png,pdf}`
 
 > AlphaFold Server Output Terms of Use apply to all AF3-derived numbers and figures (<https://alphafoldserver.com/output-terms>). No AF3 output coordinates (mmCIF), full-data JSON, PAE matrices or MSAs are redistributed.
 
@@ -363,7 +381,7 @@ S = shufRNA; N = native; P = paralog. fd = fraction_disordered. `motif nt 5–11
 - **Terminology** — `binding affinity` is not used for AF3 outputs (reported as **interface prediction confidence**); a low-confidence interface is described as **no confident interaction predicted**, not as negative binding.
 - **pLDDT agreement** — mmCIF `B_iso_or_equiv` vs full-data `atom_plddts` max |diff| 0.10 (rounding); metrics use the mmCIF values.
 
-*Updated: @@UPDATE_TS@@ · 업데이트: @@UPDATE_TS@@ · Version 1.4.0 — supplement (v1.2.0 core 15-model numbers unchanged; v1.3.0 25-model numbers unchanged; GitHub main v1.4.0 (commit 0e701e5); Release v1.0.0 · 기존 DOI 유지; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*
+*Updated: @@UPDATE_TS@@ · 업데이트: @@UPDATE_TS@@ · Version 1.5.0 — LOCAL COMMIT (NOT pushed; v1.2.0 core 15-model numbers unchanged; v1.3.0 25-model numbers unchanged; v1.4.0 25-model numbers unchanged; GitHub main v1.4.1 (commit 727f4879); Release v1.0.0 · 기존 DOI 유지; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*
 
 """
 
@@ -948,18 +966,305 @@ def build_supplement_v140():
     return "\n".join(L)
 
 
+
+def build_supplement_v150():
+    """Supplement S3 (v1.5.0) + Appendix F, generated from summary_metrics.json -> v15_2x2x2_supplement."""
+    def RNG(job, key, fmt="{:.2f}"):
+        r = S15["job_summaries"][job]["ranges"][key]
+        return f"{fmt.format(r[0])}–{fmt.format(r[1])}"
+
+    def MED(job, key, fmt="{:.2f}"):
+        return fmt.format(S15["job_summaries"][job]["medians"][key])
+
+    def RNGMED(job, key, fmt="{:.2f}"):
+        return f"{RNG(job, key, fmt)} (med {MED(job, key, fmt)})"
+
+    qa = S15["qa_anchors_v150"]
+    es = S15["effect_sizes"]
+    cl = S15["clash_analysis_v150"]
+    rk = S15["ranking_score_v150"]
+    sc = S15["seed_strengthening_check"]
+    ce = S15["confounding_enumeration"]
+    en = ce["enumeration"]
+    inv = S15["design"]["model_inventory"]
+    L = []
+    A = L.append
+    A("## Supplement S3 (v1.5.0) — 2×2×2 seed-186003 completion: S2/S3 control RNAs × A0A0E0RS31/I1RW29 × seed 186003 (4 jobs × 5 models = 20 new models; 85 unique models; template-free)")
+    A("")
+    A("### S3.1 Scope, design, archive extraction and verification")
+    A("")
+    A("**Why this supplement exists.** The v1.4.0 supplement ran the dinucleotide-matched control RNAs "
+      "S2 (`AUAUAUCGUUACCUC`) and S3 (`AUAUUAUCGUACCUC`) with both proteins at seed 186001 only. "
+      "Building on 2026-12-30 (KST) four further AlphaFold Server v3 (AF3) jobs applied the same two "
+      "controls to both proteins at **seed 186003** — 4 jobs × 5 models = **20 new models** — which "
+      "closes the balanced **2×2×2 core** (protein {A0A0E0RS31, I1RW29} × RNA {S2, S3} × seed "
+      "{186001, 186003} = 8 cells × 5 models = **40 models**). All 20 new models are template-free "
+      "(`useStructureTemplate: false` 4/4, 0 `templates/` directories, 0 `_ma_template` rows in 20/20 "
+      "mmCIF) and `has_clash = 0.0` in 20/20 summaries. With the 65 existing models (v1.2.0 core 15, "
+      "v1.3.0 supplement 25, v1.4.0 supplement 25) the package now holds **65 + 20 = 85 unique models** "
+      "(17 jobs × 5): 40 in the balanced 2×2×2 core, 20 seed-matched native reference models (4 jobs) "
+      "and 25 shufRNA / prior control models (5 jobs).")
+    A("")
+    A("**Raw archives.** Four AF3 `.zip` archives under `attachments/2026-12-30/` "
+      "(`fold_conj186_<stem>-<hash>.zip`) were extracted cleanly (member bytes verified; 19 files "
+      "each; every extracted file byte-identical to its archive member) into "
+      "`tmp/af3_2026-12-30/{1_186_A0A_S2_186003, 2_186_A0A_S3_186003, 3_186_I1RW29_S2_186003, "
+      "4_186_I1RW29_S3_186003}/`. The unrelated #135 folders in the same tmp directory "
+      "(`5_135_native_135002`, `6_135_GCex_135002`) were not read or written. Zip SHA-256: "
+      + "; ".join(f"`{k}` {S15['raw_archives']['jobs'][k]['zip_sha256']}" for k in S15["design"]["order"])
+      + ". Per-file SHA-256 of all extracted raw files is stored in "
+      "`results/v150_2x2x2_summary.json → raw_archives.jobs.*.raw_files_sha256`.")
+    A("")
+    A("| Job key | Short | Protein (length) + RNA | Seed | Job name | Tokens | Input |")
+    A("| :-: | :-: | --- | ---: | --- | ---: | --- |")
+    for k in S15["design"]["order"]:
+        d = S15["design"]["jobs"][k]
+        A(f"| **{k}** ({d['short']}) | {d['short']} | {d['protein']} ({d['protein_len']} aa) + `{d['rna']}` | {d['seed']} | `{d['job_name']}` | {d['tokens']} | `{d['input_json']}` |")
+    A("")
+    A("Every chain claim was re-verified per model from the output mmCIF and full-data JSON: "
+      "**chain order = submitted order** `[proteinChain, rnaSequence]` → output `label_asym_id` "
+      "**A = protein** (425 aa A0A0E0RS31 / 364 aa I1RW29), **B = 15-nt RNA** (`AUAUAUCGUUACCUC` or "
+      "`AUAUUAUCGUACCUC`), no chain rearrangement in any of the 20 models; token counts A 425/364, "
+      "B 15 (440 / 379 tokens); heavy atoms A 3,375 / 2,912, B 312; `chain_pair_iptm[0][1] = iptm`; "
+      "full-data PAE minimum agrees with the summary `chain_pair_pae_min` within 0.05 Å; mmCIF pLDDT "
+      "agrees with full-data `atom_plddts` within 0.10. Packaged inputs in `inputs/v150/` are "
+      "object-identical to the submitted `job_request.json` files.")
+    A("")
+    A("**PAE direction note.** The repository convention is the protein→RNA (A→B) summary field "
+      "`chain_pair_pae_min[0][1]`. B→A summary medians of the four new jobs — "
+      "A·D2-3 8.68 Å, A·D3-3 4.57 Å, I·D2-3 5.39 Å, I·D3-3 6.18 Å (full-data B→A: 8.7 / 4.6 / 5.4 / "
+      "6.2 Å) — are reported separately and never mixed with A→B. Per-model values: "
+      "`results/v150_models_20.csv`; per-nucleotide contacts (`<3.5 Å` per nt): "
+      "`results/v150_contacts_per_nucleotide_20.csv` (300 rows).")
+    A("")
+    A("### S3.2 Per-job summary — 20 new models (descriptive only)")
+    A("")
+    A("**Table S11.** Per-job ranges (5 models) and medians. `min PAE A→B` is from the full-data PAE "
+      "matrix (0.1 Å); the summary `chain_pair_pae_min` median is given in parentheses. Contacts are "
+      "protein–RNA heavy-atom atom pairs; 2.0–3.5 Å excludes pairs < 2.0 Å.")
+    A("")
+    A("| Job (seed) | ipTM | pTM | min PAE A→B Å (full-data) | summary PAE med | RNA pLDDT | Cα pLDDT | <3.5 Å | 2.0–3.5 Å | <2.0 Å | min dist Å | ranking | fd |")
+    A("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for k in S15["design"]["order"]:
+        js = S15["job_summaries"][k]
+        A(f"| **{k}** (seed {S15['design']['jobs'][k]['seed']}) | {RNGMED(k, 'iptm')} | {RNGMED(k, 'ptm')} | {RNGMED(k, 'pae_min_A_to_B', '{:.1f}')} | "
+          f"{qa['pae_min_summary_medians_by_job'][k]:.2f} | {RNGMED(k, 'plddt_rna_all', '{:.1f}')} | {RNGMED(k, 'plddt_protein_CA', '{:.2f}')} | "
+          f"{RNGMED(k, 'contacts_lt3_5', '{:.0f}')} | {RNGMED(k, 'contacts_2_0_3_5', '{:.0f}')} | "
+          f"{RNG(k, 'contacts_lt2_0', '{:.0f}')} (Σ {js['sub2_pairs_total']}) | {RNG(k, 'min_prot_rna_dist', '{:.2f}')} | "
+          f"{RNGMED(k, 'ranking_score')} | {RNG(k, 'fraction_disordered')} |")
+    A("")
+    A("Per-model ipTM values: `a0a_s2_186003` 0.46, 0.42, 0.42, 0.31, 0.22; `a0a_s3_186003` 0.67, "
+      "0.65, 0.64, 0.64, 0.60; `i1_s2_186003` 0.55, 0.52, 0.52, 0.52, 0.31; `i1_s3_186003` 0.51, "
+      "0.51, 0.47, 0.43, 0.39.")
+    A("")
+    A("### S3.3 Seed-matched contrasts versus native RNA (8 comparisons, job medians)")
+    A("")
+    A("**Table S12.** Seed-matched control-versus-native comparisons. Δ = control − native; ΔPAE < 0 "
+      "means the control has the lower (better) minimum PAE A→B (summary field). Cross pairs = 25 "
+      "model pairs (5 native × 5 control) and reuse 10 models — **not** 25 independent observations; "
+      "LOO = exclude one model from each side (25 combinations), range of ΔipTM.")
+    A("")
+    A("| Protein | Control | Seed | native job → ipTM med | control job → ipTM med | ΔipTM med | ΔipTM mean | cross pairs control > native | LOO range | ΔPAE A→B Å |")
+    A("| --- | :-: | ---: | --- | --- | ---: | ---: | :-: | ---: | ---: |")
+    for c in es["comparisons"]:
+        loo = c["leave_one_out_one_each"]
+        A(f"| {c['protein']} | {c['control']} | {c['seed']} | {c['native_job']} → {c['native_iptm_median']:.3f} | {c['control_job']} → {c['control_iptm_median']:.3f} | "
+          f"**{c['delta_iptm_median']:+.3f}** | {c['delta_iptm_mean']:+.3f} | **{c['n_control_gt_native']}/25** (ties {c['n_equal']}) | "
+          f"{loo['min']:+.3f} to {loo['max']:+.3f} ({loo['n_positive']}/25 > 0) | {c['delta_pae_min_summary']:+.2f} |")
+    A("")
+    A("All 200/200 leave-one-out combinations are positive for ΔipTM and negative for ΔPAE.")
+    A("")
+    A("### S3.4 Core finding — protein-dependent S3 − S2 ranking reversal across both seeds, DiD and self-falsification")
+    A("")
+    A("**Table S13.** S3 − S2 contrast per protein and seed (job medians; 8 × 5 = 40 core models).")
+    A("")
+    A("| Protein | Seed | S2 med ipTM | S3 med ipTM | S3 − S2 ΔipTM | ΔipTM mean | cross pairs S3 > S2 | LOO (25) | S3 − S2 ΔPAE A→B Å |")
+    A("| --- | ---: | ---: | ---: | ---: | ---: | :-: | ---: | ---: |")
+    for key in ("A0A0E0RS31/186001", "A0A0E0RS31/186003", "I1RW29/186001", "I1RW29/186003"):
+        e = es["s3_minus_s2"][key]
+        loo = e["leave_one_out_one_each"]
+        A(f"| {e['protein']} | {e['seed']} | {e['s2_iptm_median']:.3f} | {e['s3_iptm_median']:.3f} | **{e['delta_iptm_median']:+.3f}** | {e['delta_iptm_mean']:+.3f} | "
+          f"{e['n_s3_gt_s2']}/25 | {loo['min']:+.3f} to {loo['max']:+.3f} | {e['delta_pae_min_summary']:+.2f} |")
+    A("")
+    A("**Table S14.** Difference-in-differences of the S3 − S2 contrast, "
+      "`DiD = ((A0A0E0RS31 S3 − A0A0E0RS31 S2) − (I1RW29 S3 − I1RW29 S2))`, with 5⁴ = 625 "
+      "single-deletion combinations (drop one model from each of the four cells).")
+    A("")
+    A("| Seed | A0A0E0RS31 S3 − S2 | I1RW29 S3 − S2 | DiD ipTM | LOO 625 range | LOO positive | PAE A→B DiD Å | LOO 625 range (PAE) | LOO negative (PAE) |")
+    A("| ---: | ---: | ---: | ---: | ---: | :-: | ---: | ---: | :-: |")
+    for seed in ("186001", "186003"):
+        d = es["difference_in_differences"][f"S3_minus_S2_{seed}"]
+        li, lp = d["iptm"]["leave_one_out"], d["pae_min_summary"]["leave_one_out"]
+        A(f"| {seed} | {d['iptm']['a0a_delta']:+.3f} | {d['iptm']['i1_delta']:+.3f} | **{d['iptm']['did']:+.3f}** | {li['min']:+.3f} to {li['max']:+.3f} | "
+          f"{li['n_positive']}/625 | {d['pae_min_summary']['did']:+.2f} | {lp['min']:+.3f} to {lp['max']:+.3f} | {lp['n_negative']}/625 |")
+    A("")
+    A(f"**Self-falsification of the seed-strengthening claim (Table S15).** The point estimate rose from "
+      f"+{sc['did_186001']:.2f} to +{sc['did_186003']:.2f} (difference +{sc['observed_difference']:.2f}). "
+      f"Over all single-deletion combinations of the eight 5-model cells of the 2×2×2 core "
+      f"(5⁸ = {sc['n_combinations']:,} combinations), the difference "
+      f"`D = DiD(186003) − DiD(186001)` has **min {sc['min']:+.3f}, max {sc['max']:+.3f}; positive "
+      f"{sc['sign_counts_3dec']['n_positive']:,}, tie {sc['sign_counts_3dec']['n_tie']:,}, negative "
+      f"{sc['sign_counts_3dec']['n_negative']:,}** (3-decimal rounded values; "
+      f"{sc['fraction_negative']*100:.2f}% negative). **The claim that the interaction strengthened "
+      f"between seeds is REJECTED.**")
+    A("")
+    A("| Check | Combinations | Min | Max | Positive | Tie | Negative |")
+    A("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+    A(f"| D = DiD(186003) − DiD(186001), 5⁸ single-deletion | {sc['n_combinations']:,} | {sc['min']:+.3f} | {sc['max']:+.3f} | {sc['sign_counts_3dec']['n_positive']:,} | {sc['sign_counts_3dec']['n_tie']:,} | {sc['sign_counts_3dec']['n_negative']:,} |")
+    A("")
+    A("**Table S16.** Native-referenced DiD, `((A_ctrl − A_native) − (I_ctrl − I_native))`, 625 "
+      "single-deletion combinations; sign counts on 3-decimal rounded values.")
+    A("")
+    A("| Control | Seed | DiD | LOO 625 range | positive | tie | negative |")
+    A("| :-: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for key in ("S2_minus_native_186001", "S2_minus_native_186003", "S3_minus_native_186001", "S3_minus_native_186003"):
+        d = es["native_referenced_did"][key]
+        sgn = d["sign_counts_3dec"]
+        loo = d["leave_one_out"]
+        A(f"| {d['control']} | {d['seed']} | **{d['did']:+.3f}** | {loo['min']:+.3f} to {loo['max']:+.3f} | "
+          f"{sgn['n_positive']}/625 | {sgn['n_tie']} | {sgn['n_negative']} |")
+    A("")
+    A("The native-referenced S2 DiD at seed 186001 is **not** complete separation (535/625 > 0, 12 tie, "
+      "78 < 0) and is not reported as such.")
+    A("")
+    A("### S3.5 Confounding enumeration (re-verified in Python)")
+    A("")
+    A(f"Exhaustive enumeration over {{A,U,C,G}} with the native single-nucleotide composition (A4 U6 C4 G1) "
+      f"and dinucleotide counts (AC1 AU3 CC1 CG1 CU1 GU1 UA3 UC2 UU1), first base A: "
+      f"**{en['n_dinuc_first_base_fixed']}** sequences → both 4-nt ends fixed **{en['n_both_4nt_ends_fixed']}** → motif (AUACGUU) minimum "
+      f"mismatch ≥ 3 **{en['n_both_ends_and_AUACGUU_min_mismatch_ge_3']}** ({', '.join(en['sequences_motif_mismatch_ge_3'])}) → exactly 4 "
+      f"differences from native **{en['n_both_ends_motif_mismatch_ge_3_and_exact_4_differences']}** = exactly **S2 and S3**.")
+    A("")
+    A(f"- `CGU` is preserved in **{en['n_660_preserve_CGU']}/660** dinucleotide-matched sequences "
+      f"({en['n_12_preserve_CGU']}/12 with both 4-nt ends fixed).")
+    A(f"- `UCGU` and `UACC` are forced in **3/3** motif-mismatch ≥ 3 sequences (and both are created "
+      f"by S2 and S3; 6/12 of the end-fixed sequences create each).")
+    A(f"- S3 carries an internal 3-bp stem candidate (U2–A11, A3–U10 Watson–Crick; U4–G9 G–U wobble) — "
+      f"existing repository calculation (ViennaRNA 2.8.0, 37 °C, free RNA; v1.4.0 supplement): "
+      f"probability {ce['vienna_s3_internal_3bp_probability_percent_existing_repo_calculation']:.4f}% "
+      f"(cited, not re-run in this build).")
+    A("")
+    A("Sequence constraints and residual structural confounding therefore preclude attribution to a "
+      "specific recognition motif or biological binding preference.")
+    A("")
+    A("### S3.6 Allowed vs prohibited claims")
+    A("")
+    A("**Table S17.** Claims allowed and prohibited by the v1.5.0 evidence.")
+    A("")
+    A("| # | Claim | Status | Basis |")
+    A("| :-: | --- | :-: | --- |")
+    for i, c in enumerate(S15["claims_table"], 1):
+        A(f"| {i} | {c['claim']} | **{c['status']}** | {c['basis']} |")
+    A("")
+    A("### S3.7 Exact English upper-bound conclusion")
+    A("")
+    A("> " + S15["upper_bound_conclusion_en"])
+    A("")
+    A("### S3.8 Local <2.0 Å overlaps in the 20 new models (`has_clash = 0.0` in 20/20)")
+    A("")
+    A(f"All **{cl['n_models_has_clash_0']}/20** new summaries report `has_clash = 0.0`, yet recomputed "
+      f"protein–RNA heavy-atom pairs < 2.0 Å occur in **{cl['n_models_min_dist_lt2']}/20 models** "
+      f"(**{cl['total_sub2_pairs']} pairs**; **{cl['total_sub15_pairs']} pairs < 1.5 Å**; "
+      f"{cl['n_models_min_dist_lt1_5']}/20 models with a minimum distance < 1.5 Å; global minimum "
+      f"**{cl['global_min_dist']:.2f} Å** at {cl['global_min_pair']['protein_res']} "
+      f"{cl['global_min_pair']['protein_aa']} {cl['global_min_pair']['protein_atom']} – "
+      f"nt{cl['global_min_pair']['rna_res']} {cl['global_min_pair']['rna_base']} "
+      f"{cl['global_min_pair']['rna_atom']}) — local overlaps below the global clash thresholds.")
+    A("")
+    A("| Job | models with min dist < 2.0 Å | pairs < 2.0 Å | pairs < 1.5 Å | min dist range (Å) | pairs/model |")
+    A("| --- | :-: | ---: | ---: | --- | :-: |")
+    for k in S15["design"]["order"]:
+        b = cl["by_job"][k]
+        A(f"| {k} | {b['n_models_min_dist_lt2']}/5 | {b['sub2_pairs_total']} | {b['sub15_pairs_total']} | "
+          f"{b['min_prot_rna_dist_range'][0]:.2f}–{b['min_prot_rna_dist_range'][1]:.2f} | "
+          f"{b['sub2_pairs_range'][0]:.0f}–{b['sub2_pairs_range'][1]:.0f} |")
+    A(f"| **Total** | **{cl['n_models_min_dist_lt2']}/20** | **{cl['total_sub2_pairs']}** | "
+      f"**{cl['total_sub15_pairs']}** | **{cl['global_min_dist']:.2f}** | — |")
+    A("")
+    A("Shortest examples: " + "; ".join(f"{e['condition']} m{e['model']} {e['pair']} {e['dist']:.2f} Å"
+                                         for e in cl["examples"]) + ". Complete pair list: "
+      "`results/v150_clashes_20.csv`.")
+    A("")
+    A("### S3.9 `ranking_score` in the 20 new models")
+    A("")
+    A(f"All 20 ranking scores are reproduced by the official AF3 formula `0.8·ipTM + 0.2·pTM + "
+      f"0.5·fraction_disordered − 100·has_clash` (has_clash = 0) with max |residual| "
+      f"{rk['max_abs_residual']:.3f}. Job-median ranking scores: "
+      + "; ".join(f"{k} {rk['median_by_job'][k]:.2f} (max {rk['max_by_job'][k]:.2f})"
+                  for k in S15["design"]["order"]) +
+      f". Highest: **{rk['top_model']['condition']} m{rk['top_model']['model']} "
+      f"({rk['top_model']['ranking_score']:.2f}; ipTM {rk['top_model']['iptm']:.2f})**. "
+      f"`fraction_disordered` is {rk['fraction_disordered_A0A0E0RS31']['min']:.2f}–"
+      f"{rk['fraction_disordered_A0A0E0RS31']['max']:.2f} for A0A0E0RS31 vs "
+      f"{rk['fraction_disordered_I1RW29']['min']:.2f}–{rk['fraction_disordered_I1RW29']['max']:.2f} "
+      "for I1RW29; `ranking_score` contains 0.8·ipTM and is not an independent confirmation of "
+      "interface confidence.")
+    A("")
+    A("### S3.10 Interpretation, limitations and status of the v1.5.0 supplement")
+    A("")
+    A("1. **The seed-186003 completion reproduces the protein-dependent S3 vs S2 reversal.** The "
+      "S3 − S2 median ipTM contrast is +0.120 (186001) and +0.220 (186003) in A0A0E0RS31, and −0.100 "
+      "(186001) and −0.050 (186003) in I1RW29; the interaction contrast DiD is +0.220 (186001) and "
+      "+0.270 (186003), positive in 625/625 single-deletion combinations per seed, with PAE A→B DiD "
+      "−2.45 Å and −3.75 Å (625/625 negative).")
+    A("2. **Seed strengthening is rejected.** The +0.05 rise from +0.22 to +0.27 fails the 5⁸ = "
+      "390,625 single-deletion combination check (min −0.030, max +0.200; 379,985 positive, 2,560 "
+      "tie, 8,080 negative).")
+    A("3. **No motif attribution.** S2/S3 conserve CGU (660/660; 12/12) and create UCGU and UACC "
+      "(3/3), and S3 carries an internal 3-bp stem candidate (ViennaRNA 1.2189%, existing v1.4.0 "
+      "calculation); sequence constraints and residual structural confounding preclude attribution to "
+      "a specific recognition motif or biological binding preference.")
+    A("4. **Every control exceeds native.** The seed-matched S2/S3 controls exceed the native RNA "
+      "median ipTM in both proteins and both seeds (ΔipTM +0.040 to +0.400; 18/25–25/25 cross pairs), "
+      "and the native-referenced DiD is positive for all four control-by-seed combinations (S2 "
+      "+0.060 with 535/625 > 0 at seed 186001, not complete separation; +0.090 with 625/625 at seed "
+      "186003; S3 +0.280 and +0.360, 625/625 each).")
+    A("5. **No inferential statistics.** The 5 models per job are 5 diffusion samples from one seed "
+      "(pseudo-replicates); AF3 m0–m4 are ranked models; all cross-pair counts, leave-one-out ranges, "
+      "DiDs and the 390,625-combination check are descriptive quantities.")
+    A("6. **Status.** v1.5.0 is a **LOCAL commit only — NOT pushed**. GitHub main = v1.4.1 "
+      "(commit 727f4879); Release v1.0.0 and Zenodo DOI 10.5281/zenodo.25713266 unchanged; no v1.5.0 "
+      "Release or Zenodo record. The v1.2.0 core 15-model, v1.3.0 25-model and v1.4.0 25-model "
+      "numbers are unchanged.")
+    A("")
+    A("### S3.11 Figure 6")
+    A("")
+    A("- Figure 6 — `figures/fig6_v150_2x2x2_reversal.png` (+ `.pdf`, 300 dpi): (A) 2×2×2 core cell "
+      "ipTM medians, S2 vs S3, 8 cells × 5 models; (B) S3 − S2 ΔipTM per protein and seed with "
+      "25-combination leave-one-out ranges; (C) DiD of the S3 − S2 contrast per seed with 625 "
+      "single-deletion ranges and PAE DiD; (D) 390,625-combination distribution of "
+      "DiD(186003) − DiD(186001) — seed-strengthening claim rejected.")
+    A("")
+    A("## Appendix F. v1.5.0 per-model table (20 new models)")
+    A("")
+    A("| Job | m | seed | ipTM | pTM | rank | has_clash | fd | Cα pLDDT | RNA pLDDT | min PAE A→B | med PAE A→B | <3.5 Å | 2.0–3.5 Å | <2.0 Å | min dist | DUF pLDDT | non-DUF pLDDT | nt 5–11 <3.5 Å | scissile nt 6–7 |")
+    A("| :-: | :-: | ---: | ---: | ---: | ---: | :-: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for r in S15["models"]:
+        A(f"| {r['short']} | {r['model']} | {r['seed']} | {r['iptm']:.2f} | {r['ptm']:.2f} | {r['ranking_score']:.2f} | {r['has_clash']:.1f} | "
+          f"{r['fraction_disordered']:.2f} | {r['plddt_protein_CA']:.2f} | {r['plddt_rna_all']:.2f} | {r['pae_min_A_to_B']:.1f} | "
+          f"{r['pae_median_A_to_B']:.1f} | {r['contacts_lt3_5']:.0f} | {r['contacts_2_0_3_5']:.0f} | {r['contacts_lt2_0']:.0f} | "
+          f"{r['min_prot_rna_dist']:.2f} | {r['plddt_duf_mean']:.2f} | {r['plddt_nonduf_mean']:.2f} | {r['rna_pos5_11_contacts']:.0f} | {r['scissile_contacts']:.0f} |")
+    A("")
+    A("Job keys: A·D2-3 = A0A0E0RS31 + S2 (186003); A·D3-3 = A0A0E0RS31 + S3 (186003); I·D2-3 = I1RW29 + "
+      "S2 (186003); I·D3-3 = I1RW29 + S3 (186003). `nt 5–11` and `scissile nt 6–7` are positional "
+      "windows in the 15-mer (for controls these are not a motif). 2.0–3.5 Å = contacts < 3.5 Å minus "
+      "pairs < 2.0 Å.")
+    A("")
+    return "\n".join(L)
+
 md = TEMPLATE.replace("@@UPDATE_TS@@", UPDATE_TS)
 SUPP = build_supplement()
 SUPP14 = build_supplement_v140()
+SUPP15 = build_supplement_v150()
 _ins = md.rfind("\n\n*Updated: " + UPDATE_TS)
 assert _ins > 0
-md = md[:_ins] + "\n\n" + SUPP + "\n\n" + SUPP14 + md[_ins:]
+md = md[:_ins] + "\n\n" + SUPP + "\n\n" + SUPP14 + "\n\n" + SUPP15 + md[_ins:]
 BAD = ("Version 1.0.0", "v1.0.0 \u2014 local", "DOI pending", "binds" + " best",
        "binds the native RNA " + "best", "contra" + "diction", "\ubaa8\uc21c",
        "all 10 A0A0E0RS31 models have fraction_disordered 0.53")
 for bad in BAD:
     assert bad not in md, bad
-for required in ("Version 1.4.0", "v1.2.0", "paralog higher 14", "12/12", "0.53 in 9 of the 10 A0A0E0RS31 models",
+for required in ("Version 1.5.0", "v1.2.0", "paralog higher 14", "12/12", "0.53 in 9 of the 10 A0A0E0RS31 models",
                  "shufRNA m3", "6,119,917\u20136,121,664", "1,278 nt", "DUF6590-only", "median 83",
                  "0 paralog models", "2026-12-29 09:00 KST", "cannot adjudicate",
                  "## Supplement S1 (v1.3.0)", "2×2 factorial", "25 further models", "CAUUCUAAUCUCAUG",
@@ -984,7 +1289,15 @@ for required in ("Version 1.4.0", "v1.2.0", "paralog higher 14", "12/12", "0.53 
                  "robust technical result", "residual bias",
                  "## Appendix E. v1.4.0 per-model table (25 models)", "fig5_v140_dinuc_controls.png",
                  "results/v140_controls_summary.json", "137 pairs", "22/25", "41", "0.46",
-                 "PAE direction note"):
+                 "PAE direction note",
+                 "## Supplement S3 (v1.5.0)", "2×2×2 seed-186003", "85 unique models", "390,625", "379,985",
+                 "8,080", "2,560", "−0.030", "+0.200", "+0.220", "+0.270", "625/625", "660/660", "3/3",
+                 "535/625", "12 tie", "78 < 0", "ALLOWED", "PROHIBITED", "upper-bound conclusion",
+                 "Sequence constraints and residual structural confounding preclude attribution to a "
+                 "specific recognition motif or biological binding preference.",
+                 "## Appendix F. v1.5.0 per-model table (20 new models)", "fig6_v150_2x2x2_reversal.png",
+                 "results/v150_2x2x2_summary.json", "LOCAL COMMIT", "NOT pushed", "727f4879", "v1.4.1",
+                 "1.2189%", "−2.45", "−3.75", "S3 − S2", "Table S17"):
     assert required in md, required
 
 # the v1.3.0 supplement must not report any inferential statistic

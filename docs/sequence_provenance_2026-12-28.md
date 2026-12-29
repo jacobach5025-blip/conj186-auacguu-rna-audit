@@ -1,6 +1,6 @@
 # #186 — Sequence provenance note (A0A0E0RS31 downstream AU|ACGUU; paralog I1RW29)
 
-**업데이트: 2026-12-29 21:47 KST** · Version 1.2.0 (GitHub main 2011dc47; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-30 01:30 KST** · Version 1.2.0 (GitHub main 2011dc47; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
 
 This note records how the 15-nt RNA and its controls were derived from public genome records (Phase 1),
 separate from the AF3 analysis (Phase 2). It is the packaged record behind `data/HG970332_down_6119400_6119920.fa`

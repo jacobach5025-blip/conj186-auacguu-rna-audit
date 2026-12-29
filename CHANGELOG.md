@@ -1,11 +1,54 @@
 # CHANGELOG — #186 independent computational audit (`conj186-auacguu-rna-audit`)
 
-**업데이트: 2026-12-29 21:47 KST** · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-30 01:30 KST** · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
 
 All versions after v1.0.0 were built locally and then fast-forwarded to GitHub main: v1.2.0 (2011dc47),
 v1.3.0 (e99a281) and v1.4.0 (0e701e5). GitHub main is v1.4.0; the published record (Release v1.0.0,
 Zenodo record 25713266, Version DOI 10.5281/zenodo.25713266, Concept DOI 10.5281/zenodo.25713265) is
 unchanged.
+
+**v1.5.0 is a LOCAL commit only — NOT pushed.** GitHub main remains v1.4.1 (727f4879); the published record (Release v1.0.0, Zenodo record 25713266, Version DOI 10.5281/zenodo.25713266, Concept DOI 10.5281/zenodo.25713265) is unchanged; no v1.5.0 Release or Zenodo record.
+
+## v1.5.0 — supplement, LOCAL COMMIT ONLY (NOT pushed) (2026-12-30 01:30 KST) — 2×2×2 seed-186003 completion: S2/S3 control RNAs × A0A0E0RS31/I1RW29 × seed 186003, 4 jobs × 5 models = 20 new models (85 unique models)
+
+- **Status:** local git commit only — **NOT pushed**. GitHub main = v1.4.1 (`727f4879`); Release v1.0.0 and Zenodo
+  DOI 10.5281/zenodo.25713266 unchanged; no v1.5.0 Release or Zenodo record; no external comment, issue or tag.
+- Four further AF3 jobs run for 2026-12-30 (KST), raw archives `attachments/2026-12-30/fold_conj186_*.zip` extracted
+  cleanly (19 files each, byte-identical to archive members; unrelated #135 folders/archives untouched) into
+  `tmp/af3_2026-12-30/` (`1_186_A0A_S2_186003`, `2_186_A0A_S3_186003`, `3_186_I1RW29_S2_186003`,
+  `4_186_I1RW29_S3_186003`); packaged inputs in `inputs/v150/`: `a0a_s2_186003`, `a0a_s3_186003`,
+  `i1_s2_186003`, `i1_s3_186003` (all template-free, `has_clash = 0.0` 20/20, 0 `_ma_template` rows; chain order
+  A = protein 425/364 aa, B = 15-nt RNA; seed 186003 4/4).
+- **Balanced 2×2×2 core closed:** protein {A0A0E0RS31, I1RW29} × RNA {S2, S3} × seed {186001, 186003} =
+  8 cells × 5 models = 40 models. Total unique models: 65 existing + 20 new = **85** (17 jobs × 5).
+- **Key results (descriptive only, no inferential statistics):** median ipTM a0a_s2 0.42, a0a_s3 0.64, i1_s2 0.52,
+  i1_s3 0.47; median ipTM contrasts vs seed-matched native: A0A·S2 186001 +0.200 (23/25), 186003 +0.180 (20/25);
+  A0A·S3 +0.320 (25/25), +0.400 (25/25); I1·S2 +0.140 (22/25), +0.090 (20/25); I1·S3 +0.040 (22/25), +0.040
+  (18/25). ΔPAE A→B (summary): −8.32 / −10.36 / −2.04 / −1.63 Å (186001) and −7.07 / −10.24 / −1.98 / −1.40 Å
+  (186003). All 200/200 leave-one-out combinations positive for ΔipTM and negative for ΔPAE.
+- **Core finding — protein-dependent S3 − S2 ranking reversal across both seeds:** S3 − S2 = +0.120 (186001) and
+  +0.220 (186003) in A0A0E0RS31, −0.100 and −0.050 in I1RW29. DiD of the S3 − S2 contrast: seed 186001 **+0.220**
+  (625 LOO +0.150 to +0.280, 625/625 > 0; PAE DiD −2.45 Å, 625/625 < 0); seed 186003 **+0.270** (625 LOO +0.250 to
+  +0.350, 625/625 > 0; PAE DiD −3.75 Å, 625/625 < 0).
+- **Self-falsification of seed strengthening:** the +0.05 point-estimate rise (0.27 − 0.22) fails the 5⁸ = 390,625
+  single-deletion combination check — min −0.030, max +0.200; positive 379,985, tie 2,560, negative 8,080
+  (3-decimal rounded values) → claim REJECTED.
+- **Native-referenced DiD:** S2 186001 +0.060 (535/625 > 0, 12 tie, 78 < 0 — not complete separation), 186003
+  +0.090 (625/625); S3 186001 +0.280 (625/625), 186003 +0.360 (625/625).
+- **Confounding enumeration re-verified:** 660 → 12 → 3 → 2 = exactly S2 and S3; CGU conserved 660/660 (12/12);
+  UCGU + UACC forced in 3/3 motif-mismatch ≥ 3 sequences; S3 internal 3-bp stem candidate (U2–A11, A3–U10,
+  U4–G9 wobble; existing ViennaRNA probability **1.2189%**, cited, not re-run). Allowed vs prohibited claims table
+  and the exact English upper-bound conclusion included.
+- **Local <2.0 Å overlaps:** `has_clash = 0.0` 20/20, yet 18/20 models have **120 pairs** (38 pairs <1.5 Å;
+  min 0.61 Å, a0a_s2_186003 m4 279 SER OG – nt11 A C2); ranking_score formula reproduced (max |residual| 0.007).
+- **New files:** `scripts/12_analyze_v150_2x2x2.py` (clean archive extraction, overlap check, 2×2×2 + 625-LOO +
+  390,625-combination stats, confounding enumeration), `scripts/13_make_fig6_v150_2x2x2_reversal.py`,
+  `figures/fig6_v150_2x2x2_reversal.{png,pdf}`, `results/v150_2x2x2_summary.json`, `results/v150_models_20.csv`,
+  `results/v150_clashes_20.csv`, `results/v150_clashes_summary_20.csv`, `results/v150_contacts_per_nucleotide_20.csv`,
+  `inputs/v150/` (4 JSON + metadata), `docs/v150_2x2x2_supplement_2026-12-30.md`; MANUSCRIPT.md + Supplement S3 +
+  Appendix F; MANUSCRIPT_KO.pdf (29 pages, stamp on every page); README status table shows “v1.5.0 local commit —
+  NOT pushed · GitHub main = v1.4.1 (727f4879) · Release v1.0.0 / Zenodo DOI unchanged”; manifest regenerated.
+  v1.2.0 / v1.3.0 / v1.4.0 numbers unchanged.
 
 ## v1.4.0 — supplement (2026-12-29 21:47 KST) — dinucleotide-matched S2/S3 control RNAs and the I1RW29 × shufRNA seed-186003 replicate, 5 jobs × 5 models = 25 models
 

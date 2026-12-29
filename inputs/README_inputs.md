@@ -1,6 +1,6 @@
 # #186 A0A0E0RS31 DUF6590 × AU|ACGUU RNA — AlphaFold Server v3 입력 4종 (실행 3종 · 미실행 1종)
 
-> **업데이트: 2026-12-29 21:47 KST**
+> **업데이트: 2026-12-30 01:30 KST**
 > 작성: Gilboda (@gilboda1), Ph.D. · 로컬 preprint 패키지(`publish/conj186-auacguu-rna-audit/`) · **실행 3종(각 5모델, 15모델) · 미실행 1종(NOT EXECUTED)**
 
 ## 무엇이 들어 있나
@@ -44,7 +44,7 @@
 
 ## v1.3.0 보충 입력 5종 (`inputs/v130/` — 2026-12-29 실행, 5작업 × 5모델 = 25모델)
 
-**업데이트: 2026-12-29 21:47 KST** · v1.3.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+**업데이트: 2026-12-30 01:30 KST** · v1.3.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
 
 | # | 파일 (`inputs/v130/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_today/`) |
 | :-: | --- | ---: | --- | --- | --- | --- |
@@ -64,7 +64,7 @@
 
 ## v1.4.0 보충 입력 5종 (`inputs/v140/` — 2026-12-29 저녁 실행, 5작업 × 5모델 = 25모델)
 
-**업데이트: 2026-12-29 21:47 KST** · v1.4.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+**업데이트: 2026-12-30 01:30 KST** · v1.4.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
 
 | 키 | 파일 (`inputs/v140/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_today_pm/`) |
 | :-: | --- | ---: | --- | --- | --- | --- |
@@ -78,3 +78,22 @@
 - I1RW29×shufRNA seed 186003은 v1.2.0 코어 `paralog`(I1RW29×native seed 186003, 중앙값 0.430)과 짝을 이뤄 정정 ①을 반영한다(신규 0.420 → ΔipTM −0.010).
 - 검증: 25/25 mmCIF `_ma_template` 0행, `templates/` 0, 25/25 `has_clash = 0.0`; 체인 A/B 서열·토큰·원자 수 모델별 assert.
 - 메타: `inputs/v140/inputs_metadata_v140.json`. 결과: `results/v140_controls_summary.json`(+ `v140_models_25.csv`, `v140_clashes_25.csv`, `v140_clashes_summary_25.csv`, `v140_contacts_per_nucleotide_25.csv`). 그림 5 `figures/fig5_v140_dinuc_controls.png`. 자유 RNA ViennaRNA 2.8.0 보충 계산 포함. 추론적 p-값 없음.
+
+
+---
+
+## v1.5.0 보충 입력 4종 (`inputs/v150/` — 2026-12-30 실행, 4작업 × 5모델 = 20 신규 모델)
+
+**업데이트: 2026-12-30 01:30 KST** · v1.5.0 보충 (LOCAL commit only — NOT pushed; GitHub main v1.4.1 727f4879; Release v1.0.0·기존 DOI 유지) · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, seed 186003, 각 5모델 = **20모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+
+| 키 | 파일 (`inputs/v150/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_2026-12-30/`) |
+| :-: | --- | ---: | --- | --- | --- | --- |
+| A·D2-3 | `CONJ186_A0A0E0RS31_S2_seed186003.json` | 186003 | `CONJ186_A0A0E0RS31_S2_seed186003` | 425 + 15 → **440** | A0A0E0RS31 + S2 `AUAUAUCGUUACCUC` | `1_186_A0A_S2_186003/` |
+| A·D3-3 | `CONJ186_A0A0E0RS31_S3_seed186003.json` | 186003 | `CONJ186_A0A0E0RS31_S3_seed186003` | 425 + 15 → **440** | A0A0E0RS31 + S3 `AUAUUAUCGUACCUC` | `2_186_A0A_S3_186003/` |
+| I·D2-3 | `CONJ186_I1RW29_S2_seed186003.json` | 186003 | `CONJ186_I1RW29_S2_seed186003` | 364 + 15 → **379** | I1RW29 + S2 `AUAUAUCGUUACCUC` | `3_186_I1RW29_S2_186003/` |
+| I·D3-3 | `CONJ186_I1RW29_S3_seed186003.json` | 186003 | `CONJ186_I1RW29_S3_seed186003` | 364 + 15 → **379** | I1RW29 + S3 `AUAUUAUCGUACCUC` | `4_186_I1RW29_S3_186003/` |
+
+- 원시 zip 4종은 `attachments/2026-12-30/fold_conj186_*_seed186003-*.zip`(zip SHA-256는 `results/v150_2x2x2_summary.json → raw_archives`에 기록)이며, 멤버 바이트 단위로 깨끗하게 추출·검증했다(각 19파일). 같은 폴더의 무관한 #135 폴더·아카이브는 건드리지 않았다.
+- seed-186003 완성으로 균형 2×2×2 코어(단백질 {A0A0E0RS31, I1RW29} × RNA {S2, S3} × seed {186001, 186003} = 8세포 × 5 = **40모델**)가 닫히고, 패키지 전체는 65 + 20 = **85 고유 모델**(17작업 × 5)이 된다.
+- 검증: 20/20 mmCIF `_ma_template` 0행, `templates/` 0, 20/20 `has_clash = 0.0`; 체인 순서 A=단백질(425/364 aa)·B=15-nt RNA, 토큰·원자 수 모델별 assert.
+- 메타: `inputs/v150/inputs_metadata_v150.json`. 결과: `results/v150_2x2x2_summary.json`(+ `v150_models_20.csv`, `v150_clashes_20.csv`, `v150_clashes_summary_20.csv`, `v150_contacts_per_nucleotide_20.csv`). 그림 6 `figures/fig6_v150_2x2x2_reversal.png`. 추론적 p-값 없음.

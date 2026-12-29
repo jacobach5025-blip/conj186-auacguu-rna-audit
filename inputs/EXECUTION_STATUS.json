@@ -1,6 +1,6 @@
 {
  "conjecture": "186",
- "updated": "2026-12-29 21:47 KST",
+ "updated": "2026-12-30 01:30 KST",
  "executed": [
   {
    "file": "af3_186_A0A0E0RS31_nativeRNA.json",
@@ -158,5 +158,60 @@
    "dir_key": "i1_shuf_186003"
   }
  ],
- "v140_note": "2026-12-29 evening AF3 supplement: 5 jobs x 5 models = 25 models, all template-free, all has_clash = 0.0; dinucleotide-matched control RNAs S2/S3 (A0A0E0RS31, I1RW29, seed 186001) + I1RW29 x shufRNA seed 186003; packaged under inputs/v140/."
+ "v140_note": "2026-12-29 evening AF3 supplement: 5 jobs x 5 models = 25 models, all template-free, all has_clash = 0.0; dinucleotide-matched control RNAs S2/S3 (A0A0E0RS31, I1RW29, seed 186001) + I1RW29 x shufRNA seed 186003; packaged under inputs/v140/.",
+ "v150_executed": [
+  {
+   "file": "v150/CONJ186_A0A0E0RS31_S2_seed186003.json",
+   "name": "CONJ186_A0A0E0RS31_S2_seed186003",
+   "seed": "186003",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_2026-12-30/1_186_A0A_S2_186003/",
+   "n_models": 5,
+   "design": "A0A0E0RS31 425 aa + dinucleotide-matched control S2 RNA AUAUAUCGUUACCUC",
+   "dir_key": "a0a_s2_186003",
+   "zip_file": "fold_conj186_a0a0e0rs31_s2_seed186003-6022d98560054b1fb233308f014c905e.zip",
+   "zip_sha256": "5dbc06b4252890b04eb34be985c183fb4982453426388916fa79eaf1bd134d35"
+  },
+  {
+   "file": "v150/CONJ186_A0A0E0RS31_S3_seed186003.json",
+   "name": "CONJ186_A0A0E0RS31_S3_seed186003",
+   "seed": "186003",
+   "tokens": 440,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_2026-12-30/2_186_A0A_S3_186003/",
+   "n_models": 5,
+   "design": "A0A0E0RS31 425 aa + dinucleotide-matched control S3 RNA AUAUUAUCGUACCUC",
+   "dir_key": "a0a_s3_186003",
+   "zip_file": "fold_conj186_a0a0e0rs31_s3_seed186003-11a734257f30473ea50b7f072ac074d9.zip",
+   "zip_sha256": "ff1234dfceccd879280a3b1cb3e278361e9989d8d401355eeedb31c9f7327206"
+  },
+  {
+   "file": "v150/CONJ186_I1RW29_S2_seed186003.json",
+   "name": "CONJ186_I1RW29_S2_seed186003",
+   "seed": "186003",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_2026-12-30/3_186_I1RW29_S2_186003/",
+   "n_models": 5,
+   "design": "I1RW29 364 aa + dinucleotide-matched control S2 RNA AUAUAUCGUUACCUC",
+   "dir_key": "i1_s2_186003",
+   "zip_file": "fold_conj186_i1rw29_s2_seed186003-7f89bc326c1b4a1d8f88ac61ffb1450e.zip",
+   "zip_sha256": "83a18db5cc774e28ad7413fdcb977f06c95471428009d5e79e1f030cbb1f70a1"
+  },
+  {
+   "file": "v150/CONJ186_I1RW29_S3_seed186003.json",
+   "name": "CONJ186_I1RW29_S3_seed186003",
+   "seed": "186003",
+   "tokens": 379,
+   "status": "EXECUTED",
+   "output_dir": "tmp/af3_2026-12-30/4_186_I1RW29_S3_186003/",
+   "n_models": 5,
+   "design": "I1RW29 364 aa + dinucleotide-matched control S3 RNA AUAUUAUCGUACCUC",
+   "dir_key": "i1_s3_186003",
+   "zip_file": "fold_conj186_i1rw29_s3_seed186003-2d156e1f8e384e18a2d05dc424ee4407.zip",
+   "zip_sha256": "33dabd4bb6e959bbb46a5a0b9ca087e45e5af3af23598a977eaec486270f4f59"
+  }
+ ],
+ "v150_note": "2026-12-30 KST AF3 supplement: 4 jobs x 5 models = 20 models, all template-free, all has_clash = 0.0; seed-186003 completion of the 2x2x2 core (S2/S3 control RNAs x A0A0E0RS31/I1RW29 x seed 186003); packaged under inputs/v150/; extracted from 4 zip archives in attachments/2026-12-30/ (unrelated #135 archives untouched)."
 }
