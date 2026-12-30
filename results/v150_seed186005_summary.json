@@ -1,0 +1,1591 @@
+{
+ "version": "1.5.0 (seed 186005 addendum)",
+ "date": "2026-12-30",
+ "update": "2026-12-30 19:56 KST",
+ "title": "v1.5.0 supplement addendum — A0A0E0RS31 seed 186005: S2/S3 control RNAs (2 jobs x 5 models = 10 new models; template-free)",
+ "status": "v1.5.0 supplement (seed 186005 addendum) — GitHub main; published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) unchanged; no v1.5.0 Release or Zenodo record. v1.2.0 / v1.3.0 / v1.4.0 / v1.5.0 (2x2x2 seed 186003) numbers unchanged.",
+ "design": {
+  "n_jobs": 2,
+  "n_models": 10,
+  "models_per_job": 5,
+  "rna_controls": {
+   "S2": "AUAUAUCGUUACCUC",
+   "S3": "AUAUUAUCGUACCUC"
+  },
+  "order": [
+   "a0a_s2_186005",
+   "a0a_s3_186005"
+  ],
+  "jobs": {
+   "a0a_s2_186005": {
+    "short": "A·D2-5",
+    "label": "A0A0E0RS31 (425 aa) + dinucleotide-matched control S2 RNA AUAUAUCGUUACCUC (seed 186005)",
+    "protein": "A0A0E0RS31",
+    "protein_len": 425,
+    "rna": "AUAUAUCGUUACCUC",
+    "rna_code": "S2",
+    "rna_name": "dinucleotide-matched control S2 15-nt RNA (A4 U6 C4 G1; AUACGUU removed)",
+    "seed": "186005",
+    "dir": "1_s2_186005",
+    "stem": "fold_conj186_a0a0e0rs31_s2_seed186005",
+    "job_name": "CONJ186_A0A0E0RS31_S2_seed186005",
+    "input_json": "inputs/v150_186005/CONJ186_A0A0E0RS31_S2_seed186005.json",
+    "input_sha256": "3efa00f6eef49d01cb835111890883dbaca7b332a2863bd7440ffcaefedcbaf4",
+    "tokens": 440,
+    "token_counts": {
+     "A": 425,
+     "B": 15
+    },
+    "atom_counts": {
+     "A": 3375,
+     "B": 312
+    }
+   },
+   "a0a_s3_186005": {
+    "short": "A·D3-5",
+    "label": "A0A0E0RS31 (425 aa) + dinucleotide-matched control S3 RNA AUAUUAUCGUACCUC (seed 186005)",
+    "protein": "A0A0E0RS31",
+    "protein_len": 425,
+    "rna": "AUAUUAUCGUACCUC",
+    "rna_code": "S3",
+    "rna_name": "dinucleotide-matched control S3 15-nt RNA (A4 U6 C4 G1; AUACGUU removed)",
+    "seed": "186005",
+    "dir": "2_s3_186005",
+    "stem": "fold_conj186_a0a0e0rs31_s3_seed186005",
+    "job_name": "CONJ186_A0A0E0RS31_S3_seed186005",
+    "input_json": "inputs/v150_186005/CONJ186_A0A0E0RS31_S3_seed186005.json",
+    "input_sha256": "77e73a8c872038a560940088a4b1a08c44894ff600727c019960b5318af865a3",
+    "tokens": 440,
+    "token_counts": {
+     "A": 425,
+     "B": 15
+    },
+    "atom_counts": {
+     "A": 3375,
+     "B": 312
+    }
+   }
+  },
+  "note": "Independent replication seed 186005 for the dinucleotide-matched S2/S3 control RNAs on A0A0E0RS31 only (native reference and I1RW29 not run at this seed). For seeds 186001 and 186003 the existing repository CSVs (v140_models_25.csv, v150_models_20.csv, v130_models_25.csv, models_15.csv) were re-read and asserted."
+ },
+ "raw_archives": {
+  "zip_dir": "attachments/2026-12-30/ (2 zip archives; SHA-256 per job)",
+  "af3_root": "tmp/af3_2026-12-30_eve/{1_s2_186005, 2_s3_186005}/",
+  "jobs": {
+   "a0a_s2_186005": {
+    "zip_file": "fold_conj186_a0a0e0rs31_s2_seed186005-89bdb0da94184efda85687b1f759e671.zip",
+    "zip_sha256": "bf8a5d3cc7d2b8c67e81e233e0c0e4e0669f50c4388d7e40036b86a5995c037a",
+    "extracted_dir": "tmp/af3_2026-12-30_eve/1_s2_186005/",
+    "n_files": 19,
+    "n_existing_identical": 19,
+    "n_written_now": 0,
+    "all_members_identical_to_zip": true,
+    "raw_files_sha256": {
+     "fold_conj186_a0a0e0rs31_s2_seed186005_full_data_0.json": "459529c718c024b07acbadce14be5b277a1872adc579e360fd334536211caf78",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_full_data_1.json": "587a6744df1ff552b3ce88fb4dc5101a3da376f9246c9108e7f23e11408a64f4",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_full_data_2.json": "b4f4bd0a002343c75d346fbc8e650ff1a49faf8d5000cd919d74fa0055f1f67c",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_full_data_3.json": "a6fb8a0f81622faa52bc2bb8db9032e44d728391f5b1a5a34d68a053bba88f5f",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_full_data_4.json": "fd3518a8a1d7bbbfd76cac7cd1b647dcb5654de46a4fd070249375a14b99cc25",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_job_request.json": "c4f2d63b77c209ccdf20e978b24ec219f3e55e4f1e9c47bbc14466ec2babe4fb",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_model_0.cif": "27e2b360d97c8191973c316c4ea06c51b1869f3ba76c46e20257d4c14a8b0615",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_model_1.cif": "a73c7b6cb69f9daf54f06542662550abcb148c54391d9e0ef9663e6e56d80e9b",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_model_2.cif": "58769c161591ebb23b2e1e2ed408d4629b123442bb4fd1d63ec3ab324cb209b0",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_model_3.cif": "ab319c4c03a63afc479a57a0685d63f5706f116746a8b3b9da6eea85c8b88b49",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_model_4.cif": "d236ab98cca1f53a13db85a6c9f24ea0930de0570595f6701bfb2680082b4135",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_summary_confidences_0.json": "5ebb06fa544e0d1611a7677177d5bd7ee1453c28891e12501e4909786f0c1233",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_summary_confidences_1.json": "8654bfa6d9e00413346000948b346d8dc8d1309b519bb09bc84d4c0a5359bec4",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_summary_confidences_2.json": "2c3c241974dedf93e0e6a1043ae0b3a822c4ecfdbf9290f1360f3fba60f2dfd6",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_summary_confidences_3.json": "da4e3dd8e7167789bb870a47a72b63e8ee49c0fe2e38652c6f617d213205cb3e",
+     "fold_conj186_a0a0e0rs31_s2_seed186005_summary_confidences_4.json": "27a41a0a2274115078eb5997f1e887ef6b9a0dd7ea7829641ddb44f5cd3ff56f",
+     "msas/fold_conj186_a0a0e0rs31_s2_seed186005_paired_msa_chains_a.a3m": "e338b3f3bf32fd58a90a63163041a741639a784a7a5b682d783cc00ce6d56a13",
+     "msas/fold_conj186_a0a0e0rs31_s2_seed186005_unpaired_msa_chains_a.a3m": "a41e80b6bff6a33c74e7f0396e5209ef6dec265b45634de2bad3295e7257d377",
+     "terms_of_use.md": "1ae90834413742f5185041af2e1bc7982321e2938b3b0c5367e00edd34c61df4"
+    }
+   },
+   "a0a_s3_186005": {
+    "zip_file": "fold_conj186_a0a0e0rs31_s3_seed186005-8d83711330104e3bbf77595a991a60f2.zip",
+    "zip_sha256": "873779d263bb29e353b6ef244064346ab0311bec51662ee7b47e20e86a1f2875",
+    "extracted_dir": "tmp/af3_2026-12-30_eve/2_s3_186005/",
+    "n_files": 19,
+    "n_existing_identical": 19,
+    "n_written_now": 0,
+    "all_members_identical_to_zip": true,
+    "raw_files_sha256": {
+     "fold_conj186_a0a0e0rs31_s3_seed186005_full_data_0.json": "5e52eaf2ccd09ae31c7321790e82ddd2209062b814c7c4c8882e431f8ff8b77d",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_full_data_1.json": "3e7b8a8b0e26629528dad70e15897dab1bfe37048ca08442d1b47886dc630bb0",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_full_data_2.json": "7cf4c96a05011a8a2f1659b1ed4da9cffc418472a15fc7459c8e5045b06b32cd",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_full_data_3.json": "5c5df2833a617cb4b4035fe0b73c684ca114ff32207e87804e67d2444b5e0a33",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_full_data_4.json": "8f44f40167c36d872dfa42199862c58065d4ad150d1f5b6d2f772701db4341bf",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_job_request.json": "56b5e16a2cba84777bb08285b9d83598af376e184a97960abd9164a50b0d2725",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_model_0.cif": "5ddab7ad5a22396b3a2bb1d44dc9dfc0923b03cbaadd2219769055efa7c2a0e5",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_model_1.cif": "30654a7c5d09734c61766d5271774b7c75694a7f9304a69711e13f07b2e4bec5",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_model_2.cif": "f0ed6da51b5436033c03682847d241dde4ea5e0df98831b8c4f1cdacbfe6a061",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_model_3.cif": "2d00b54dcc2ad83db4f8c87edb4eedd0ee391a1d6496d85af32a882f676251bb",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_model_4.cif": "b7d9da968cbf08b88b43748631fa81df00a8a21e4c3fd40127d201d3da62ce75",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_summary_confidences_0.json": "13feb8d956ed68a32b073f97b91af3c500c9cd91451d92b3abfee9da71d93517",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_summary_confidences_1.json": "f660bf642d9cd3c669fa3816561a1084fc741fe5bb9b95346105ea064589478f",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_summary_confidences_2.json": "96e85f708f773891cdb75df12de9ee67eac0facfcc9a363e7402f5158df73666",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_summary_confidences_3.json": "938c16619bd0703713a709d406935900ae77914b462b6b6d29f1d3b53c659a17",
+     "fold_conj186_a0a0e0rs31_s3_seed186005_summary_confidences_4.json": "3b53e2ab7b395bbbc7f300b02336be7988d91f2aa9f6415fe6ecc4a4cf09dc99",
+     "msas/fold_conj186_a0a0e0rs31_s3_seed186005_paired_msa_chains_a.a3m": "e338b3f3bf32fd58a90a63163041a741639a784a7a5b682d783cc00ce6d56a13",
+     "msas/fold_conj186_a0a0e0rs31_s3_seed186005_unpaired_msa_chains_a.a3m": "a41e80b6bff6a33c74e7f0396e5209ef6dec265b45634de2bad3295e7257d377",
+     "terms_of_use.md": "1ae90834413742f5185041af2e1bc7982321e2938b3b0c5367e00edd34c61df4"
+    }
+   }
+  }
+ },
+ "input_checks": {
+  "a0a_s2_186005": {
+   "job_key": "a0a_s2_186005",
+   "job_name": "CONJ186_A0A0E0RS31_S2_seed186005",
+   "seed": "186005",
+   "seed_expected": "186005",
+   "name_expected": "CONJ186_A0A0E0RS31_S2_seed186005",
+   "input_file": "inputs/v150_186005/CONJ186_A0A0E0RS31_S2_seed186005.json",
+   "input_sha256": "3efa00f6eef49d01cb835111890883dbaca7b332a2863bd7440ffcaefedcbaf4",
+   "packaged_input_identical": true,
+   "protein_len": 425,
+   "protein_equals_expected": true,
+   "rna_len": 15,
+   "rna_equals_expected": true,
+   "useStructureTemplate": false,
+   "n_proteinChain": 1,
+   "n_rnaSequence": 1,
+   "template_dir_present": false,
+   "dialect": "alphafoldserver",
+   "version": 3,
+   "n_sequences": 2,
+   "input_chain_order": [
+    "protein",
+    "rna"
+   ],
+   "total_tokens": 440
+  },
+  "a0a_s3_186005": {
+   "job_key": "a0a_s3_186005",
+   "job_name": "CONJ186_A0A0E0RS31_S3_seed186005",
+   "seed": "186005",
+   "seed_expected": "186005",
+   "name_expected": "CONJ186_A0A0E0RS31_S3_seed186005",
+   "input_file": "inputs/v150_186005/CONJ186_A0A0E0RS31_S3_seed186005.json",
+   "input_sha256": "77e73a8c872038a560940088a4b1a08c44894ff600727c019960b5318af865a3",
+   "packaged_input_identical": true,
+   "protein_len": 425,
+   "protein_equals_expected": true,
+   "rna_len": 15,
+   "rna_equals_expected": true,
+   "useStructureTemplate": false,
+   "n_proteinChain": 1,
+   "n_rnaSequence": 1,
+   "template_dir_present": false,
+   "dialect": "alphafoldserver",
+   "version": 3,
+   "n_sequences": 2,
+   "input_chain_order": [
+    "protein",
+    "rna"
+   ],
+   "total_tokens": 440
+  }
+ },
+ "chain_verification": {
+  "n_models_verified": 10,
+  "all_verified": true,
+  "chain_map": {
+   "A": "protein",
+   "B": "rna"
+  },
+  "chain_order": "submitted order [proteinChain, rnaSequence] -> output label_asym_id A = protein (425 aa), B = 15-nt RNA; no chain rearrangement in any model",
+  "protein_len": 425,
+  "rna_len": 15
+ },
+ "template_free": {
+  "n_jobs": 2,
+  "all_useStructureTemplate_false": true,
+  "n_template_dirs": 0,
+  "ma_template_rows_total": 0
+ },
+ "models": [
+  {
+   "condition": "a0a_s2_186005",
+   "short": "A·D2-5",
+   "model": 0,
+   "seed": "186005",
+   "rna": "AUAUAUCGUUACCUC",
+   "iptm": 0.47,
+   "ptm": 0.44,
+   "ranking_score": 0.73,
+   "has_clash": 0.0,
+   "pair_pae_min_AB_summary": 6.22,
+   "pae_min_A_to_B": 6.2,
+   "pae_min_B_to_A": 7.9,
+   "ranking_formula_value": 0.729,
+   "ranking_residual": 0.001,
+   "fraction_disordered": 0.53,
+   "contacts_lt3_5": 57,
+   "contacts_lt2_0": 4,
+   "min_prot_rna_dist": 0.83
+  },
+  {
+   "condition": "a0a_s2_186005",
+   "short": "A·D2-5",
+   "model": 1,
+   "seed": "186005",
+   "rna": "AUAUAUCGUUACCUC",
+   "iptm": 0.42,
+   "ptm": 0.44,
+   "ranking_score": 0.69,
+   "has_clash": 0.0,
+   "pair_pae_min_AB_summary": 7.37,
+   "pae_min_A_to_B": 7.4,
+   "pae_min_B_to_A": 8.8,
+   "ranking_formula_value": 0.689,
+   "ranking_residual": 0.001,
+   "fraction_disordered": 0.53,
+   "contacts_lt3_5": 72,
+   "contacts_lt2_0": 3,
+   "min_prot_rna_dist": 0.84
+  },
+  {
+   "condition": "a0a_s2_186005",
+   "short": "A·D2-5",
+   "model": 2,
+   "seed": "186005",
+   "rna": "AUAUAUCGUUACCUC",
+   "iptm": 0.32,
+   "ptm": 0.44,
+   "ranking_score": 0.61,
+   "has_clash": 0.0,
+   "pair_pae_min_AB_summary": 8.25,
+   "pae_min_A_to_B": 8.2,
+   "pae_min_B_to_A": 9.0,
+   "ranking_formula_value": 0.609,
+   "ranking_residual": 0.001,
+   "fraction_disordered": 0.53,
+   "contacts_lt3_5": 50,
+   "contacts_lt2_0": 2,
+   "min_prot_rna_dist": 1.34
+  },
+  {
+   "condition": "a0a_s2_186005",
+   "short": "A·D2-5",
+   "model": 3,
+   "seed": "186005",
+   "rna": "AUAUAUCGUUACCUC",
+   "iptm": 0.28,
+   "ptm": 0.44,
+   "ranking_score": 0.58,
+   "has_clash": 0.0,
+   "pair_pae_min_AB_summary": 8.17,
+   "pae_min_A_to_B": 8.2,
+   "pae_min_B_to_A": 10.2,
+   "ranking_formula_value": 0.577,
+   "ranking_residual": 0.003,
+   "fraction_disordered": 0.53,
+   "contacts_lt3_5": 35,
+   "contacts_lt2_0": 1,
+   "min_prot_rna_dist": 1.75
+  },
+  {
+   "condition": "a0a_s2_186005",
+   "short": "A·D2-5",
+   "model": 4,
+   "seed": "186005",
+   "rna": "AUAUAUCGUUACCUC",
+   "iptm": 0.27,
+   "ptm": 0.44,
+   "ranking_score": 0.57,
+   "has_clash": 0.0,
+   "pair_pae_min_AB_summary": 11.27,
+   "pae_min_A_to_B": 11.3,
+   "pae_min_B_to_A": 13.2,
+   "ranking_formula_value": 0.569,
+   "ranking_residual": 0.001,
+   "fraction_disordered": 0.53,
+   "contacts_lt3_5": 69,
+   "contacts_lt2_0": 5,
+   "min_prot_rna_dist": 1.42
+  },
+  {
+   "condition": "a0a_s3_186005",
+   "short": "A·D3-5",
+   "model": 0,
+   "seed": "186005",
+   "rna": "AUAUUAUCGUACCUC",
+   "iptm": 0.74,
+   "ptm": 0.45,
+   "ranking_score": 0.93,
+   "has_clash": 0.0,
+   "pair_pae_min_AB_summary": 2.7,
+   "pae_min_A_to_B": 2.7,
+   "pae_min_B_to_A": 3.0,
+   "ranking_formula_value": 0.937,
+   "ranking_residual": -0.007,
+   "fraction_disordered": 0.51,
+   "contacts_lt3_5": 85,
+   "contacts_lt2_0": 3,
+   "min_prot_rna_dist": 1.91
+  },
+  {
+   "condition": "a0a_s3_186005",
+   "short": "A·D3-5",
+   "model": 1,
+   "seed": "186005",
+   "rna": "AUAUUAUCGUACCUC",
+   "iptm": 0.67,
+   "ptm": 0.45,
+   "ranking_score": 0.9,
+   "has_clash": 0.0,
+   "pair_pae_min_AB_summary": 2.88,
+   "pae_min_A_to_B": 2.9,
+   "pae_min_B_to_A": 3.8,
+   "ranking_formula_value": 0.896,
+   "ranking_residual": 0.004,
+   "fraction_disordered": 0.54,
+   "contacts_lt3_5": 78,
+   "contacts_lt2_0": 1,
+   "min_prot_rna_dist": 1.76
+  },
+  {
+   "condition": "a0a_s3_186005",
+   "short": "A·D3-5",
+   "model": 2,
+   "seed": "186005",
+   "rna": "AUAUUAUCGUACCUC",
+   "iptm": 0.63,
+   "ptm": 0.45,
+   "ranking_score": 0.87,
+   "has_clash": 0.0,
+   "pair_pae_min_AB_summary": 3.79,
+   "pae_min_A_to_B": 3.8,
+   "pae_min_B_to_A": 4.6,
+   "ranking_formula_value": 0.864,
+   "ranking_residual": 0.006,
+   "fraction_disordered": 0.54,
+   "contacts_lt3_5": 75,
+   "contacts_lt2_0": 3,
+   "min_prot_rna_dist": 1.55
+  },
+  {
+   "condition": "a0a_s3_186005",
+   "short": "A·D3-5",
+   "model": 3,
+   "seed": "186005",
+   "rna": "AUAUUAUCGUACCUC",
+   "iptm": 0.56,
+   "ptm": 0.45,
+   "ranking_score": 0.81,
+   "has_clash": 0.0,
+   "pair_pae_min_AB_summary": 4.21,
+   "pae_min_A_to_B": 4.2,
+   "pae_min_B_to_A": 4.9,
+   "ranking_formula_value": 0.808,
+   "ranking_residual": 0.002,
+   "fraction_disordered": 0.54,
+   "contacts_lt3_5": 119,
+   "contacts_lt2_0": 8,
+   "min_prot_rna_dist": 1.62
+  },
+  {
+   "condition": "a0a_s3_186005",
+   "short": "A·D3-5",
+   "model": 4,
+   "seed": "186005",
+   "rna": "AUAUUAUCGUACCUC",
+   "iptm": 0.58,
+   "ptm": 0.45,
+   "ranking_score": 0.81,
+   "has_clash": 0.0,
+   "pair_pae_min_AB_summary": 4.26,
+   "pae_min_A_to_B": 4.3,
+   "pae_min_B_to_A": 5.0,
+   "ranking_formula_value": 0.809,
+   "ranking_residual": 0.001,
+   "fraction_disordered": 0.51,
+   "contacts_lt3_5": 58,
+   "contacts_lt2_0": 0,
+   "min_prot_rna_dist": 2.03
+  }
+ ],
+ "job_summaries": {
+  "a0a_s2_186005": {
+   "n_models": 5,
+   "medians": {
+    "iptm": 0.32,
+    "ptm": 0.44,
+    "ranking_score": 0.61,
+    "fraction_disordered": 0.53,
+    "pair_iptm_A_B": 0.32,
+    "pair_pae_min_AB_summary": 8.17,
+    "pae_min_A_to_B": 8.2,
+    "pae_median_A_to_B": 30.2,
+    "pae_min_B_to_A": 9.0,
+    "pae_median_B_to_A": 30.6,
+    "plddt_protein_CA": 67.94,
+    "plddt_rna_all": 30.96,
+    "contacts_lt3_5": 57.0,
+    "contacts_2_0_3_5": 53.0,
+    "contacts_lt2_0": 3.0,
+    "contacts_lt1_5": 1.0,
+    "min_prot_rna_dist": 1.34
+   },
+   "ranges": {
+    "iptm": [
+     0.27,
+     0.47
+    ],
+    "ptm": [
+     0.44,
+     0.44
+    ],
+    "ranking_score": [
+     0.57,
+     0.73
+    ],
+    "fraction_disordered": [
+     0.53,
+     0.53
+    ],
+    "pair_iptm_A_B": [
+     0.27,
+     0.47
+    ],
+    "pair_pae_min_AB_summary": [
+     6.22,
+     11.27
+    ],
+    "pae_min_A_to_B": [
+     6.2,
+     11.3
+    ],
+    "pae_median_A_to_B": [
+     29.0,
+     30.6
+    ],
+    "pae_min_B_to_A": [
+     7.9,
+     13.2
+    ],
+    "pae_median_B_to_A": [
+     30.3,
+     30.9
+    ],
+    "plddt_protein_CA": [
+     67.44,
+     68.21
+    ],
+    "plddt_rna_all": [
+     27.84,
+     43.36
+    ],
+    "contacts_lt3_5": [
+     35.0,
+     72.0
+    ],
+    "contacts_2_0_3_5": [
+     34.0,
+     69.0
+    ],
+    "contacts_lt2_0": [
+     1.0,
+     5.0
+    ],
+    "contacts_lt1_5": [
+     0.0,
+     2.0
+    ],
+    "min_prot_rna_dist": [
+     0.83,
+     1.75
+    ]
+   },
+   "stats": {
+    "iptm": {
+     "min": 0.27,
+     "max": 0.47,
+     "mean": 0.352,
+     "median": 0.32,
+     "values": [
+      0.47,
+      0.42,
+      0.32,
+      0.28,
+      0.27
+     ]
+    },
+    "ptm": {
+     "min": 0.44,
+     "max": 0.44,
+     "mean": 0.44,
+     "median": 0.44,
+     "values": [
+      0.44,
+      0.44,
+      0.44,
+      0.44,
+      0.44
+     ]
+    },
+    "ranking_score": {
+     "min": 0.57,
+     "max": 0.73,
+     "mean": 0.636,
+     "median": 0.61,
+     "values": [
+      0.73,
+      0.69,
+      0.61,
+      0.58,
+      0.57
+     ]
+    },
+    "fraction_disordered": {
+     "min": 0.53,
+     "max": 0.53,
+     "mean": 0.53,
+     "median": 0.53,
+     "values": [
+      0.53,
+      0.53,
+      0.53,
+      0.53,
+      0.53
+     ]
+    },
+    "pair_iptm_A_B": {
+     "min": 0.27,
+     "max": 0.47,
+     "mean": 0.352,
+     "median": 0.32,
+     "values": [
+      0.47,
+      0.42,
+      0.32,
+      0.28,
+      0.27
+     ]
+    },
+    "pair_pae_min_AB_summary": {
+     "min": 6.22,
+     "max": 11.27,
+     "mean": 8.256,
+     "median": 8.17,
+     "values": [
+      6.22,
+      7.37,
+      8.25,
+      8.17,
+      11.27
+     ]
+    },
+    "pae_min_A_to_B": {
+     "min": 6.2,
+     "max": 11.3,
+     "mean": 8.26,
+     "median": 8.2,
+     "values": [
+      6.2,
+      7.4,
+      8.2,
+      8.2,
+      11.3
+     ]
+    },
+    "pae_median_A_to_B": {
+     "min": 29.0,
+     "max": 30.6,
+     "mean": 30.02,
+     "median": 30.2,
+     "values": [
+      30.6,
+      29.0,
+      30.2,
+      29.9,
+      30.4
+     ]
+    },
+    "pae_min_B_to_A": {
+     "min": 7.9,
+     "max": 13.2,
+     "mean": 9.82,
+     "median": 9.0,
+     "values": [
+      7.9,
+      8.8,
+      9.0,
+      10.2,
+      13.2
+     ]
+    },
+    "pae_median_B_to_A": {
+     "min": 30.3,
+     "max": 30.9,
+     "mean": 30.6,
+     "median": 30.6,
+     "values": [
+      30.7,
+      30.3,
+      30.5,
+      30.6,
+      30.9
+     ]
+    },
+    "plddt_protein_CA": {
+     "min": 67.44,
+     "max": 68.21,
+     "mean": 67.926,
+     "median": 67.94,
+     "values": [
+      67.94,
+      68.21,
+      67.89,
+      68.15,
+      67.44
+     ]
+    },
+    "plddt_rna_all": {
+     "min": 27.84,
+     "max": 43.36,
+     "mean": 34.476,
+     "median": 30.96,
+     "values": [
+      43.36,
+      39.41,
+      30.81,
+      30.96,
+      27.84
+     ]
+    },
+    "contacts_lt3_5": {
+     "min": 35.0,
+     "max": 72.0,
+     "mean": 56.6,
+     "median": 57.0,
+     "values": [
+      57.0,
+      72.0,
+      50.0,
+      35.0,
+      69.0
+     ]
+    },
+    "contacts_2_0_3_5": {
+     "min": 34.0,
+     "max": 69.0,
+     "mean": 53.6,
+     "median": 53.0,
+     "values": [
+      53.0,
+      69.0,
+      48.0,
+      34.0,
+      64.0
+     ]
+    },
+    "contacts_lt2_0": {
+     "min": 1.0,
+     "max": 5.0,
+     "mean": 3.0,
+     "median": 3.0,
+     "values": [
+      4.0,
+      3.0,
+      2.0,
+      1.0,
+      5.0
+     ]
+    },
+    "contacts_lt1_5": {
+     "min": 0.0,
+     "max": 2.0,
+     "mean": 1.0,
+     "median": 1.0,
+     "values": [
+      1.0,
+      2.0,
+      1.0,
+      0.0,
+      1.0
+     ]
+    },
+    "min_prot_rna_dist": {
+     "min": 0.83,
+     "max": 1.75,
+     "mean": 1.236,
+     "median": 1.34,
+     "values": [
+      0.83,
+      0.84,
+      1.34,
+      1.75,
+      1.42
+     ]
+    }
+   },
+   "iptm_values": [
+    0.47,
+    0.42,
+    0.32,
+    0.28,
+    0.27
+   ],
+   "pae_min_full_values": [
+    6.2,
+    7.4,
+    8.2,
+    8.2,
+    11.3
+   ],
+   "pae_min_summary_values": [
+    6.22,
+    7.37,
+    8.25,
+    8.17,
+    11.27
+   ],
+   "ranking_score_values": [
+    0.73,
+    0.69,
+    0.61,
+    0.58,
+    0.57
+   ],
+   "n_models_has_clash_0": 5,
+   "n_models_sub2_pairs_gt0": 5,
+   "sub2_pairs_total": 15,
+   "sub15_pairs_total": 5,
+   "ma_template_rows_total": 0
+  },
+  "a0a_s3_186005": {
+   "n_models": 5,
+   "medians": {
+    "iptm": 0.63,
+    "ptm": 0.45,
+    "ranking_score": 0.87,
+    "fraction_disordered": 0.54,
+    "pair_iptm_A_B": 0.63,
+    "pair_pae_min_AB_summary": 3.79,
+    "pae_min_A_to_B": 3.8,
+    "pae_median_A_to_B": 29.4,
+    "pae_min_B_to_A": 4.6,
+    "pae_median_B_to_A": 29.6,
+    "plddt_protein_CA": 68.31,
+    "plddt_rna_all": 53.4,
+    "contacts_lt3_5": 78.0,
+    "contacts_2_0_3_5": 77.0,
+    "contacts_lt2_0": 3.0,
+    "contacts_lt1_5": 0.0,
+    "min_prot_rna_dist": 1.76
+   },
+   "ranges": {
+    "iptm": [
+     0.56,
+     0.74
+    ],
+    "ptm": [
+     0.45,
+     0.45
+    ],
+    "ranking_score": [
+     0.81,
+     0.93
+    ],
+    "fraction_disordered": [
+     0.51,
+     0.54
+    ],
+    "pair_iptm_A_B": [
+     0.56,
+     0.74
+    ],
+    "pair_pae_min_AB_summary": [
+     2.7,
+     4.26
+    ],
+    "pae_min_A_to_B": [
+     2.7,
+     4.3
+    ],
+    "pae_median_A_to_B": [
+     28.9,
+     30.6
+    ],
+    "pae_min_B_to_A": [
+     3.0,
+     5.0
+    ],
+    "pae_median_B_to_A": [
+     28.5,
+     30.4
+    ],
+    "plddt_protein_CA": [
+     68.05,
+     68.57
+    ],
+    "plddt_rna_all": [
+     47.28,
+     60.75
+    ],
+    "contacts_lt3_5": [
+     58.0,
+     119.0
+    ],
+    "contacts_2_0_3_5": [
+     58.0,
+     111.0
+    ],
+    "contacts_lt2_0": [
+     0.0,
+     8.0
+    ],
+    "contacts_lt1_5": [
+     0.0,
+     0.0
+    ],
+    "min_prot_rna_dist": [
+     1.55,
+     2.03
+    ]
+   },
+   "stats": {
+    "iptm": {
+     "min": 0.56,
+     "max": 0.74,
+     "mean": 0.636,
+     "median": 0.63,
+     "values": [
+      0.74,
+      0.67,
+      0.63,
+      0.56,
+      0.58
+     ]
+    },
+    "ptm": {
+     "min": 0.45,
+     "max": 0.45,
+     "mean": 0.45,
+     "median": 0.45,
+     "values": [
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45
+     ]
+    },
+    "ranking_score": {
+     "min": 0.81,
+     "max": 0.93,
+     "mean": 0.864,
+     "median": 0.87,
+     "values": [
+      0.93,
+      0.9,
+      0.87,
+      0.81,
+      0.81
+     ]
+    },
+    "fraction_disordered": {
+     "min": 0.51,
+     "max": 0.54,
+     "mean": 0.528,
+     "median": 0.54,
+     "values": [
+      0.51,
+      0.54,
+      0.54,
+      0.54,
+      0.51
+     ]
+    },
+    "pair_iptm_A_B": {
+     "min": 0.56,
+     "max": 0.74,
+     "mean": 0.636,
+     "median": 0.63,
+     "values": [
+      0.74,
+      0.67,
+      0.63,
+      0.56,
+      0.58
+     ]
+    },
+    "pair_pae_min_AB_summary": {
+     "min": 2.7,
+     "max": 4.26,
+     "mean": 3.568,
+     "median": 3.79,
+     "values": [
+      2.7,
+      2.88,
+      3.79,
+      4.21,
+      4.26
+     ]
+    },
+    "pae_min_A_to_B": {
+     "min": 2.7,
+     "max": 4.3,
+     "mean": 3.58,
+     "median": 3.8,
+     "values": [
+      2.7,
+      2.9,
+      3.8,
+      4.2,
+      4.3
+     ]
+    },
+    "pae_median_A_to_B": {
+     "min": 28.9,
+     "max": 30.6,
+     "mean": 29.5,
+     "median": 29.4,
+     "values": [
+      29.6,
+      29.0,
+      29.4,
+      30.6,
+      28.9
+     ]
+    },
+    "pae_min_B_to_A": {
+     "min": 3.0,
+     "max": 5.0,
+     "mean": 4.26,
+     "median": 4.6,
+     "values": [
+      3.0,
+      3.8,
+      4.6,
+      4.9,
+      5.0
+     ]
+    },
+    "pae_median_B_to_A": {
+     "min": 28.5,
+     "max": 30.4,
+     "mean": 29.36,
+     "median": 29.6,
+     "values": [
+      28.5,
+      28.7,
+      29.6,
+      30.4,
+      29.6
+     ]
+    },
+    "plddt_protein_CA": {
+     "min": 68.05,
+     "max": 68.57,
+     "mean": 68.32,
+     "median": 68.31,
+     "values": [
+      68.05,
+      68.31,
+      68.46,
+      68.21,
+      68.57
+     ]
+    },
+    "plddt_rna_all": {
+     "min": 47.28,
+     "max": 60.75,
+     "mean": 52.958,
+     "median": 53.4,
+     "values": [
+      60.75,
+      55.15,
+      53.4,
+      47.28,
+      48.21
+     ]
+    },
+    "contacts_lt3_5": {
+     "min": 58.0,
+     "max": 119.0,
+     "mean": 83.0,
+     "median": 78.0,
+     "values": [
+      85.0,
+      78.0,
+      75.0,
+      119.0,
+      58.0
+     ]
+    },
+    "contacts_2_0_3_5": {
+     "min": 58.0,
+     "max": 111.0,
+     "mean": 80.0,
+     "median": 77.0,
+     "values": [
+      82.0,
+      77.0,
+      72.0,
+      111.0,
+      58.0
+     ]
+    },
+    "contacts_lt2_0": {
+     "min": 0.0,
+     "max": 8.0,
+     "mean": 3.0,
+     "median": 3.0,
+     "values": [
+      3.0,
+      1.0,
+      3.0,
+      8.0,
+      0.0
+     ]
+    },
+    "contacts_lt1_5": {
+     "min": 0.0,
+     "max": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "min_prot_rna_dist": {
+     "min": 1.55,
+     "max": 2.03,
+     "mean": 1.774,
+     "median": 1.76,
+     "values": [
+      1.91,
+      1.76,
+      1.55,
+      1.62,
+      2.03
+     ]
+    }
+   },
+   "iptm_values": [
+    0.74,
+    0.67,
+    0.63,
+    0.56,
+    0.58
+   ],
+   "pae_min_full_values": [
+    2.7,
+    2.9,
+    3.8,
+    4.2,
+    4.3
+   ],
+   "pae_min_summary_values": [
+    2.7,
+    2.88,
+    3.79,
+    4.21,
+    4.26
+   ],
+   "ranking_score_values": [
+    0.93,
+    0.9,
+    0.87,
+    0.81,
+    0.81
+   ],
+   "n_models_has_clash_0": 5,
+   "n_models_sub2_pairs_gt0": 4,
+   "sub2_pairs_total": 15,
+   "sub15_pairs_total": 0,
+   "ma_template_rows_total": 0
+  }
+ },
+ "pae_direction_note": "primary per-model PAE field reported in the README table = full-data min PAE A->B (pae_min_A_to_B); summary chain_pair_pae_min[0][1] is reported alongside; B->A values are reported separately",
+ "three_seed_integrated": {
+  "table": {
+   "A0A0E0RS31": {
+    "186001": {
+     "S2": {
+      "n": 5,
+      "iptm_median": 0.43,
+      "iptm_min": 0.3,
+      "iptm_max": 0.47,
+      "pae_full_median": 7.2,
+      "pae_summary_median": 7.19,
+      "ranking_median": 0.7
+     },
+     "S3": {
+      "n": 5,
+      "iptm_median": 0.55,
+      "iptm_min": 0.5,
+      "iptm_max": 0.67,
+      "pae_full_median": 5.2,
+      "pae_summary_median": 5.15,
+      "ranking_median": 0.79
+     },
+     "native": {
+      "n": 5,
+      "iptm_median": 0.23,
+      "iptm_min": 0.19,
+      "iptm_max": 0.42,
+      "pae_full_median": 15.5,
+      "pae_summary_median": 15.51,
+      "ranking_median": 0.54
+     },
+     "delta_S3_minus_S2": 0.12,
+     "delta_S2_minus_native": 0.2,
+     "delta_S3_minus_native": 0.32
+    },
+    "186003": {
+     "S2": {
+      "n": 5,
+      "iptm_median": 0.42,
+      "iptm_min": 0.22,
+      "iptm_max": 0.46,
+      "pae_full_median": 7.1,
+      "pae_summary_median": 7.08,
+      "ranking_median": 0.69
+     },
+     "S3": {
+      "n": 5,
+      "iptm_median": 0.64,
+      "iptm_min": 0.6,
+      "iptm_max": 0.67,
+      "pae_full_median": 3.9,
+      "pae_summary_median": 3.91,
+      "ranking_median": 0.87
+     },
+     "native": {
+      "n": 5,
+      "iptm_median": 0.24,
+      "iptm_min": 0.18,
+      "iptm_max": 0.32,
+      "pae_full_median": 14.2,
+      "pae_summary_median": 14.15,
+      "ranking_median": 0.55
+     },
+     "delta_S3_minus_S2": 0.22,
+     "delta_S2_minus_native": 0.18,
+     "delta_S3_minus_native": 0.4
+    },
+    "186005": {
+     "S2": {
+      "n": 5,
+      "iptm_median": 0.32,
+      "iptm_min": 0.27,
+      "iptm_max": 0.47,
+      "pae_full_median": 8.2,
+      "pae_summary_median": 8.17,
+      "ranking_median": 0.61
+     },
+     "S3": {
+      "n": 5,
+      "iptm_median": 0.63,
+      "iptm_min": 0.56,
+      "iptm_max": 0.74,
+      "pae_full_median": 3.8,
+      "pae_summary_median": 3.79,
+      "ranking_median": 0.87
+     },
+     "native": null,
+     "delta_S3_minus_S2": 0.31,
+     "delta_S2_minus_native": null,
+     "delta_S3_minus_native": null
+    }
+   },
+   "I1RW29": {
+    "186001": {
+     "S2": {
+      "n": 5,
+      "iptm_median": 0.54,
+      "iptm_min": 0.4,
+      "iptm_max": 0.57,
+      "pae_full_median": 5.7,
+      "pae_summary_median": 5.68,
+      "ranking_median": 0.66
+     },
+     "S3": {
+      "n": 5,
+      "iptm_median": 0.44,
+      "iptm_min": 0.43,
+      "iptm_max": 0.49,
+      "pae_full_median": 6.1,
+      "pae_summary_median": 6.09,
+      "ranking_median": 0.57
+     },
+     "native": {
+      "n": 5,
+      "iptm_median": 0.4,
+      "iptm_min": 0.3,
+      "iptm_max": 0.44,
+      "pae_full_median": 7.7,
+      "pae_summary_median": 7.72,
+      "ranking_median": 0.55
+     },
+     "delta_S3_minus_S2": -0.1,
+     "delta_S2_minus_native": 0.14,
+     "delta_S3_minus_native": 0.04
+    },
+    "186003": {
+     "S2": {
+      "n": 5,
+      "iptm_median": 0.52,
+      "iptm_min": 0.31,
+      "iptm_max": 0.55,
+      "pae_full_median": 5.2,
+      "pae_summary_median": 5.24,
+      "ranking_median": 0.64
+     },
+     "S3": {
+      "n": 5,
+      "iptm_median": 0.47,
+      "iptm_min": 0.39,
+      "iptm_max": 0.51,
+      "pae_full_median": 5.8,
+      "pae_summary_median": 5.82,
+      "ranking_median": 0.58
+     },
+     "native": {
+      "n": 5,
+      "iptm_median": 0.43,
+      "iptm_min": 0.36,
+      "iptm_max": 0.48,
+      "pae_full_median": 7.2,
+      "pae_summary_median": 7.22,
+      "ranking_median": 0.57
+     },
+     "delta_S3_minus_S2": -0.05,
+     "delta_S2_minus_native": 0.09,
+     "delta_S3_minus_native": 0.04
+    }
+   }
+  },
+  "delta_S3_minus_S2_A0A0E0RS31": [
+   0.12,
+   0.22,
+   0.31
+  ],
+  "delta_S3_minus_S2_I1RW29": [
+   -0.1,
+   -0.05
+  ],
+  "sign_test": {
+   "test": "exact two-sided sign test (p=0.5) on 3/3 positive seeds",
+   "n_seeds": 3,
+   "n_positive": 3,
+   "p_two_sided": 0.25,
+   "note": "descriptive; not evidence of significance"
+  },
+  "gap_decomposition_186005_vs_186003": {
+   "gap_186003": 0.22,
+   "gap_186005": 0.31,
+   "gap_change": 0.09,
+   "S2_186003": 0.42,
+   "S2_186005": 0.32,
+   "S2_change": -0.1,
+   "S3_186003": 0.64,
+   "S3_186005": 0.63,
+   "S3_change": -0.01,
+   "statement": "The wider S3 - S2 gap at seed 186005 (0.310 vs 0.220) is driven by the S2 drop (0.420 -> 0.320, change -0.100) while S3 was stable (0.640 -> 0.630, change -0.010). No claim that the S3 effect strengthened."
+  },
+  "note": "Descriptive medians only; the 5 models per job are pseudo-replicates from one seed. 186005 native was not run."
+ },
+ "stem_candidate_check": {
+  "definition": "Exhaustive enumeration of contiguous hairpin stems (>=3 stacked pairs, loop >=3 nt) in each free 15-nt RNA; pairs allowed = Watson-Crick AU/UA/GC/CG plus G-U/U-G wobble. Each stem is enumerated from its outermost pair.",
+  "S2_sequence": "AUAUAUCGUUACCUC",
+  "S3_sequence": "AUAUUAUCGUACCUC",
+  "S2_candidates_with_wobble": 0,
+  "S3_candidates_with_wobble": 1,
+  "S2_candidates_WC_only": 0,
+  "S3_candidates_WC_only": 0,
+  "S3_candidate": {
+   "stem_len": 3,
+   "loop_len": 4,
+   "has_wobble": true,
+   "pairs": [
+    {
+     "nt5": 2,
+     "base5": "U",
+     "nt3": 11,
+     "base3": "A",
+     "pair": "U-A",
+     "wobble": false,
+     "watson_crick": true
+    },
+    {
+     "nt5": 3,
+     "base5": "A",
+     "nt3": 10,
+     "base3": "U",
+     "pair": "A-U",
+     "wobble": false,
+     "watson_crick": true
+    },
+    {
+     "nt5": 4,
+     "base5": "U",
+     "nt3": 9,
+     "base3": "G",
+     "pair": "U-G",
+     "wobble": true,
+     "watson_crick": false
+    }
+   ]
+  },
+  "S3_candidate_text": "U2-A11 (U-A), A3-U10 (A-U), U4-G9 (G-U wobble); closes a 4-nt loop (nt 5-8: U A U C); min loop criterion >=3 nt satisfied",
+  "wobble_required": true,
+  "vienna_s3_internal_3bp_probability_percent_existing_repo_calculation": 1.2189,
+  "vienna_source": "existing repository calculation (v1.4.0 supplement, ViennaRNA 2.8.0, 37 C, free RNA; scripts/10_analyze_v140_controls.py); cited here, not re-run",
+  "conclusion": "The S3-only 3-bp hairpin-stem candidate is programmatically reproduced and requires the U4-G9 G-U wobble pair; S2 has no >=3-bp hairpin stem candidate under the same criteria. This structural difference between S2 and S3 remains an uncontrolled confound of the 3-seed S3 > S2 difference."
+ },
+ "clash_analysis": {
+  "n_models": 10,
+  "n_models_has_clash_0": 10,
+  "n_models_min_dist_lt2": 9,
+  "n_models_min_dist_lt1_5": 4,
+  "n_models_sub2_pairs_gt0": 9,
+  "total_sub2_pairs": 30,
+  "total_sub15_pairs": 5,
+  "global_min_dist": 0.83,
+  "global_min_pair": {
+   "protein_res": 328,
+   "protein_aa": "GLY",
+   "protein_atom": "O",
+   "rna_res": 8,
+   "rna_base": "G",
+   "rna_atom": "OP1",
+   "dist": 0.83
+  },
+  "by_job": {
+   "a0a_s2_186005": {
+    "n_models": 5,
+    "n_models_has_clash_0": 5,
+    "n_models_min_dist_lt2": 5,
+    "n_models_min_dist_lt1_5": 4,
+    "n_models_sub2_pairs_gt0": 5,
+    "sub2_pairs_total": 15,
+    "sub15_pairs_total": 5,
+    "min_prot_rna_dist_range": [
+     0.83,
+     1.75
+    ]
+   },
+   "a0a_s3_186005": {
+    "n_models": 5,
+    "n_models_has_clash_0": 5,
+    "n_models_min_dist_lt2": 4,
+    "n_models_min_dist_lt1_5": 0,
+    "n_models_sub2_pairs_gt0": 4,
+    "sub2_pairs_total": 15,
+    "sub15_pairs_total": 0,
+    "min_prot_rna_dist_range": [
+     1.55,
+     2.03
+    ]
+   }
+  },
+  "definition": "protein-RNA heavy-atom atom pairs < 2.0 A (no vdW-radius adjustment); AF3 summary has_clash is 0.0 in 10/10 new models and does not flag these local overlaps",
+  "sub2_by_model": [
+   {
+    "condition": "a0a_s2_186005",
+    "short": "A·D2-5",
+    "model": 0,
+    "n_sub2": 4,
+    "n_sub15": 1,
+    "min_dist": 0.83,
+    "has_clash": 0.0
+   },
+   {
+    "condition": "a0a_s2_186005",
+    "short": "A·D2-5",
+    "model": 1,
+    "n_sub2": 3,
+    "n_sub15": 2,
+    "min_dist": 0.84,
+    "has_clash": 0.0
+   },
+   {
+    "condition": "a0a_s2_186005",
+    "short": "A·D2-5",
+    "model": 2,
+    "n_sub2": 2,
+    "n_sub15": 1,
+    "min_dist": 1.34,
+    "has_clash": 0.0
+   },
+   {
+    "condition": "a0a_s2_186005",
+    "short": "A·D2-5",
+    "model": 3,
+    "n_sub2": 1,
+    "n_sub15": 0,
+    "min_dist": 1.75,
+    "has_clash": 0.0
+   },
+   {
+    "condition": "a0a_s2_186005",
+    "short": "A·D2-5",
+    "model": 4,
+    "n_sub2": 5,
+    "n_sub15": 1,
+    "min_dist": 1.42,
+    "has_clash": 0.0
+   },
+   {
+    "condition": "a0a_s3_186005",
+    "short": "A·D3-5",
+    "model": 0,
+    "n_sub2": 3,
+    "n_sub15": 0,
+    "min_dist": 1.91,
+    "has_clash": 0.0
+   },
+   {
+    "condition": "a0a_s3_186005",
+    "short": "A·D3-5",
+    "model": 1,
+    "n_sub2": 1,
+    "n_sub15": 0,
+    "min_dist": 1.76,
+    "has_clash": 0.0
+   },
+   {
+    "condition": "a0a_s3_186005",
+    "short": "A·D3-5",
+    "model": 2,
+    "n_sub2": 3,
+    "n_sub15": 0,
+    "min_dist": 1.55,
+    "has_clash": 0.0
+   },
+   {
+    "condition": "a0a_s3_186005",
+    "short": "A·D3-5",
+    "model": 3,
+    "n_sub2": 8,
+    "n_sub15": 0,
+    "min_dist": 1.62,
+    "has_clash": 0.0
+   },
+   {
+    "condition": "a0a_s3_186005",
+    "short": "A·D3-5",
+    "model": 4,
+    "n_sub2": 0,
+    "n_sub15": 0,
+    "min_dist": 2.03,
+    "has_clash": 0.0
+   }
+  ]
+ },
+ "conclusion_ko": "A0A0E0RS31에서 단일염기·이염기 조성과 양측 말단을 보존한 두 RNA 대조군 간 AF3 중앙 ipTM 차이(S3 > S2, Δ=+0.120~+0.310)가 세 시드에서 일관되게 재현되었으나, 이러한 차이의 구조적 원인과 생물학적 서열 특이성은 확립되지 않았다.",
+ "conclusion_en": "In A0A0E0RS31, the AF3 median ipTM difference between the two RNA controls that preserve single-nucleotide and dinucleotide composition and both termini (S3 > S2, Δ=+0.120 to +0.310) was consistently reproduced across three seeds; however, the structural cause of this difference and its biological sequence specificity were not established.",
+ "limitations": [
+  "Pseudo-replication: the 5 models per job are diffusion samples from one seed; effective n = 3 seeds (186005 native not run); exact two-sided sign test for 3/3 positive = 0.25 (not significant); no other inferential statistics.",
+  "Seed 186005 native RNA reference was not run, so native-referenced contrasts are available only for seeds 186001 and 186003.",
+  "The wider S3 - S2 gap at seed 186005 (0.310 vs 0.220) is driven by the S2 drop (0.420 -> 0.320) while S3 was stable (0.640 -> 0.630); no seed-strengthening claim.",
+  "ipTM values 0.6-0.8 are the AF3 gray zone (low-to-moderate confidence); median ipTM 0.63 for S3 lies in this gray zone.",
+  "ranking_score contains 0.8*ipTM (plus 0.2*pTM + 0.5*fraction_disordered), so ranking_score is not independent evidence.",
+  "The S3-only G·U wobble 3-bp stem candidate (U2-A11, A3-U10, U4-G9; 4-nt loop; ViennaRNA free-RNA probability 1.2189% from the existing v1.4.0 calculation) remains uncontrolled; S2 has no >=3-bp hairpin stem candidate.",
+  "Comparison protein I1RW29 shows the opposite sign (S3 - S2 = -0.100 at 186001, -0.050 at 186003), consistent with a protein-dependent difference rather than a sequence-specific S3 effect.",
+  "has_clash = 0.0 in 10/10 models, but local protein-RNA heavy-atom overlaps <2.0 A occur in 9/10 models (30 pairs; 5 pairs <1.5 A; min 0.83 A).",
+  "No claims about binding affinity, new motif discovery, DUF6590 catalytic activity, or refuting the original #186 hypothesis; no wet-lab data; not peer reviewed.",
+  "Raw AF3 outputs (mmCIF, full-data JSON, PAE matrices, MSAs) are not redistributed; only the zip SHA-256 and member SHA-256 values are recorded."
+ ],
+ "claims_table": [
+  {
+   "claim": "In A0A0E0RS31, the median ipTM difference between the dinucleotide-matched RNA controls S3 and S2 was positive at all three seeds (186001 +0.120, 186003 +0.220, 186005 +0.310; median +0.220).",
+   "status": "ALLOWED",
+   "basis": "three_seed_integrated.table (medians of 5 models per job)"
+  },
+  {
+   "claim": "The seed-186005 S3 median ipTM (0.630) and S2 median ipTM (0.320) reproduce the direction and magnitude of the seed-186003 S3 > S2 difference (0.640 vs 0.420).",
+   "status": "ALLOWED",
+   "basis": "job_summaries + three_seed_integrated.table"
+  },
+  {
+   "claim": "The two controls preserve single-nucleotide and dinucleotide composition and both 4-nt ends (enumeration 660 -> 12 -> 3 -> 2; existing v1.4.0/v1.5.0 calculations).",
+   "status": "ALLOWED",
+   "basis": "existing repository enumeration (re-cited, not re-run)"
+  },
+  {
+   "claim": "S3 > S2 across three seeds establishes a reproducible structural cause or biological sequence specificity of the difference.",
+   "status": "PROHIBITED",
+   "basis": "effective n = 3 seeds, two-sided sign test p = 0.25; S3-only G·U wobble 3-bp stem candidate (U2-A11, A3-U10, U4-G9) uncontrolled; I1RW29 shows the opposite sign (-0.100, -0.050); sequence constraints remain"
+  },
+  {
+   "claim": "The S3 - S2 gap widened because the S3 effect strengthened (0.220 -> 0.310).",
+   "status": "PROHIBITED",
+   "basis": "gap_decomposition: S2 dropped 0.420 -> 0.320 (-0.100) while S3 was stable 0.640 -> 0.630 (-0.010); change +0.090 = -0.010 - (-0.100)"
+  },
+  {
+   "claim": "ranking_score independently confirms the S3 > S2 difference.",
+   "status": "PROHIBITED",
+   "basis": "ranking_score contains 0.8*ipTM (not independent evidence)"
+  },
+  {
+   "claim": "ipTM 0.63 (S3) indicates high confidence.",
+   "status": "PROHIBITED",
+   "basis": "0.6-0.8 is the AF3 gray zone (low-to-moderate confidence); AF3 interface confidence is not binding affinity or catalytic activity"
+  },
+  {
+   "claim": "Binding affinity, new motif discovery, DUF6590 catalytic activity, or refutation of the original #186 hypothesis.",
+   "status": "PROHIBITED",
+   "basis": "AF3 interface prediction confidence only; no wet-lab data; not peer reviewed"
+  }
+ ],
+ "qa_anchors": {
+  "n_jobs": 2,
+  "n_models": 10,
+  "has_clash_zero_models": 10,
+  "template_dirs": 0,
+  "ma_template_rows": 0,
+  "iptm_medians": {
+   "a0a_s2_186005": 0.32,
+   "a0a_s3_186005": 0.63
+  },
+  "iptm_ranges": {
+   "a0a_s2_186005": [
+    0.27,
+    0.47
+   ],
+   "a0a_s3_186005": [
+    0.56,
+    0.74
+   ]
+  },
+  "pae_full_medians": {
+   "a0a_s2_186005": 8.2,
+   "a0a_s3_186005": 3.8
+  },
+  "pae_summary_medians": {
+   "a0a_s2_186005": 8.17,
+   "a0a_s3_186005": 3.79
+  },
+  "ranking_medians": {
+   "a0a_s2_186005": 0.61,
+   "a0a_s3_186005": 0.87
+  },
+  "delta_S3_minus_S2": {
+   "186001": 0.12,
+   "186003": 0.22,
+   "186005": 0.31
+  },
+  "sign_test_p_two_sided": 0.25,
+  "stem_candidate": "U2-A11 (U-A), A3-U10 (A-U), U4-G9 (G-U wobble), loop 4 nt; S2: none",
+  "clash": {
+   "n_models_sub2": 9,
+   "n_models_lt1_5": 4,
+   "total_sub2": 30,
+   "total_sub15": 5,
+   "global_min": 0.83
+  },
+  "conclusion_ko": "A0A0E0RS31에서 단일염기·이염기 조성과 양측 말단을 보존한 두 RNA 대조군 간 AF3 중앙 ipTM 차이(S3 > S2, Δ=+0.120~+0.310)가 세 시드에서 일관되게 재현되었으나, 이러한 차이의 구조적 원인과 생물학적 서열 특이성은 확립되지 않았다.",
+  "conclusion_en": "In A0A0E0RS31, the AF3 median ipTM difference between the two RNA controls that preserve single-nucleotide and dinucleotide composition and both termini (S3 > S2, Δ=+0.120 to +0.310) was consistently reproduced across three seeds; however, the structural cause of this difference and its biological sequence specificity were not established."
+ }
+}

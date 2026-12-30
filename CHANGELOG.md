@@ -1,18 +1,51 @@
 # CHANGELOG — #186 independent computational audit (`conj186-auacguu-rna-audit`)
 
-**업데이트: 2026-12-30 01:30 KST** · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-30 19:56 KST** · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
 
 All versions after v1.0.0 were built locally and then fast-forwarded to GitHub main: v1.2.0 (2011dc47),
-v1.3.0 (e99a281) and v1.4.0 (0e701e5). GitHub main is v1.4.0; the published record (Release v1.0.0,
+v1.3.0 (e99a281), v1.4.0 (0e701e5) and v1.4.1 (727f4879). GitHub main is now **v1.5.0 supplement**
+(2371271 2×2×2 seed 186003 + this seed 186005 addendum); the published record (Release v1.0.0,
 Zenodo record 25713266, Version DOI 10.5281/zenodo.25713266, Concept DOI 10.5281/zenodo.25713265) is
-unchanged.
+unchanged; no v1.5.0 Release or Zenodo record.
 
-**v1.5.0 is a LOCAL commit only — NOT pushed.** GitHub main remains v1.4.1 (727f4879); the published record (Release v1.0.0, Zenodo record 25713266, Version DOI 10.5281/zenodo.25713266, Concept DOI 10.5281/zenodo.25713265) is unchanged; no v1.5.0 Release or Zenodo record.
+## v1.5.0 supplement addendum (2026-12-30 19:56 KST) — A0A0E0RS31 seed 186005: S2/S3 controls, 2 jobs × 5 models = 10 new models (95 unique models); GitHub main
 
-## v1.5.0 — supplement, LOCAL COMMIT ONLY (NOT pushed) (2026-12-30 01:30 KST) — 2×2×2 seed-186003 completion: S2/S3 control RNAs × A0A0E0RS31/I1RW29 × seed 186003, 4 jobs × 5 models = 20 new models (85 unique models)
+- **Status:** GitHub main (fast-forward 727f4879 → 2371271 → this addendum); Release v1.0.0 and Zenodo DOI
+  10.5281/zenodo.25713266 unchanged; no new Release, tag or Zenodo record.
+- Independent replication seed **186005** for the dinucleotide-matched control RNAs S2 `AUAUAUCGUUACCUC` and
+  S3 `AUAUUAUCGUACCUC` on A0A0E0RS31 only: `a0a_s2_186005`, `a0a_s3_186005` (2 jobs × 5 models = 10 new
+  models; 85 + 10 = **95 unique models**, 19 jobs × 5). Native reference and I1RW29 were not run at seed
+  186005. Raw zips `attachments/2026-12-30/fold_conj186_a0a0e0rs31_{s2,s3}_seed186005-*.zip` verified member
+  by member (19 files each; zip SHA-256 S2 `bf8a5d3c…c037a`, S3 `873779d2…f2875`) → `tmp/af3_2026-12-30_eve/`;
+  inputs `inputs/v150_186005/`; all template-free, `has_clash = 0.0` 10/10 (5/5 each), `_ma_template` 0 rows.
+- **Seed 186005 medians:** S2 ipTM **0.320** (range 0.270–0.470; PAE A→B full-data 8.20 Å; summary 8.17 Å;
+  ranking 0.61) · S3 ipTM **0.630** (range 0.560–0.740; PAE 3.80 Å; summary 3.79 Å; ranking 0.87);
+  Δ(S3 − S2) **+0.310**.
+- **3-seed integrated table (A0A0E0RS31, median ipTM):** 186001 native 0.230 / S2 0.430 / S3 0.550 →
+  Δ +0.120; 186003 native 0.240 / S2 0.420 / S3 0.640 → Δ +0.220; 186005 (native not run) S2 0.320 /
+  S3 0.630 → Δ +0.310. Existing seeds re-read from the repository CSVs and asserted. I1RW29 shows the
+  opposite sign (−0.100 at 186001, −0.050 at 186003).
+- **Approved one-line conclusion:** "A0A0E0RS31에서 단일염기·이염기 조성과 양측 말단을 보존한 두 RNA 대조군 간
+  AF3 중앙 ipTM 차이(S3 > S2, Δ=+0.120~+0.310)가 세 시드에서 일관되게 재현되었으나, 이러한 차이의 구조적 원인과
+  생물학적 서열 특이성은 확립되지 않았다."
+- **Limitations / non-claims:** pseudo-replication (effective n = 3 seeds; exact two-sided sign test for
+  3/3 positive p = 0.25); the wider gap at 186005 is driven by the S2 drop (0.420 → 0.320 vs S3 0.640 →
+  0.630); ipTM 0.6–0.8 is the gray zone; `ranking_score` contains 0.8·ipTM (not independent); the S3-only
+  G·U wobble 3-bp stem candidate (U2–A11, A3–U10, U4–G9; 4-nt loop; programmatically verified: S2 none,
+  S3 one) remains uncontrolled; no claims about binding affinity, new motif discovery, DUF6590 catalytic
+  activity, or refuting the original #186 hypothesis. Local <2.0 Å overlaps in 9/10 models (30 pairs;
+  5 pairs <1.5 Å; min 0.83 Å) despite `has_clash = 0.0`.
+- New files: `results/v150_seed186005_summary.json`, `results/v150_seed186005_models_10.csv`,
+  `results/v150_seed186005_clashes_10.csv`, `results/v150_seed186005_clashes_summary_10.csv`,
+  `results/v150_seed186005_contacts_per_nucleotide_10.csv`, `inputs/v150_186005/` (2 JSON + metadata),
+  `docs/v150_seed186005_supplement_2026-12-30.md`, `scripts/14_analyze_v150_seed186005.py`; README §2.9;
+  sha256 manifest regenerated.
 
-- **Status:** local git commit only — **NOT pushed**. GitHub main = v1.4.1 (`727f4879`); Release v1.0.0 and Zenodo
-  DOI 10.5281/zenodo.25713266 unchanged; no v1.5.0 Release or Zenodo record; no external comment, issue or tag.
+## v1.5.0 — supplement (2026-12-30 01:30 KST; built as local commit 2371271, fast-forwarded to GitHub main with the seed 186005 addendum) — 2×2×2 seed-186003 completion: S2/S3 control RNAs × A0A0E0RS31/I1RW29 × seed 186003, 4 jobs × 5 models = 20 new models (85 unique models)
+
+- **Status:** built as a local git commit (2371271) on 2026-12-30 01:30 KST and later fast-forwarded to GitHub main
+  together with the seed 186005 addendum (2026-12-30 19:56 KST); Release v1.0.0 and Zenodo DOI
+  10.5281/zenodo.25713266 unchanged; no v1.5.0 Release or Zenodo record; no external comment, issue or tag.
 - Four further AF3 jobs run for 2026-12-30 (KST), raw archives `attachments/2026-12-30/fold_conj186_*.zip` extracted
   cleanly (19 files each, byte-identical to archive members; unrelated #135 folders/archives untouched) into
   `tmp/af3_2026-12-30/` (`1_186_A0A_S2_186003`, `2_186_A0A_S3_186003`, `3_186_I1RW29_S2_186003`,

@@ -1,0 +1,47 @@
+{
+ "conjecture": "186",
+ "version": "1.5.0 (seed 186005 addendum)",
+ "updated": "2026-12-30 19:56 KST",
+ "description": "v1.5.0 supplement addendum — A0A0E0RS31 seed 186005 independent replication: S2/S3 dinucleotide-matched control RNAs (2 jobs x 5 models = 10 models; all template-free; has_clash = 0.0 in 10/10)",
+ "raw_af3_root": "tmp/af3_2026-12-30_eve/ (not redistributed; AlphaFold Server Output Terms of Use)",
+ "zip_archive_dir": "attachments/2026-12-30/ (2 zip archives, SHA-256 recorded per job; 19 files per archive, byte-identical to extracted folders)",
+ "results_files": [
+  "results/v150_seed186005_summary.json",
+  "results/v150_seed186005_models_10.csv",
+  "results/v150_seed186005_clashes_10.csv",
+  "results/v150_seed186005_clashes_summary_10.csv",
+  "results/v150_seed186005_contacts_per_nucleotide_10.csv"
+ ],
+ "jobs": [
+  {
+   "dir_key": "a0a_s2_186005",
+   "file": "v150_186005/CONJ186_A0A0E0RS31_S2_seed186005.json",
+   "name": "CONJ186_A0A0E0RS31_S2_seed186005",
+   "seed": "186005",
+   "tokens": 440,
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "AUAUAUCGUUACCUC",
+   "design": "A0A0E0RS31 425 aa + dinucleotide-matched control S2 RNA AUAUAUCGUUACCUC",
+   "raw_dir": "tmp/af3_2026-12-30_eve/1_s2_186005/",
+   "zip_file": "fold_conj186_a0a0e0rs31_s2_seed186005-89bdb0da94184efda85687b1f759e671.zip",
+   "zip_sha256": "bf8a5d3cc7d2b8c67e81e233e0c0e4e0669f50c4388d7e40036b86a5995c037a",
+   "n_models": 5,
+   "sha256": "3efa00f6eef49d01cb835111890883dbaca7b332a2863bd7440ffcaefedcbaf4"
+  },
+  {
+   "dir_key": "a0a_s3_186005",
+   "file": "v150_186005/CONJ186_A0A0E0RS31_S3_seed186005.json",
+   "name": "CONJ186_A0A0E0RS31_S3_seed186005",
+   "seed": "186005",
+   "tokens": 440,
+   "protein": "A0A0E0RS31 (425 aa)",
+   "rna": "AUAUUAUCGUACCUC",
+   "design": "A0A0E0RS31 425 aa + dinucleotide-matched control S3 RNA AUAUUAUCGUACCUC",
+   "raw_dir": "tmp/af3_2026-12-30_eve/2_s3_186005/",
+   "zip_file": "fold_conj186_a0a0e0rs31_s3_seed186005-8d83711330104e3bbf77595a991a60f2.zip",
+   "zip_sha256": "873779d263bb29e353b6ef244064346ab0311bec51662ee7b47e20e86a1f2875",
+   "n_models": 5,
+   "sha256": "77e73a8c872038a560940088a4b1a08c44894ff600727c019960b5318af865a3"
+  }
+ ]
+}
