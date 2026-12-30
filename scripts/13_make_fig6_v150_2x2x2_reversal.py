@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-30 01:30 KST
+# 업데이트: 2026-12-30 20:20 KST
 """13_make_fig6_v150_2x2x2_reversal.py — Figure 6 for the #186 v1.5.0 supplement.
 
 2×2×2 seed-186003 completion: dinucleotide-matched S2/S3 control RNAs × {A0A0E0RS31, I1RW29}
@@ -210,7 +210,7 @@ fig.suptitle("Figure 6 — #186 v1.5.0 supplement: 2×2×2 seed-186003 completio
              "ranking reversal across both seeds (AF3 4 new jobs × 5 models = 20; core 8 cells × 5 = 40; total 85 models)",
              x=0.065, y=0.978, ha="left", fontsize=10.2, fontweight="bold", color=NAVY, linespacing=1.18)
 fig.text(0.065, 0.910,
-         "v1.5.0 LOCAL COMMIT — NOT pushed (GitHub main v1.4.1, 727f4879; Release v1.0.0 and DOI 10.5281/zenodo.25713266 unchanged) · "
+         "v1.5.0 supplement (GitHub main v1.5.0, commits 2371271 → 8699d4b; Release v1.0.0 and DOI 10.5281/zenodo.25713266 unchanged; seed 186005 addendum 10 models, 95 unique models) · "
          f"Updated: {UPDATE_TS} · data: results/summary_metrics.json → v15_2x2x2_supplement\n"
          "(+ v1.4.0 seed-186001 S2/S3 cells, v1.3.0 native references, v1.2.0 core) · descriptive only — no inferential statistics · "
          "upper bound: reproducible protein-dependent difference in predicted interface confidence (no motif attribution)",

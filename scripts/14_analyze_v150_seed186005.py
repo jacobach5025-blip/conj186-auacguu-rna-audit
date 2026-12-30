@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-30 19:56 KST
+# 업데이트: 2026-12-30 20:20 KST
 """14_analyze_v150_seed186005.py — v1.5.0 supplement addendum for #186: A0A0E0RS31 seed 186005.
 
 Analyzes the two AlphaFold Server v3 (AF3) jobs executed for 2026-12-30 evening (KST) — an
@@ -51,7 +51,7 @@ WS = os.path.dirname(os.path.dirname(PKG))
 RESULTS = os.path.join(PKG, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-30 19:56 KST")
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-30 20:20 KST")
 VERSION = "1.5.0 (seed 186005 addendum)"
 DATE = "2026-12-30"
 
@@ -530,7 +530,8 @@ def main():
         version=VERSION, date=DATE, update=UPDATE_TS,
         title="v1.5.0 supplement addendum — A0A0E0RS31 seed 186005: S2/S3 control RNAs "
               "(2 jobs x 5 models = 10 new models; template-free)",
-        status="v1.5.0 supplement (seed 186005 addendum) — GitHub main; published record v1.0.0 "
+        status="v1.5.0 supplement (seed 186005 addendum) — GitHub main (commits 2371271 → 8699d4b); "
+               "published record v1.0.0 "
                "(Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI "
                "10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) unchanged; no v1.5.0 "
                "Release or Zenodo record. v1.2.0 / v1.3.0 / v1.4.0 / v1.5.0 (2x2x2 seed 186003) "

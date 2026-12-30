@@ -1,7 +1,7 @@
 {
  "conjecture": "186",
  "version": "1.5.0",
- "updated": "2026-12-30 01:30 KST",
+ "updated": "2026-12-30 20:20 KST",
  "description": "v1.5.0 supplement — 2×2×2 seed-186003 completion: S2/S3 control RNAs × A0A0E0RS31/I1RW29 × seed 186003 (4 jobs x 5 models = 20 models; all template-free; has_clash = 0.0 in 20/20)",
  "raw_af3_root": "tmp/af3_2026-12-30/ (not redistributed; AlphaFold Server Output Terms of Use)",
  "zip_archive_dir": "attachments/2026-12-30/ (4 zip archives, SHA-256 recorded per job; unrelated #135 archives not touched)",

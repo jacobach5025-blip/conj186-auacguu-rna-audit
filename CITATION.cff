@@ -1,20 +1,25 @@
-# 업데이트: 2026-12-30 01:30 KST
-# Status: v1.5.0 supplement — LOCAL commit only, NOT pushed (2026-12-30 01:30 KST; GitHub main v1.4.1 (commit 727f4879); Release v1.0.0 and existing DOI unchanged; no v1.5.0 Release/Zenodo record); v1.2.0 core (15 models), v1.3.0 (25 models) and v1.4.0 (25 models) supplements retained, numbers unchanged; 65 + 20 = 85 unique models. Published record remains v1.0.0 — GitHub Release v1.0.0 (id 500668240) · Zenodo record 25713266 (v1.0.0) · Version DOI 10.5281/zenodo.25713266 · Concept DOI 10.5281/zenodo.25713265
+# 업데이트: 2026-12-30 20:20 KST
+# Status: v1.5.0 supplement — GitHub main v1.5.0 (commits 2371271 → 8699d4b; seed-186005 addendum 8699d4b) (2026-12-30 20:20 KST; Release v1.0.0 and existing DOI unchanged; no v1.5.0 Release/Zenodo record); v1.2.0 core (15 models), v1.3.0 (25 models) and v1.4.0 (25 models) supplements retained, numbers unchanged; 65 + 20 = 85 unique models + seed-186005 addendum 10 models = 95 unique models. Published record remains v1.0.0 — GitHub Release v1.0.0 (id 500668240) · Zenodo record 25713266 (v1.0.0) · Version DOI 10.5281/zenodo.25713266 · Concept DOI 10.5281/zenodo.25713265
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (v1.4.0 supplement, 2026-12-29; v1.2.0 core 15-model and v1.3.0 25-model numbers unchanged; GitHub main v1.4.0 commit 0e701e5; Release v1.0.0 and existing DOI unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265; Zenodo record https://zenodo.org/records/25713266; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #186 (Version 1, 2026-12-17T16:20:51Z; https://conjectures.claude.com/genome-gazing/186) and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.5.0 supplement, 2026-12-30: 2x2x2 seed-186003 completion 20 new models + seed-186005 addendum A0A0E0RS31 x {S2, S3} 10 new models, 95 unique models; GitHub main v1.5.0 commits 2371271 -> 8699d4b; v1.2.0 core 15-model, v1.3.0 25-model and v1.4.0 25-model numbers unchanged; Release v1.0.0 and existing DOI unchanged; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265; Zenodo record https://zenodo.org/records/25713266; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #186 (Version 1, 2026-12-17T16:20:51Z; https://conjectures.claude.com/genome-gazing/186) and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
 type: software
 title: "Independent computational audit of Claude Conjecture #186 — a fungal DUF6590 (MazF-like) candidate nuclease for the AU|ACGUU mRNA cleavage motif: a three-condition, 15-model AlphaFold 3 template-free test (native motif RNA vs composition-matched shuffled RNA vs motif-absent paralog I1RW29 exchange)"
 abstract: >-
   Independent computational audit of Claude Conjecture #186 (Some molds may
   cleave mRNAs at a seven-nucleotide motif and circularize the upstream
   fragments; Version 1, released 2026-12-17T16:20:51Z, status
-  conjecture/Open; content_sha256 21c08e1e...9fe3). v1.5.0 supplement — LOCAL commit only, NOT pushed (2026-12-30; GitHub main v1.4.1
-  727f4879; Release v1.0.0 and existing DOI unchanged): 2x2x2 seed-186003 completion (S2/S3 control
-  RNAs x A0A0E0RS31/I1RW29 x seed 186003; 4 jobs x 5 = 20 new models; 65 + 20 = 85 unique models;
-  balanced 2x2x2 core 8 cells x 5 = 40 models). S3 - S2 ranking reversal across both seeds
-  (A0A0E0RS31 +0.120/+0.220; I1RW29 -0.100/-0.050); DiD +0.220/+0.270 (625/625 positive per seed);
-  seed strengthening +0.05 rejected by the 390,625-combination check (min -0.030, max +0.200; positive
-  379,985, tie 2,560, negative 8,080); enumeration 660-12-3-2, CGU 660/660, UCGU+UACC 3/3. v1.2.0
+  conjecture/Open; content_sha256 21c08e1e...9fe3). v1.5.0 supplement — GitHub main v1.5.0
+  (commits 2371271 -> 8699d4b; Release v1.0.0 and existing DOI unchanged): 2x2x2 seed-186003
+  completion (S2/S3 control RNAs x A0A0E0RS31/I1RW29 x seed 186003; 4 jobs x 5 = 20 new models;
+  65 + 20 = 85 unique models; balanced 2x2x2 core 8 cells x 5 = 40 models). S3 - S2 ranking reversal
+  across both seeds (A0A0E0RS31 +0.120/+0.220; I1RW29 -0.100/-0.050); DiD +0.220/+0.270 (625/625 positive
+  per seed); seed strengthening +0.05 rejected by the 390,625-combination check (min -0.030,
+  max +0.200; positive 379,985, tie 2,560, negative 8,080); enumeration 660-12-3-2, CGU 660/660,
+  UCGU+UACC 3/3. Seed-186005 addendum (2 jobs x 5 = 10 new models; 95 unique models): A0A0E0RS31 x
+  {S2, S3}, median ipTM S2 0.320, S3 0.630, delta(S3 - S2) +0.310 (three-seed +0.120/+0.220/+0.310);
+  effective n = 3 seeds (exact two-sided sign test p=0.25); S3-only G-U wobble 3-bp stem candidate
+  (U2-A11, A3-U10, U4-G9) uncontrolled; local <2.0 A overlaps 9/10 models (30 pairs; min 0.83 A)
+  despite has_clash = 0.0. v1.2.0
   mathematical/statistical correction (2026-12-28; GitHub main 2011dc47; Release v1.0.0 and existing DOI
   unchanged). Single-seed limitation:
   each condition was run with one seed (5 diffusion samples = effectively
@@ -132,7 +137,9 @@ keywords:
   - I1RW29 shufRNA seed 186003 replicate
   - ViennaRNA 2.8.0 free-RNA secondary structure
   - v1.4.0 supplement (GitHub main 0e701e5)
-# v1.5.0 = supplement, LOCAL commit only — NOT pushed (2026-12-30 01:30 KST; GitHub main v1.4.1 (commit 727f4879); Release v1.0.0 and existing DOI unchanged; no v1.5.0 Release/Zenodo record); 85 unique models (65 + 20). # v1.4.0 = supplement (2026-12-29 21:47 KST; GitHub main v1.4.0 (commit 0e701e5); Release v1.0.0 and existing DOI unchanged; no v1.4.0 Release/Zenodo record). v1.3.0 = supplement (fast-forwarded to GitHub main e99a281). v1.2.0 = mathematical/statistical correction (2026-12-29; GitHub main 2011dc47). Published record v1.0.0 — Version DOI: 10.5281/zenodo.25713266 — Concept DOI (all versions): 10.5281/zenodo.25713265 — Zenodo record (v1.0.0): https://zenodo.org/records/25713266 — GitHub: https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit — Release v1.0.0 (id 500668240): https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-29 13:30 KST
+  - v1.5.0 supplement (GitHub main 2371271 -> 8699d4b)
+  - seed 186005 addendum (A0A0E0RS31 x S2/S3; GitHub main 8699d4b)
+# v1.5.0 = supplement (2026-12-30; GitHub main v1.5.0 (commits 2371271 → 8699d4b; seed-186005 addendum 8699d4b); Release v1.0.0 and existing DOI unchanged; no v1.5.0 Release/Zenodo record); 2x2x2 seed-186003 85 unique models (65 + 20) + seed-186005 addendum 10 models = 95 unique models. # v1.4.0 = supplement (2026-12-29 21:47 KST; GitHub main v1.4.0 (commit 0e701e5); Release v1.0.0 and existing DOI unchanged; no v1.4.0 Release/Zenodo record). v1.3.0 = supplement (fast-forwarded to GitHub main e99a281). v1.2.0 = mathematical/statistical correction (2026-12-29; GitHub main 2011dc47). Published record v1.0.0 — Version DOI: 10.5281/zenodo.25713266 — Concept DOI (all versions): 10.5281/zenodo.25713265 — Zenodo record (v1.0.0): https://zenodo.org/records/25713266 — GitHub: https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit — Release v1.0.0 (id 500668240): https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-29 13:30 KST
 doi: "10.5281/zenodo.25713266"
 url: "https://github.com/jacobach5025-blip/conj186-auacguu-rna-audit"
 identifiers:
@@ -162,4 +169,4 @@ references:
   - type: generic
     title: "Claude Conjectures — Conjecture #186: Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments (Version 1)"
     url: "https://conjectures.claude.com/genome-gazing/186"
-# 업데이트: 2026-12-29 21:47 KST · v1.2.0 교정(GitHub main 반영 2011dc47; Release v1.0.0·기존 DOI 유지; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+# 업데이트: 2026-12-30 20:20 KST · v1.5.0 보충(GitHub main 반영 2371271 → 8699d4b; seed-186005 addendum 8699d4b; 95 unique models; Release v1.0.0·기존 DOI 유지; published record v1.0.0: Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) · v1.2.0 교정(GitHub main 반영 2011dc47) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

@@ -1,6 +1,6 @@
 # #186 A0A0E0RS31 DUF6590 × AU|ACGUU RNA — AlphaFold Server v3 입력 4종 (실행 3종 · 미실행 1종)
 
-> **업데이트: 2026-12-30 01:30 KST**
+> **업데이트: 2026-12-30 20:20 KST**
 > 작성: Gilboda (@gilboda1), Ph.D. · 로컬 preprint 패키지(`publish/conj186-auacguu-rna-audit/`) · **실행 3종(각 5모델, 15모델) · 미실행 1종(NOT EXECUTED)**
 
 ## 무엇이 들어 있나
@@ -44,7 +44,7 @@
 
 ## v1.3.0 보충 입력 5종 (`inputs/v130/` — 2026-12-29 실행, 5작업 × 5모델 = 25모델)
 
-**업데이트: 2026-12-30 01:30 KST** · v1.3.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+**업데이트: 2026-12-30 20:20 KST** · v1.3.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
 
 | # | 파일 (`inputs/v130/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_today/`) |
 | :-: | --- | ---: | --- | --- | --- | --- |
@@ -64,7 +64,7 @@
 
 ## v1.4.0 보충 입력 5종 (`inputs/v140/` — 2026-12-29 저녁 실행, 5작업 × 5모델 = 25모델)
 
-**업데이트: 2026-12-30 01:30 KST** · v1.4.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+**업데이트: 2026-12-30 20:20 KST** · v1.4.0 보충 · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, 각 5모델 = **25모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
 
 | 키 | 파일 (`inputs/v140/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_today_pm/`) |
 | :-: | --- | ---: | --- | --- | --- | --- |
@@ -84,7 +84,7 @@
 
 ## v1.5.0 보충 입력 4종 (`inputs/v150/` — 2026-12-30 실행, 4작업 × 5모델 = 20 신규 모델)
 
-**업데이트: 2026-12-30 01:30 KST** · v1.5.0 보충 (LOCAL commit only — NOT pushed; GitHub main v1.4.1 727f4879; Release v1.0.0·기존 DOI 유지) · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, seed 186003, 각 5모델 = **20모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+**업데이트: 2026-12-30 20:20 KST** · v1.5.0 보충 (GitHub main: 2371271 → 8699d4b; seed 186005 addendum 포함 전체 95 고유 모델; Release v1.0.0·기존 DOI 유지) · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, seed 186003, 각 5모델 = **20모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
 
 | 키 | 파일 (`inputs/v150/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_2026-12-30/`) |
 | :-: | --- | ---: | --- | --- | --- | --- |
@@ -97,3 +97,19 @@
 - seed-186003 완성으로 균형 2×2×2 코어(단백질 {A0A0E0RS31, I1RW29} × RNA {S2, S3} × seed {186001, 186003} = 8세포 × 5 = **40모델**)가 닫히고, 패키지 전체는 65 + 20 = **85 고유 모델**(17작업 × 5)이 된다.
 - 검증: 20/20 mmCIF `_ma_template` 0행, `templates/` 0, 20/20 `has_clash = 0.0`; 체인 순서 A=단백질(425/364 aa)·B=15-nt RNA, 토큰·원자 수 모델별 assert.
 - 메타: `inputs/v150/inputs_metadata_v150.json`. 결과: `results/v150_2x2x2_summary.json`(+ `v150_models_20.csv`, `v150_clashes_20.csv`, `v150_clashes_summary_20.csv`, `v150_contacts_per_nucleotide_20.csv`). 그림 6 `figures/fig6_v150_2x2x2_reversal.png`. 추론적 p-값 없음.
+
+---
+
+## v1.5.0 seed 186005 addendum 입력 2종 (`inputs/v150_186005/` — 2026-12-30 저녁 실행, 2작업 × 5모델 = 10 신규 모델)
+
+**업데이트: 2026-12-30 20:20 KST** · v1.5.0 보충 seed 186005 addendum (GitHub main 2371271 → 8699d4b; 전체 95 고유 모델; Release v1.0.0·기존 DOI 유지) · 전부 `useStructureTemplate: false`, `dialect: alphafoldserver`, `version: 3`, 단백질 1체인 + RNA 1체인, seed 186005, 각 5모델 = **10모델**. 포장 JSON은 제출된 `job_request.json`과 객체 수준에서 동일하다.
+
+| 키 | 파일 (`inputs/v150_186005/`) | seed | 작업 이름(`name`) | 체인 → 토큰 | 설계 | 원시 출력 폴더(`tmp/af3_2026-12-30_eve/`) |
+| :-: | --- | ---: | --- | --- | --- | --- |
+| A·D2-5 | `CONJ186_A0A0E0RS31_S2_seed186005.json` | 186005 | `CONJ186_A0A0E0RS31_S2_seed186005` | 425 + 15 → **440** | A0A0E0RS31 + S2 `AUAUAUCGUUACCUC` | `1_s2_186005/` |
+| A·D3-5 | `CONJ186_A0A0E0RS31_S3_seed186005.json` | 186005 | `CONJ186_A0A0E0RS31_S3_seed186005` | 425 + 15 → **440** | A0A0E0RS31 + S3 `AUAUUAUCGUACCUC` | `2_s3_186005/` |
+
+- 원시 zip 2종은 `attachments/2026-12-30/fold_conj186_a0a0e0rs31_{s2,s3}_seed186005-*.zip`(zip SHA-256: S2 `bf8a5d3c…c037a`, S3 `873779d2…f2875`; `results/v150_seed186005_summary.json → raw_archives`에 전체 기록)이며, 멤버 바이트 단위로 깨끗하게 추출·검증했다(각 19파일). seed 186005의 native 참조와 I1RW29는 실행하지 않았다.
+- 검증: 10/10 mmCIF `_ma_template` 0행, `templates/` 0, 10/10 `has_clash = 0.0`; 체인 순서 A=단백질(425 aa)·B=15-nt RNA, 토큰·원자 수 모델별 assert. 85 + 10 = **95 고유 모델**(19작업 × 5).
+- 결과 요약: 중앙값 ipTM S2 **0.320**(0.270–0.470)·S3 **0.630**(0.560–0.740), Δ(S3 − S2) **+0.310** → 세 시드 Δ +0.120/+0.220/+0.310; 실질 n=3 시드(정확 양측 부호검정 p=0.25); S3 고유 G·U wobble 3-bp 줄기 후보(U2–A11·A3–U10·U4–G9) 미통제; 국소 <2.0 Å 중첩 9/10·30쌍(5쌍 <1.5 Å, 최소 0.83 Å)이 `has_clash = 0.0` 아래.
+- 메타: `inputs/v150_186005/inputs_metadata_v150_186005.json`. 결과: `results/v150_seed186005_summary.json`(+ `v150_seed186005_models_10.csv`, `v150_seed186005_clashes_10.csv`, `v150_seed186005_clashes_summary_10.csv`, `v150_seed186005_contacts_per_nucleotide_10.csv`). 보충 노트 `docs/v150_seed186005_supplement_2026-12-30.md`, README §2.9.

@@ -1,9 +1,9 @@
 {
  "version": "1.5.0 (seed 186005 addendum)",
  "date": "2026-12-30",
- "update": "2026-12-30 19:56 KST",
+ "update": "2026-12-30 20:20 KST",
  "title": "v1.5.0 supplement addendum — A0A0E0RS31 seed 186005: S2/S3 control RNAs (2 jobs x 5 models = 10 new models; template-free)",
- "status": "v1.5.0 supplement (seed 186005 addendum) — GitHub main; published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) unchanged; no v1.5.0 Release or Zenodo record. v1.2.0 / v1.3.0 / v1.4.0 / v1.5.0 (2x2x2 seed 186003) numbers unchanged.",
+ "status": "v1.5.0 supplement (seed 186005 addendum) — GitHub main (commits 2371271 → 8699d4b); published record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI 10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) unchanged; no v1.5.0 Release or Zenodo record. v1.2.0 / v1.3.0 / v1.4.0 / v1.5.0 (2x2x2 seed 186003) numbers unchanged.",
  "design": {
   "n_jobs": 2,
   "n_models": 10,

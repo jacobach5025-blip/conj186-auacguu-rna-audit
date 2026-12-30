@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-30 01:25 KST
+# 업데이트: 2026-12-30 20:20 KST
 """12_analyze_v150_2x2x2.py — v1.5.0 supplement for #186: the 2×2×2 seed-186003 completion.
 
 Analyzes the four AlphaFold Server v3 (AF3) jobs executed for 2026-12-30 (KST) — seed 186003
@@ -62,7 +62,7 @@ WS = os.path.dirname(os.path.dirname(PKG))
 RESULTS = os.path.join(PKG, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-30 01:25 KST")
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS", "2026-12-30 20:20 KST")
 VERSION = "1.5.0"
 DATE = "2026-12-30"
 
@@ -915,11 +915,15 @@ def main():
         version=VERSION, date=DATE, update=UPDATE_TS,
         title="v1.5.0 supplement — 2×2×2 seed-186003 completion: S2/S3 control RNAs × "
               "{A0A0E0RS31, I1RW29} × seed 186003 (4 jobs × 5 models = 20 models; template-free)",
-        status="v1.5.0 LOCAL COMMIT — NOT pushed. GitHub main = v1.4.1 (727f4879); published "
+        status="v1.5.0 supplement — GitHub main v1.5.0 (commits 2371271 → 8699d4b); published "
                "record v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI "
                "10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) unchanged; no v1.5.0 "
-               "Release or Zenodo record. The v1.2.0 core 15-model, v1.3.0 25-model and v1.4.0 "
-               "25-model numbers are unchanged.",
+               "Release or Zenodo record. Seed-186005 addendum (A0A0E0RS31 × {S2, S3}, 2 jobs × 5 = "
+               "10 models; 95 unique models): median ipTM S2 0.320, S3 0.630, Δ(S3 − S2) +0.310; "
+               "three-seed Δ +0.120/+0.220/+0.310; effective n = 3 seeds (exact two-sided sign test "
+               "p=0.25); S3-only G·U wobble 3-bp stem candidate (U2–A11, A3–U10, U4–G9) uncontrolled; "
+               "see results/v150_seed186005_summary.json. The v1.2.0 core 15-model, v1.3.0 25-model "
+               "and v1.4.0 25-model numbers are unchanged.",
         design=dict(
             n_jobs=4, n_models=20, models_per_job=5,
             rna_controls=dict(native=RNA_NATIVE, S2=RNA_S2, S3=RNA_S3),
@@ -1016,7 +1020,7 @@ def main():
             "ranking_score contains 0.8*ipTM, so ranking_score is not an independent confirmation of interface confidence.",
             "has_clash = 0.0 is a global-threshold flag: local protein-RNA heavy-atom overlaps < 2.0 Å occur in 18/20 new models (120 pairs; 38 < 1.5 Å; min 0.61 Å) and are reported in clash_analysis_v150.",
             "AF3 interface prediction confidence is not binding or affinity; no wet-lab data; not peer reviewed; the 1-nt variant (C8->G8) and a protein-only apo baseline were NOT executed.",
-            "v1.5.0 is a LOCAL commit only — NOT pushed; GitHub main is v1.4.1 (727f4879); Release v1.0.0 and Zenodo DOI 10.5281/zenodo.25713266 are unchanged."],
+            "v1.5.0 is on GitHub main (commits 2371271 → 8699d4b); Release v1.0.0 and Zenodo DOI 10.5281/zenodo.25713266 are unchanged; seed-186005 addendum: 2 jobs × 5 = 10 further models (95 unique models) in results/v150_seed186005_summary.json."],
         qa_anchors_v150=dict(
             n_jobs=4, n_models=20, total_unique_models=85, core_2x2x2_models=40,
             ma_template_rows_total=int(sum(ma_rows.values())), n_template_dirs=len(template_dirs),
@@ -1136,13 +1140,19 @@ def main():
         "7-nt RNA, AF3 3 conditions x 5 models = 15 models (v1.2.0 core) + v1.3.0 2x2 factorial "
         "supplement (5 jobs x 5 models = 25 models) + v1.4.0 dinucleotide-matched S2/S3 controls "
         "supplement (5 jobs x 5 models = 25 models) + v1.5.0 2x2x2 seed-186003 completion "
-        "(4 jobs x 5 models = 20 models), all template-free; 85 unique models")
+        "(4 jobs x 5 models = 20 models) + seed-186005 addendum (2 jobs x 5 models = 10 models), "
+        "all template-free; 95 unique models")
     core["status"] = (
-        "v1.5.0 LOCAL COMMIT — NOT pushed. GitHub main = v1.4.1 (727f4879); published record "
+        "v1.5.0 supplement — GitHub main v1.5.0 (commits 2371271 → 8699d4b); published record "
         "v1.0.0 (Release v1.0.0 id 500668240; Zenodo record 25713266; Version DOI "
         "10.5281/zenodo.25713266; Concept DOI 10.5281/zenodo.25713265) unchanged; no v1.5.0 "
         "Release or Zenodo record. v1.2.0 core 15-model, v1.3.0 25-model and v1.4.0 25-model "
-        "numbers unchanged; 65 existing + 20 new = 85 unique models.")
+        "numbers unchanged; 65 existing + 20 new = 85 unique models (v1.5.0 2×2×2 seed-186003); "
+        "seed-186005 addendum: A0A0E0RS31 × {S2, S3}, 2 jobs × 5 = 10 further models (95 unique "
+        "models in total), median ipTM S2 0.320 / S3 0.630, Δ(S3 − S2) +0.310, three-seed Δ "
+        "+0.120/+0.220/+0.310, effective n = 3 seeds (exact two-sided sign test p=0.25), S3-only "
+        "G·U wobble 3-bp stem candidate (U2–A11, A3–U10, U4–G9) uncontrolled; see "
+        "results/v150_seed186005_summary.json.")
     with open(os.path.join(RESULTS, "summary_metrics.json"), "w", encoding="utf-8") as f:
         json.dump(core, f, ensure_ascii=False, indent=1)
         f.write("\n")

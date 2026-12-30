@@ -1,6 +1,6 @@
 # CHANGELOG — #186 independent computational audit (`conj186-auacguu-rna-audit`)
 
-**업데이트: 2026-12-30 19:56 KST** · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-30 20:20 KST** · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
 
 All versions after v1.0.0 were built locally and then fast-forwarded to GitHub main: v1.2.0 (2011dc47),
 v1.3.0 (e99a281), v1.4.0 (0e701e5) and v1.4.1 (727f4879). GitHub main is now **v1.5.0 supplement**
@@ -41,10 +41,10 @@ unchanged; no v1.5.0 Release or Zenodo record.
   `docs/v150_seed186005_supplement_2026-12-30.md`, `scripts/14_analyze_v150_seed186005.py`; README §2.9;
   sha256 manifest regenerated.
 
-## v1.5.0 — supplement (2026-12-30 01:30 KST; built as local commit 2371271, fast-forwarded to GitHub main with the seed 186005 addendum) — 2×2×2 seed-186003 completion: S2/S3 control RNAs × A0A0E0RS31/I1RW29 × seed 186003, 4 jobs × 5 models = 20 new models (85 unique models)
+## v1.5.0 — supplement (2026-12-30 01:30 KST build, 2371271; fast-forwarded to GitHub main with the seed 186005 addendum) — 2×2×2 seed-186003 completion: S2/S3 control RNAs × A0A0E0RS31/I1RW29 × seed 186003, 4 jobs × 5 models = 20 new models (85 unique models)
 
-- **Status:** built as a local git commit (2371271) on 2026-12-30 01:30 KST and later fast-forwarded to GitHub main
-  together with the seed 186005 addendum (2026-12-30 19:56 KST); Release v1.0.0 and Zenodo DOI
+- **Status:** built on 2026-12-30 01:30 KST (git commit 2371271) and fast-forwarded to GitHub main
+  together with the seed 186005 addendum (2026-12-30 19:56 KST; 8699d4b); Release v1.0.0 and Zenodo DOI
   10.5281/zenodo.25713266 unchanged; no v1.5.0 Release or Zenodo record; no external comment, issue or tag.
 - Four further AF3 jobs run for 2026-12-30 (KST), raw archives `attachments/2026-12-30/fold_conj186_*.zip` extracted
   cleanly (19 files each, byte-identical to archive members; unrelated #135 folders/archives untouched) into
@@ -79,9 +79,11 @@ unchanged; no v1.5.0 Release or Zenodo record.
   `figures/fig6_v150_2x2x2_reversal.{png,pdf}`, `results/v150_2x2x2_summary.json`, `results/v150_models_20.csv`,
   `results/v150_clashes_20.csv`, `results/v150_clashes_summary_20.csv`, `results/v150_contacts_per_nucleotide_20.csv`,
   `inputs/v150/` (4 JSON + metadata), `docs/v150_2x2x2_supplement_2026-12-30.md`; MANUSCRIPT.md + Supplement S3 +
-  Appendix F; MANUSCRIPT_KO.pdf (29 pages, stamp on every page); README status table shows “v1.5.0 local commit —
-  NOT pushed · GitHub main = v1.4.1 (727f4879) · Release v1.0.0 / Zenodo DOI unchanged”; manifest regenerated.
-  v1.2.0 / v1.3.0 / v1.4.0 numbers unchanged.
+  Appendix F; MANUSCRIPT_KO.pdf (stamp on every page); README status table aligned to GitHub main
+  (v1.5.0 on GitHub main; Release v1.0.0 / Zenodo DOI unchanged); manifest regenerated.
+  v1.2.0 / v1.3.0 / v1.4.0 numbers unchanged. The version-status alignment pass (MANUSCRIPT.md, PDF,
+  NOTICE, CITATION, LICENSE, docs, scripts, results metadata, manifest) is recorded in the commit that
+  followed 8699d4b.
 
 ## v1.4.0 — supplement (2026-12-29 21:47 KST) — dinucleotide-matched S2/S3 control RNAs and the I1RW29 × shufRNA seed-186003 replicate, 5 jobs × 5 models = 25 models
 

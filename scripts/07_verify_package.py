@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-30 01:30 KST
+# 업데이트: 2026-12-30 20:20 KST
 """07_verify_package.py — verify the #186 local preprint package (v1.5.0).
 
 Checks (no network, read-only except optional --out report / --write-manifest):
@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-30 01:30 KST"
+UPDATE_TS = os.environ.get("CONJ186_UPDATE_TS") or "2026-12-30 20:20 KST"
 STAMP = f"업데이트: {UPDATE_TS}"
 
 # built from code points/concatenation so that the literal strings never occur in this package
@@ -765,8 +765,11 @@ def main():
         and len(raw15) == 4
         and all(raw15.get(k, {}).get("n_files") == 19 and raw15.get(k, {}).get("all_members_identical_to_zip") is True
                 and raw15.get(k, {}).get("zip_sha256") for k in exp_jobs15)
-        and "LOCAL COMMIT" in S15.get("status", "") and "NOT pushed" in S15.get("status", "")
-        and "727f4879" in S15.get("status", "") and "v1.4.1" in S15.get("status", "")
+        and "v1.5.0 supplement" in S15.get("status", "") and "GitHub main v1.5.0" in S15.get("status", "")
+        and "8699d4b" in S15.get("status", "") and "2371271" in S15.get("status", "")
+        and "186005" in S15.get("status", "") and "+0.310" in S15.get("status", "")
+        and "NOT pushed" not in S15.get("status", "") and "LOCAL COMMIT" not in S15.get("status", "")
+        and "8699d4b" in D.get("status", "") and "NOT pushed" not in D.get("status", "")
     )
     report["checks"]["verification_json_v150"] = {
         "n_jobs": qa15.get("n_jobs"), "n_models": len(m15),
@@ -786,6 +789,38 @@ def main():
                         enum15.get("n_both_ends_motif_mismatch_ge_3_and_exact_4_differences")],
         "ok": bool(v15_ok)}
     if not v15_ok:
+        report["ok"] = False
+
+    # ---------- v1.5.0 seed-186005 addendum (10 new models)
+    S186 = json.load(open(os.path.join(PKG, "results", "v150_seed186005_summary.json"), encoding="utf-8"))
+    qa186 = S186.get("qa_anchors", {})
+    v186_ok = (
+        S186.get("version") == "1.5.0 (seed 186005 addendum)"
+        and qa186.get("n_jobs") == 2 and qa186.get("n_models") == 10
+        and qa186.get("has_clash_zero_models") == 10 and qa186.get("template_dirs") == 0
+        and qa186.get("ma_template_rows") == 0
+        and qa186.get("iptm_medians") == {"a0a_s2_186005": 0.32, "a0a_s3_186005": 0.63}
+        and qa186.get("iptm_ranges") == {"a0a_s2_186005": [0.27, 0.47], "a0a_s3_186005": [0.56, 0.74]}
+        and qa186.get("pae_full_medians") == {"a0a_s2_186005": 8.2, "a0a_s3_186005": 3.8}
+        and qa186.get("delta_S3_minus_S2") == {"186001": 0.12, "186003": 0.22, "186005": 0.31}
+        and qa186.get("sign_test_p_two_sided") == 0.25
+        and qa186.get("clash", {}).get("n_models_sub2") == 9
+        and qa186.get("clash", {}).get("total_sub2") == 30
+        and qa186.get("clash", {}).get("total_sub15") == 5
+        and abs(qa186.get("clash", {}).get("global_min", 0) - 0.83) < 1e-9
+        and "U2-A11" in qa186.get("stem_candidate", "") and "U4-G9" in qa186.get("stem_candidate", "")
+        and "확립되지 않았다" in qa186.get("conclusion_ko", "")
+        and "not established" in qa186.get("conclusion_en", "")
+    )
+    report["checks"]["verification_json_v150_186005"] = {
+        "n_jobs": qa186.get("n_jobs"), "n_models": qa186.get("n_models"),
+        "iptm_medians": qa186.get("iptm_medians"), "pae_full_medians": qa186.get("pae_full_medians"),
+        "delta_S3_minus_S2": qa186.get("delta_S3_minus_S2"),
+        "sign_test_p_two_sided": qa186.get("sign_test_p_two_sided"),
+        "stem_candidate": qa186.get("stem_candidate"),
+        "clash": qa186.get("clash"),
+        "ok": bool(v186_ok)}
+    if not v186_ok:
         report["ok"] = False
 
     # ---------- PDF
@@ -834,8 +869,9 @@ def main():
                         "이염기 보존", "22/25", "137쌍", "99.01", "0.6455", "1.2189", "U2–A11", "부분 재현",
                         "0.6455%", "1.2189%", "GO", "잔여 편향", "A·D2", "I·Sh3", "E1", "S10",
                         "보충 S3", "부록 F", "v1.5.0", "390,625", "379,985", "8,080", "2,560", "−0.030", "+0.200",
-                        "625/625", "660/660", "535/625", "727f4879", "NOT pushed", "85/85", "2×2×2", "+0.220",
-                        "+0.270", "−2.45", "−3.75", "fig6_v150_2x2x2_reversal.png", "로컬 커밋", "미푸시",
+                        "625/625", "660/660", "535/625", "8699d4b", "2371271", "85/85", "2×2×2", "+0.220",
+                        "+0.270", "−2.45", "−3.75", "fig6_v150_2x2x2_reversal.png", "seed 186005 addendum",
+                        "186005", "95 고유 모델", "0.320", "0.630", "+0.310", "p=0.25", "30쌍", "0.83",
                         "허용 vs 금지", "상한 결론", "F1"]
     phrase_hits = {s: pdf_text.count(s) for s in required_phrases}
     phrases_ok = all(v > 0 for v in phrase_hits.values())
@@ -884,7 +920,7 @@ def main():
                                           "I1·Sh3 (shufRNA 186003) 0.42 → Δ −0.010 (tie)"]),
             ("fig6_v150_2x2x2_reversal", ["Figure 6", "v1.5.0 supplement", "2×2×2 seed-186003", "S3 − S2",
                                           "reversal", "390,625", "379,985", "8,080", "+0.220", "+0.270",
-                                          "625/625 > 0", "625/625 < 0", "NOT pushed", "Self-falsification", "seed-strengthening claim rejected"]),
+                                          "625/625 > 0", "625/625 < 0", "GitHub main v1.5.0", "8699d4b", "Self-falsification", "seed-strengthening claim rejected"]),
         ]:
             fd = pymupdf.open(os.path.join(PKG, "figures", name + ".pdf"))
             txt = "\n".join(pg.get_text() for pg in fd)
